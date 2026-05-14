@@ -1,0 +1,219 @@
+"""Template use-cases: filesystem + blueprint extraction + repository (SRP per layer)."""
+from __future__ import annotations
+
+import shutil
+import uuid
+from pathlib import Path
+
+from fastapi import UploadFile
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.blueprint import extract_psd_blueprint
+from app.models import Template, TemplateSlot
+from app.rendering import render_template
+from app.repositories.template_repository import TemplateRepository
+from app.schemas import BlueprintSlot, TemplateDetail, TemplateOut
+from app.storage import (
+    build_template_folder,
+    ensure_dir,
+    public_storage_url,
+    relative_to_storage,
+)
+
+
+def _slot_row_to_blueprint(s: TemplateSlot) -> BlueprintSlot:
+    vd = s.vector_data or {}
+    return BlueprintSlot(
+        slot_name=s.slot_name,
+        bbox={"x": s.x, "y": s.y, "w": s.width, "h": s.height},
+        bbox_norm=vd.get("bbox_norm"),
+        instruction_text=vd.get("instruction_text"),
+        mask_type=s.mask_type,
+        vector_path=vd.get("vector_path") if s.vector_data else None,
+        mask_path=s.mask_path,
+        transform_matrix=s.transform_matrix,
+        z_index=s.z_index,
+        blend_mode=s.blend_mode,
+        overlaps_with=vd.get("overlaps_with", []),
+    )
+
+
+class TemplateService:
+    """Orchestrates template lifecycle; depends on TemplateRepository port, not raw SQL."""
+
+    def __init__(self, session: AsyncSession, templates: TemplateRepository) -> None:
+        self._session = session
+        self._templates = templates
+
+    async def upload_from_psd(
+        self,
+        *,
+        event_type: str,
+        orientation: str,
+        sheet_size: str,
+        style_type: str,
+        template_file: UploadFile,
+    ) -> TemplateDetail:
+        if not template_file.filename or not template_file.filename.lower().endswith(".psd"):
+            raise ValueError("Only PSD uploads are supported.")
+
+        template_id = str(uuid.uuid4())
+        folder = build_template_folder(event_type, orientation, sheet_size, style_type, template_id)
+        masks_dir = folder / "masks"
+        ensure_dir(masks_dir)
+
+        psd_path = folder / "template.psd"
+        preview_path = folder / "preview.png"
+        blueprint_path = folder / "blueprint.json"
+
+        psd_bytes = await template_file.read()
+        psd_path.write_bytes(psd_bytes)
+
+        try:
+            blueprint = extract_psd_blueprint(
+                template_id=template_id,
+                event_type=event_type,
+                orientation=orientation,
+                sheet_size=sheet_size,
+                style_type=style_type,
+                psd_path=psd_path,
+                preview_path=preview_path,
+                blueprint_path=blueprint_path,
+                masks_dir=masks_dir,
+            )
+        except Exception as exc:
+            raise ValueError(f"Template extraction failed: {exc}") from exc
+
+        template = Template(
+            id=template_id,
+            event_type=event_type,
+            orientation=orientation,
+            sheet_size=sheet_size,
+            style_type=style_type,
+            folder_path=relative_to_storage(folder),
+            preview_url=public_storage_url(relative_to_storage(preview_path)),
+            blueprint_path=public_storage_url(relative_to_storage(blueprint_path)),
+            canvas_width=blueprint.canvas.width,
+            canvas_height=blueprint.canvas.height,
+        )
+        await self._templates.add(template)
+
+        slot_items: list[BlueprintSlot] = []
+        for slot in blueprint.slots:
+            await self._templates.add_slot(
+                TemplateSlot(
+                    template_id=template_id,
+                    slot_name=slot.slot_name,
+                    x=slot.bbox.x,
+                    y=slot.bbox.y,
+                    width=slot.bbox.w,
+                    height=slot.bbox.h,
+                    mask_type=slot.mask_type,
+                    mask_path=public_storage_url(relative_to_storage(folder / (slot.mask_path or "")))
+                    if slot.mask_path
+                    else None,
+                    vector_data={
+                        "vector_path": slot.vector_path,
+                        "bbox_norm": slot.bbox_norm.model_dump() if slot.bbox_norm else None,
+                        "overlaps_with": slot.overlaps_with,
+                        "instruction_text": slot.instruction_text,
+                    },
+                    transform_matrix=slot.transform_matrix,
+                    z_index=slot.z_index,
+                    blend_mode=slot.blend_mode,
+                )
+            )
+            slot_items.append(slot)
+
+        await self._session.commit()
+        await self._session.refresh(template)
+
+        return TemplateDetail(
+            **TemplateOut.model_validate(template).model_dump(),
+            slots=slot_items,
+        )
+
+    async def list_templates(
+        self,
+        *,
+        event_type: str | None = None,
+        orientation: str | None = None,
+        sheet_size: str | None = None,
+        style_type: str | None = None,
+    ) -> list[TemplateOut]:
+        items = await self._templates.list_filtered(
+            event_type=event_type,
+            orientation=orientation,
+            sheet_size=sheet_size,
+            style_type=style_type,
+        )
+        return [TemplateOut.model_validate(item) for item in items]
+
+    async def get_template_detail(self, template_id: str) -> TemplateDetail | None:
+        template = await self._templates.get_with_slots(template_id)
+        if not template:
+            return None
+        slots = [
+            _slot_row_to_blueprint(s)
+            for s in sorted(template.slots, key=lambda slot: slot.z_index)
+        ]
+        return TemplateDetail(
+            **TemplateOut.model_validate(template).model_dump(),
+            slots=slots,
+        )
+
+    async def get_template_slots(self, template_id: str) -> list[BlueprintSlot] | None:
+        template = await self._templates.get_with_slots(template_id)
+        if not template:
+            return None
+        return [
+            _slot_row_to_blueprint(s)
+            for s in sorted(template.slots, key=lambda slot: slot.z_index)
+        ]
+
+    async def update_slot_instruction(
+        self,
+        template_id: str,
+        slot_name: str,
+        instruction_text: str,
+    ) -> BlueprintSlot | None:
+        slot = await self._templates.get_slot(template_id, slot_name)
+        if not slot:
+            return None
+        vector_data = dict(slot.vector_data or {})
+        vector_data["instruction_text"] = instruction_text
+        slot.vector_data = vector_data
+        await self._session.commit()
+        await self._session.refresh(slot)
+        return _slot_row_to_blueprint(slot)
+
+    async def delete_template(self, template_id: str) -> bool:
+        template = await self._templates.get_by_id(template_id)
+        if not template:
+            return False
+        folder_rel = template.folder_path
+        await self._templates.delete(template)
+        await self._session.commit()
+        folder = Path("storage") / folder_rel
+        if folder.exists() and folder.is_dir():
+            shutil.rmtree(folder, ignore_errors=True)
+        return True
+
+    async def render_template_png_async(self, template_id: str, files: list[UploadFile]) -> bytes | None:
+        template = await self._templates.get_by_id(template_id)
+        if not template:
+            return None
+        blueprint_url = template.blueprint_path
+        rel = blueprint_url.split("/storage/", 1)[-1]
+        blueprint_file = Path("storage") / rel
+        if not blueprint_file.exists():
+            return None
+
+        images_dict: dict[str, bytes] = {}
+        for upload in files:
+            if not upload.filename:
+                continue
+            slot_name = Path(upload.filename).stem
+            images_dict[slot_name] = await upload.read()
+
+        return render_template(blueprint_file=blueprint_file, images_dict=images_dict)

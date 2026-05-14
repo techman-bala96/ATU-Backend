@@ -1,0 +1,111 @@
+"""Templates HTTP API — delegates to TemplateService (API vs service vs repository)."""
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
+from fastapi.responses import Response
+from pydantic import BaseModel
+
+from app.api.deps import get_template_service
+from app.schemas import BlueprintSlot, TemplateDetail, TemplateOut
+from app.services.template_service import TemplateService
+
+router = APIRouter(prefix="/templates", tags=["templates"])
+
+
+class SlotInstructionUpdate(BaseModel):
+    instruction_text: str
+
+
+@router.post("/upload", response_model=TemplateDetail)
+async def upload_template(
+    event_type: str = Form(...),
+    orientation: str = Form(...),
+    sheet_size: str = Form(...),
+    style_type: str = Form(...),
+    template_file: UploadFile = File(...),
+    svc: TemplateService = Depends(get_template_service),
+) -> TemplateDetail:
+    try:
+        return await svc.upload_from_psd(
+            event_type=event_type,
+            orientation=orientation,
+            sheet_size=sheet_size,
+            style_type=style_type,
+            template_file=template_file,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@router.get("/", response_model=list[TemplateOut])
+async def list_templates(
+    event_type: str | None = Query(default=None),
+    orientation: str | None = Query(default=None),
+    sheet_size: str | None = Query(default=None),
+    style_type: str | None = Query(default=None),
+    svc: TemplateService = Depends(get_template_service),
+) -> list[TemplateOut]:
+    return await svc.list_templates(
+        event_type=event_type,
+        orientation=orientation,
+        sheet_size=sheet_size,
+        style_type=style_type,
+    )
+
+
+@router.get("/{template_id}", response_model=TemplateDetail)
+async def get_template(
+    template_id: str,
+    svc: TemplateService = Depends(get_template_service),
+) -> TemplateDetail:
+    detail = await svc.get_template_detail(template_id)
+    if not detail:
+        raise HTTPException(status_code=404, detail="Template not found.")
+    return detail
+
+
+@router.get("/{template_id}/slots", response_model=list[BlueprintSlot])
+async def get_template_slots(
+    template_id: str,
+    svc: TemplateService = Depends(get_template_service),
+) -> list[BlueprintSlot]:
+    slots = await svc.get_template_slots(template_id)
+    if slots is None:
+        raise HTTPException(status_code=404, detail="Template not found.")
+    return slots
+
+
+@router.patch("/{template_id}/slots/{slot_name}/instruction", response_model=BlueprintSlot)
+async def update_slot_instruction(
+    template_id: str,
+    slot_name: str,
+    payload: SlotInstructionUpdate,
+    svc: TemplateService = Depends(get_template_service),
+) -> BlueprintSlot:
+    updated = await svc.update_slot_instruction(
+        template_id, slot_name, payload.instruction_text
+    )
+    if not updated:
+        raise HTTPException(status_code=404, detail="Template slot not found.")
+    return updated
+
+
+@router.delete("/{template_id}")
+async def delete_template(
+    template_id: str,
+    svc: TemplateService = Depends(get_template_service),
+) -> dict[str, str]:
+    ok = await svc.delete_template(template_id)
+    if not ok:
+        raise HTTPException(status_code=404, detail="Template not found.")
+    return {"message": "Template deleted", "template_id": template_id}
+
+
+@router.post("/{template_id}/render")
+async def render_template_endpoint(
+    template_id: str,
+    files: list[UploadFile] = File(default=[]),
+    svc: TemplateService = Depends(get_template_service),
+) -> Response:
+    png_bytes = await svc.render_template_png_async(template_id, files)
+    if png_bytes is None:
+        raise HTTPException(status_code=404, detail="Template or blueprint file not found.")
+    return Response(content=png_bytes, media_type="image/png")

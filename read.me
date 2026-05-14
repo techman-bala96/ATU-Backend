@@ -1,1 +1,244 @@
+ATU + AGI Complete End-to-End Workflow
+======================================
 
+Overview
+--------
+This document describes the full production workflow from template creation to final album export across:
+
+- ATU (Album Template Upload): PSD template extraction and slot authoring
+- AGI (Album Generator Intelligence): album pipeline (selection, upload, auto-fill, render/export)
+
+Current architecture principle:
+- ATU is the source of truth for template structure.
+- AGI is the source of truth for album execution and delivery.
+
+
+1) High-Level Architecture
+--------------------------
+
+ATU provides:
+- Category-indexed templates (event, orientation, size, style)
+- PSD-derived slot blueprint
+- Per-slot reusable instructions
+
+AGI consumes:
+- ATU templates filtered by album categories
+- ATU slots converted into AGI slot layout format
+- ATU slot instructions mapped into AGI slot instructions
+
+AGI then continues unchanged with:
+- face registration
+- image upload and analysis
+- slot matching / manual edits
+- rendering and export
+
+
+2) ATU Workflow (Authoring Side)
+--------------------------------
+
+2.1 Upload PSD template
+- Endpoint: `POST /api/v1/templates/upload`
+- Form fields:
+  - `event_type`
+  - `orientation`
+  - `sheet_size`
+  - `style_type`
+  - `template_file` (PSD)
+
+2.2 Slot extraction rules
+- Strict extraction only from PSD layers whose name starts with `slot-` (case-insensitive).
+- No auto rectangle fallback in current flow.
+- If no valid `slot-` layer exists, upload fails.
+
+2.3 Blueprint generation
+- Creates:
+  - `preview.png`
+  - `blueprint.json`
+  - `masks/*.png`
+- Slot contract includes:
+  - `slot_name`
+  - `bbox`, `bbox_norm`
+  - `mask_type`, `mask_path`, `vector_path`
+  - `transform_matrix`
+  - `z_index`, `blend_mode`
+  - `overlaps_with`
+  - `instruction_text` (if saved later)
+
+2.4 Save template metadata
+- Stores template rows in `templates`
+- Stores slot rows in `template_slots`
+- Slot JSON storage: `vector_data` keeps `bbox_norm`, `vector_path`, `overlaps_with`, `instruction_text`
+
+2.5 Save slot instructions
+- Endpoint:
+  - `PATCH /api/v1/templates/{template_id}/slots/{slot_name}/instruction`
+- Request body:
+  - `{ "instruction_text": "..." }`
+- Response returns updated slot payload.
+
+
+3) ATU Storage Standard
+-----------------------
+
+Deterministic directory format:
+
+`/templates/{event_type}/{orientation}/{sheet_size}/{style_type}/{template_id}/`
+
+Artifacts in each template folder:
+- `template.psd`
+- `preview.png`
+- `blueprint.json`
+- `masks/slot_*.png`
+
+Example:
+`templates/Wedding/Landscape/8x10/Traditional/<template_id>/...`
+
+
+4) ATU UI Flow
+--------------
+
+4.1 ` /templates `
+- Category-filtered library:
+  - Event -> Orientation -> Size -> Style
+- Cards shown only when all filters are selected
+- Contains `Add Template` button
+
+4.2 ` /templates/new `
+- PSD upload + metadata form
+
+4.3 ` /templates/[id] `
+- Blueprint view
+- Slot list
+- Instruction editor and save per slot
+
+All pages include back navigation.
+
+
+5) AGI Workflow (Execution Side)
+--------------------------------
+
+5.1 Configure album
+- AGI creates album with event, orientation, size, sheet count.
+
+5.2 Load templates from ATU
+- AGI endpoint:
+  - `GET /api/v1/albums/{album_id}/available-templates`
+- Internally AGI:
+  1. Resolves album event_type name from AGI DB (`event_types`)
+  2. Calls ATU list API with:
+     - `event_type`
+     - `orientation`
+     - `sheet_size` (from album size)
+  3. Returns templates to AGI UI as ids prefixed with `atu:`
+
+Returned ID format:
+- `atu:{template_uuid}`
+
+5.3 Select template (AGI imports ATU layout)
+- AGI endpoint:
+  - `POST /api/v1/albums/{album_id}/select-template`
+- Request body:
+  - `{ "template_id": "atu:{template_uuid}" }`
+
+AGI internal actions during select:
+1. Fetches ATU template details (`/templates/{id}`)
+2. Converts ATU slot geometry to AGI frame percentages:
+   - uses `bbox_norm` when available
+   - otherwise computes from `bbox` + canvas size
+3. Creates AGI internal template row (source = ATU)
+4. Creates AGI `TemplateSheet` with converted frames
+5. Creates AGI `Sheet` rows for album sheet_count
+   - repeats template sheet layout when album has more pages than available template sheet defs
+6. Creates AGI `Slot` rows from converted frame data
+7. Maps ATU `instruction_text` into AGI slot `instructions.text`
+
+5.4 Continue existing AGI pipeline
+- Background config
+- Identity registration
+- Slot logic rules
+- Image upload
+- Auto-fill
+- Manual slot edits
+- Render and export
+
+No change in downstream AGI control flow after template selection.
+
+
+6) Data Mapping (ATU -> AGI)
+----------------------------
+
+ATU template fields used by AGI:
+- `id`
+- `preview_url`
+- `event_type`
+- `orientation`
+- `sheet_size`
+- `style_type`
+- `canvas_width`, `canvas_height`
+- `slots[]`
+
+ATU slot -> AGI frame mapping:
+- `slot_name` -> `slot_id`
+- `bbox_norm.x` -> `x_pct / 100`
+- `bbox_norm.y` -> `y_pct / 100`
+- `bbox_norm.w` -> `w_pct / 100`
+- `bbox_norm.h` -> `h_pct / 100`
+- `z_index` -> `z_index`
+- `instruction_text` -> `instructions.text`
+
+ATU overlap/mask/vector fields are retained in ATU source data and can be extended for AGI advanced compositor usage later.
+
+
+7) Configuration and Runtime Requirements
+-----------------------------------------
+
+ATU `.env` minimum:
+- `APP_NAME`
+- `API_PREFIX`
+- `DATABASE_URL`
+- `STORAGE_ROOT`
+- `TEMPLATES_ROOT`
+- `PUBLIC_BASE_URL`
+
+AGI `.env` must include:
+- `ATU_API_BASE_URL=http://localhost:8012/api/v1`
+  (or deployed ATU URL)
+
+Operational dependency:
+- ATU backend must be reachable when AGI requests:
+  - available templates
+  - template detail on selection
+
+
+8) Validation Checklist
+-----------------------
+
+Before upload in ATU:
+- PSD has intended slot layers named `slot-*`
+- Verify preview and slot boxes in ATU detail page
+- Save slot instructions
+
+Before selecting in AGI:
+- Album event/orientation/size aligns with ATU metadata naming
+- ATU service is reachable from AGI backend
+
+Before export:
+- Confirm AGI created slots for selected template
+- Confirm instructions appear in AGI slot data
+- Proceed with existing AGI auto-fill + render pipeline
+
+
+9) Current Behavior Notes
+-------------------------
+
+- Template IDs in AGI template selection are now string IDs (`atu:...`), not integer template IDs.
+- AGI still creates internal template/sheet/slot rows for execution compatibility.
+- ATU remains PSD-first and no longer relies on JPEG template parsing fallback.
+
+
+10) Summary
+-----------
+
+- ATU handles PSD extraction, blueprinting, deterministic storage, and slot instruction authoring.
+- AGI fetches ATU templates by category and imports slot definitions into its existing production pipeline.
+- The integrated flow preserves AGI’s proven upload/match/export path while replacing legacy template definition with ATU PSD-derived templates.

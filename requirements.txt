@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlalchemy
+asyncpg
+aiosqlite
+python-multipart
+pydantic-settings
+Pillow
+psd-tools

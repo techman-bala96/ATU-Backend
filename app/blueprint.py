@@ -1,0 +1,267 @@
+import json
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from PIL import Image
+
+from app.schemas import BlueprintCanvas, BlueprintData, BlueprintSlot, SlotBBox, SlotBBoxNormalized
+
+try:
+    from psd_tools import PSDImage
+except Exception:  # pragma: no cover
+    PSDImage = None
+
+
+@dataclass
+class ExtractedSlot:
+    slot_name: str
+    x: int
+    y: int
+    w: int
+    h: int
+    mask_type: str
+    vector_path: list[Any] | None
+    mask_path: str | None
+    transform_matrix: list[float] | None
+    z_index: int
+    blend_mode: str | None
+
+
+SLOT_NAME_RE = re.compile(r"^slot-", re.IGNORECASE)
+
+
+def _is_slot_name(name: str) -> bool:
+    return bool(SLOT_NAME_RE.match(name.strip()))
+
+
+def _safe_bbox(layer: Any) -> tuple[int, int, int, int] | None:
+    bbox = getattr(layer, "bbox", None)
+    if bbox:
+        # psd-tools may expose bbox as object (x1/y1/x2/y2) or tuple-like.
+        if all(hasattr(bbox, attr) for attr in ("x1", "y1", "x2", "y2")):
+            x1 = int(getattr(bbox, "x1", 0))
+            y1 = int(getattr(bbox, "y1", 0))
+            x2 = int(getattr(bbox, "x2", 0))
+            y2 = int(getattr(bbox, "y2", 0))
+            if x2 > x1 and y2 > y1:
+                return x1, y1, x2 - x1, y2 - y1
+        try:
+            x1, y1, x2, y2 = [int(v) for v in bbox]
+            if x2 > x1 and y2 > y1:
+                return x1, y1, x2 - x1, y2 - y1
+        except Exception:
+            pass
+
+    # Fallback geometry extraction for layers where bbox is absent/empty.
+    left = getattr(layer, "left", None)
+    top = getattr(layer, "top", None)
+    right = getattr(layer, "right", None)
+    bottom = getattr(layer, "bottom", None)
+    if None not in (left, top, right, bottom):
+        x1, y1, x2, y2 = int(left), int(top), int(right), int(bottom)
+        if x2 > x1 and y2 > y1:
+            return x1, y1, x2 - x1, y2 - y1
+
+    width = getattr(layer, "width", None)
+    height = getattr(layer, "height", None)
+    if width and height and int(width) > 0 and int(height) > 0:
+        x = int(getattr(layer, "left", 0) or 0)
+        y = int(getattr(layer, "top", 0) or 0)
+        return x, y, int(width), int(height)
+
+    return None
+
+
+def _detect_mask_type(layer: Any) -> str:
+    if getattr(layer, "has_vector_mask", lambda: False)():
+        return "vector"
+    if getattr(layer, "has_mask", lambda: False)():
+        return "raster"
+    if getattr(layer, "clipping", False):
+        return "alpha"
+    return "alpha"
+
+
+def _extract_vector_path(layer: Any) -> list[Any] | None:
+    vector_mask = getattr(layer, "vector_mask", None)
+    if not vector_mask:
+        return None
+    paths = []
+    for subpath in getattr(vector_mask, "paths", []):
+        points = []
+        for knot in getattr(subpath, "knots", []):
+            points.append(
+                {
+                    "anchor": getattr(knot, "anchor", None),
+                    "leaving": getattr(knot, "leaving", None),
+                    "preceding": getattr(knot, "preceding", None),
+                }
+            )
+        paths.append(points)
+    return paths or None
+
+
+def _extract_transform_matrix(layer: Any) -> list[float] | None:
+    matrix = getattr(layer, "transform", None)
+    if matrix is None:
+        return [1, 0, 0, 1, 0, 0]
+    try:
+        return [float(v) for v in matrix]
+    except Exception:
+        return [1, 0, 0, 1, 0, 0]
+
+
+def _walk_slot_groups(psd: Any) -> list[ExtractedSlot]:
+    slots: list[ExtractedSlot] = []
+    z_counter = 0
+
+    def walk(layer: Any) -> None:
+        nonlocal z_counter
+        name = str(getattr(layer, "name", "")).strip()
+        if _is_slot_name(name):
+            bbox = _safe_bbox(layer)
+            if bbox:
+                x, y, w, h = bbox
+                slots.append(
+                    ExtractedSlot(
+                        slot_name=name,
+                        x=x,
+                        y=y,
+                        w=w,
+                        h=h,
+                        mask_type=_detect_mask_type(layer),
+                        vector_path=_extract_vector_path(layer),
+                        mask_path=None,
+                        transform_matrix=_extract_transform_matrix(layer),
+                        z_index=z_counter,
+                        blend_mode=str(getattr(layer, "blend_mode", "normal")),
+                    )
+                )
+                z_counter += 1
+
+        if getattr(layer, "is_group", lambda: False)():
+            for child in layer:
+                walk(child)
+
+    for root in psd:
+        walk(root)
+    # For strict mode, named slot layers are authoritative.
+    return slots
+
+
+def _save_slot_masks(slots: list[ExtractedSlot], masks_dir: Path, canvas_size: tuple[int, int]) -> list[ExtractedSlot]:
+    masks_dir.mkdir(parents=True, exist_ok=True)
+    width, height = canvas_size
+    out: list[ExtractedSlot] = []
+    for slot in slots:
+        mask_name = f"{slot.slot_name}.png"
+        rel_mask = f"masks/{mask_name}"
+        mask_path = masks_dir / mask_name
+        mask = Image.new("L", (width, height), color=0)
+        region = Image.new("L", (max(slot.w, 1), max(slot.h, 1)), color=255)
+        mask.paste(region, (slot.x, slot.y))
+        mask.save(mask_path)
+        out.append(
+            ExtractedSlot(
+                slot_name=slot.slot_name,
+                x=slot.x,
+                y=slot.y,
+                w=slot.w,
+                h=slot.h,
+                mask_type=slot.mask_type,
+                vector_path=slot.vector_path,
+                mask_path=rel_mask,
+                transform_matrix=slot.transform_matrix,
+                z_index=slot.z_index,
+                blend_mode=slot.blend_mode,
+            )
+        )
+    return out
+
+
+def _is_overlap(a: ExtractedSlot, b: ExtractedSlot) -> bool:
+    ax2 = a.x + a.w
+    ay2 = a.y + a.h
+    bx2 = b.x + b.w
+    by2 = b.y + b.h
+    return a.x < bx2 and ax2 > b.x and a.y < by2 and ay2 > b.y
+
+
+def extract_psd_blueprint(
+    *,
+    template_id: str,
+    event_type: str,
+    orientation: str,
+    sheet_size: str,
+    style_type: str,
+    psd_path: Path,
+    preview_path: Path,
+    blueprint_path: Path,
+    masks_dir: Path,
+) -> BlueprintData:
+    if PSDImage is None:
+        raise RuntimeError("psd-tools is not available in this environment.")
+
+    psd = PSDImage.open(psd_path)
+    composite = psd.composite()
+    if composite is None:
+        raise ValueError("Could not render PSD preview.")
+    composite.save(preview_path)
+    canvas_width, canvas_height = composite.size
+
+    slots = _walk_slot_groups(psd)
+    slots = _save_slot_masks(slots, masks_dir, (canvas_width, canvas_height))
+
+    if not slots:
+        raise ValueError("No slots detected. Name PSD layers as slot-* (or use clearer placeholders).")
+
+    for slot in slots:
+        if slot.w <= 0 or slot.h <= 0:
+            raise ValueError(f"Invalid slot dimensions for {slot.slot_name}.")
+        if not slot.mask_path:
+            raise ValueError(f"Mask missing for {slot.slot_name}.")
+
+    sorted_slots = sorted(slots, key=lambda item: item.z_index)
+    overlap_map: dict[str, list[str]] = {}
+    for i, slot in enumerate(sorted_slots):
+        overlap_map[slot.slot_name] = []
+        for j, other in enumerate(sorted_slots):
+            if i == j:
+                continue
+            if _is_overlap(slot, other):
+                overlap_map[slot.slot_name].append(other.slot_name)
+
+    blueprint = BlueprintData(
+        template_id=template_id,
+        event_type=event_type,
+        orientation=orientation,
+        sheet_size=sheet_size,
+        style_type=style_type,
+        canvas=BlueprintCanvas(width=canvas_width, height=canvas_height),
+        slots=[
+            BlueprintSlot(
+                slot_name=s.slot_name,
+                bbox=SlotBBox(x=s.x, y=s.y, w=s.w, h=s.h),
+                bbox_norm=SlotBBoxNormalized(
+                    x=round(s.x / canvas_width, 6),
+                    y=round(s.y / canvas_height, 6),
+                    w=round(s.w / canvas_width, 6),
+                    h=round(s.h / canvas_height, 6),
+                ),
+                mask_type=s.mask_type,
+                vector_path=s.vector_path,
+                mask_path=s.mask_path,
+                transform_matrix=s.transform_matrix,
+                z_index=s.z_index,
+                blend_mode=s.blend_mode,
+                overlaps_with=overlap_map.get(s.slot_name, []),
+            )
+            for s in sorted_slots
+        ],
+    )
+
+    blueprint_path.parent.mkdir(parents=True, exist_ok=True)
+    blueprint_path.write_text(json.dumps(blueprint.model_dump(), indent=2), encoding="utf-8")
+    return blueprint
