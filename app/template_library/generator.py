@@ -22,7 +22,13 @@ from app.template_library.events import (
     EventPack,
     SceneRecipe,
 )
-from app.template_library.layouts import LAYOUTS, SHEET_PROFILES, STYLES, LayoutRecipe
+from app.template_library.layouts import (
+    LAYOUTS,
+    SHEET_PROFILES,
+    STYLES,
+    LayoutRecipe,
+    style_family_for,
+)
 
 LIBRARY_UUID_NS = uuid.UUID("b2222222-2222-4222-8222-222222222222")
 
@@ -408,6 +414,10 @@ def generate_template(
         instruction_convention_version="atu-slot-brief-v1",
         library_key=f"{pack.key}-{index:02d}",
         sheet_count=len(sheets),
+        style_family=style_family_for(style),
+        resolution_dpi=300,
+        color_mode="RGB",
+        bit_depth=8,
     )
 
 
@@ -476,6 +486,10 @@ def write_template_fixture(bp: BlueprintData, out_dir: Path) -> dict[str, Any]:
         "orientation": bp.orientation,
         "sheet_size": bp.sheet_size,
         "style_type": bp.style_type,
+        "style_family": bp.style_family,
+        "resolution_dpi": bp.resolution_dpi,
+        "color_mode": bp.color_mode,
+        "bit_depth": bp.bit_depth,
         "title": f"LIBRARY — {bp.event_type} — {bp.style_type}",
         "sheet_count": bp.sheet_count,
         "slot_count": len(bp.slots),
@@ -518,7 +532,10 @@ def generate_all_library(
                     "id": bp.template_id,
                     "key": bp.library_key,
                     "style_type": bp.style_type,
+                    "style_family": bp.style_family,
                     "sheet_size": bp.sheet_size,
+                    "resolution_dpi": bp.resolution_dpi,
+                    "bit_depth": bp.bit_depth,
                     "sheet_count": bp.sheet_count,
                     "slot_count": len(bp.slots),
                     "path": str(folder.relative_to(root)),

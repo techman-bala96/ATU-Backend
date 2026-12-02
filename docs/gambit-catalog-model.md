@@ -73,7 +73,9 @@ python -m scripts.seed_real_psd_pack --from-psd-dir /path/to/15X28 --force
 
 Fixtures live under `fixtures/real_psd_pack/` (blueprints + previews; not the 1.4 GB originals).
 
-`Traditional` is supported via the same `style_family` filter field when those packs are ingested.
+`Traditional` is supported via the same `style_family` filter field (cloned for all events in the all-events seed). Deprecated alias: `candy` → `candid`.
+
+See [all-events-templates-ready.md](./all-events-templates-ready.md).
 
 ## Related
 
