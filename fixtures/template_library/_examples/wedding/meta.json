@@ -1,0 +1,40 @@
+{
+  "id": "e2c40309-cc20-513d-aa63-3410758cb39a",
+  "key": "wedding-01",
+  "event_type": "Wedding",
+  "event_type_slug": "wedding",
+  "role_pack_slug": "wedding",
+  "orientation": "Landscape",
+  "sheet_size": "12x36",
+  "style_type": "Traditional Gold \u00b7 Compact 12-sheet #01",
+  "title": "LIBRARY \u2014 Wedding \u2014 Traditional Gold \u00b7 Compact 12-sheet #01",
+  "sheet_count": 12,
+  "slot_count": 27,
+  "specialty_sheets": [
+    {
+      "index": 1,
+      "kind": "flyleaf",
+      "specialty": "flyleaf",
+      "title": "Flyleaf"
+    },
+    {
+      "index": 4,
+      "kind": "transparent",
+      "specialty": "transparent",
+      "title": "Specialty Transparent"
+    },
+    {
+      "index": 6,
+      "kind": "chapter",
+      "specialty": null,
+      "title": "Chapter \u2014 Getting Ready"
+    },
+    {
+      "index": 9,
+      "kind": "chapter",
+      "specialty": null,
+      "title": "Chapter \u2014 Janavasam"
+    }
+  ],
+  "source": "template_library_generator"
+}

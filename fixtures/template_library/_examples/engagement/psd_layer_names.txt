@@ -1,0 +1,57 @@
+# Engagement — Traditional Gold · Compact 12-sheet #01
+# sheets=12 slots=31 convention=atu-slot-brief-v1
+
+## sheet 00 [cover] Cover
+slot-s00-cover-cover-hero__scene=couple__roles=groom+bride__faces=2__pose=full_body__chapter=cover__exclude=photographer+second_shooter
+
+## sheet 01 [flyleaf] Flyleaf
+slot-s01-flyleaf-welcome-plate__scene=entrance__roles=host+groom+bride__faces=2-4__pose=full_body__chapter=welcome__exclude=photographer+second_shooter__objects=decor
+
+## sheet 02 [spread] Spread 1 — Welcome
+slot-s02-spread-welcome-hero__scene=entrance__roles=host+groom+bride__faces=2-4__pose=full_body__chapter=welcome__exclude=photographer+second_shooter__objects=decor
+slot-s02-spread-welcome-a__scene=entrance__roles=host+groom+bride__faces=2-4__pose=full_body__chapter=welcome__exclude=photographer+second_shooter__objects=decor
+slot-s02-spread-welcome-b__scene=entrance__roles=host+groom+bride__faces=2-4__pose=full_body__chapter=welcome__exclude=photographer+second_shooter__objects=decor
+
+## sheet 03 [spread] Spread 2 — Ring
+slot-s03-spread-ring-hero__scene=ring__roles=groom+bride+ring_exchange_pair__faces=2__pose=close_up__chapter=ring__exclude=photographer+second_shooter__objects=ring
+
+## sheet 04 [transparent] Specialty Transparent
+slot-s04-transparent-welcome-inset__scene=entrance__roles=host+groom+bride__faces=2-4__pose=full_body__chapter=welcome__exclude=photographer+second_shooter__objects=decor
+
+## sheet 05 [spread] Spread 3 — Thamboolam
+slot-s05-spread-thamboolam-hero__scene=ritual__roles=groom+bride+thamboolam_helper__faces=2-6__pose=full_body__chapter=thamboolam__exclude=photographer+second_shooter__objects=thamboolam
+slot-s05-spread-thamboolam-a__scene=ritual__roles=groom+bride+thamboolam_helper__faces=2-6__pose=full_body__chapter=thamboolam__exclude=photographer+second_shooter__objects=thamboolam
+slot-s05-spread-thamboolam-b__scene=ritual__roles=groom+bride+thamboolam_helper__faces=2-6__pose=full_body__chapter=thamboolam__exclude=photographer+second_shooter__objects=thamboolam
+
+## sheet 06 [chapter] Chapter — Welcome
+slot-s06-chapter-welcome-opener__scene=entrance__roles=host+groom+bride__faces=2-4__pose=full_body__chapter=welcome__exclude=photographer+second_shooter__objects=decor
+
+## sheet 07 [spread] Spread 5 — Family
+slot-s07-spread-bride-side-tl__scene=family_group__roles=bride+bride_father+bride_mother+bride_sister__faces=4-10__pose=full_body__chapter=family__exclude=photographer+second_shooter
+slot-s07-spread-groom-side-tr__scene=family_group__roles=groom+groom_father+groom_mother+groom_brother__faces=4-10__pose=full_body__chapter=family__exclude=photographer+second_shooter
+slot-s07-spread-family-both-bl__scene=family_group__roles=groom+bride+bride_father+bride_mother+groom_father+groom_mother__faces=6-12__pose=full_body__chapter=family__exclude=photographer+second_shooter
+slot-s07-spread-bride-side-br__scene=family_group__roles=bride+bride_father+bride_mother+bride_sister__faces=4-10__pose=full_body__chapter=family__exclude=photographer+second_shooter
+
+## sheet 08 [spread] Spread 6 — Blessing
+slot-s08-spread-blessing-hero__scene=blessing__roles=groom+bride+priest__faces=3-6__pose=full_body__chapter=blessing__exclude=photographer+second_shooter
+slot-s08-spread-blessing-a__scene=blessing__roles=groom+bride+priest__faces=3-6__pose=full_body__chapter=blessing__exclude=photographer+second_shooter
+slot-s08-spread-blessing-b__scene=blessing__roles=groom+bride+priest__faces=3-6__pose=full_body__chapter=blessing__exclude=photographer+second_shooter
+
+## sheet 09 [chapter] Chapter — Ring
+slot-s09-chapter-ring-opener__scene=ring__roles=groom+bride+ring_exchange_pair__faces=2__pose=close_up__chapter=ring__exclude=photographer+second_shooter__objects=ring
+
+## sheet 10 [spread] Spread 8 — Welcome
+slot-s10-spread-welcome-tl__scene=entrance__roles=host+groom+bride__faces=2-4__pose=full_body__chapter=welcome__exclude=photographer+second_shooter__objects=decor
+slot-s10-spread-welcome-tr__scene=entrance__roles=host+groom+bride__faces=2-4__pose=full_body__chapter=welcome__exclude=photographer+second_shooter__objects=decor
+slot-s10-spread-welcome-bl__scene=entrance__roles=host+groom+bride__faces=2-4__pose=full_body__chapter=welcome__exclude=photographer+second_shooter__objects=decor
+slot-s10-spread-welcome-br__scene=entrance__roles=host+groom+bride__faces=2-4__pose=full_body__chapter=welcome__exclude=photographer+second_shooter__objects=decor
+
+## sheet 11 [closing] Closing
+slot-s11-closing-friends-a__scene=group__roles=groom+bride+friend__faces=4-10__pose=candid__chapter=candid__exclude=photographer+second_shooter
+slot-s11-closing-friends-b__scene=group__roles=groom+bride+friend__faces=4-10__pose=candid__chapter=candid__exclude=photographer+second_shooter
+slot-s11-closing-friends-c__scene=group__roles=groom+bride+friend__faces=4-10__pose=candid__chapter=candid__exclude=photographer+second_shooter
+slot-s11-closing-friends-d__scene=group__roles=groom+bride+friend__faces=4-10__pose=candid__chapter=candid__exclude=photographer+second_shooter
+slot-s11-closing-friends-e__scene=group__roles=groom+bride+friend__faces=4-10__pose=candid__chapter=candid__exclude=photographer+second_shooter
+slot-s11-closing-friends-f__scene=group__roles=groom+bride+friend__faces=4-10__pose=candid__chapter=candid__exclude=photographer+second_shooter
+slot-s11-closing-friends-g__scene=group__roles=groom+bride+friend__faces=4-10__pose=candid__chapter=candid__exclude=photographer+second_shooter
+slot-s11-closing-friends-h__scene=group__roles=groom+bride+friend__faces=4-10__pose=candid__chapter=candid__exclude=photographer+second_shooter

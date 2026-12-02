@@ -1,0 +1,40 @@
+{
+  "id": "4558b53a-54c1-5551-b2a7-4b75fe9b009e",
+  "key": "baby_shower-01",
+  "event_type": "Baby Shower",
+  "event_type_slug": "baby_shower",
+  "role_pack_slug": "baby_shower",
+  "orientation": "Landscape",
+  "sheet_size": "12x36",
+  "style_type": "Traditional Gold \u00b7 Compact 12-sheet #01",
+  "title": "LIBRARY \u2014 Baby Shower \u2014 Traditional Gold \u00b7 Compact 12-sheet #01",
+  "sheet_count": 12,
+  "slot_count": 21,
+  "specialty_sheets": [
+    {
+      "index": 1,
+      "kind": "flyleaf",
+      "specialty": "flyleaf",
+      "title": "Flyleaf"
+    },
+    {
+      "index": 4,
+      "kind": "acetate",
+      "specialty": "acetate",
+      "title": "Specialty Acetate"
+    },
+    {
+      "index": 6,
+      "kind": "chapter",
+      "specialty": null,
+      "title": "Chapter \u2014 Hero"
+    },
+    {
+      "index": 9,
+      "kind": "chapter",
+      "specialty": null,
+      "title": "Chapter \u2014 Couple"
+    }
+  ],
+  "source": "template_library_generator"
+}

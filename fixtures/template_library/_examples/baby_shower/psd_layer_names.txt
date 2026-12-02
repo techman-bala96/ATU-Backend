@@ -1,0 +1,47 @@
+# Baby Shower — Traditional Gold · Compact 12-sheet #01
+# sheets=12 slots=21 convention=atu-slot-brief-v1
+
+## sheet 00 [cover] Cover
+slot-s00-cover-cover-hero__scene=portrait__roles=expectant_mother__faces=1-2__pose=full_body__chapter=cover__exclude=photographer+second_shooter
+
+## sheet 01 [flyleaf] Flyleaf
+slot-s01-flyleaf-mother-hero-plate__scene=portrait__roles=expectant_mother__faces=1__pose=full_body__chapter=hero__exclude=photographer+second_shooter
+
+## sheet 02 [spread] Spread 1 — Hero
+slot-s02-spread-mother-hero-hero__scene=portrait__roles=expectant_mother__faces=1__pose=full_body__chapter=hero__exclude=photographer+second_shooter
+
+## sheet 03 [spread] Spread 2 — Couple
+slot-s03-spread-couple-hero__scene=couple__roles=expectant_mother+partner__faces=2__pose=full_body__chapter=couple__exclude=photographer+second_shooter
+
+## sheet 04 [acetate] Specialty Acetate
+slot-s04-acetate-mother-hero-inset__scene=portrait__roles=expectant_mother__faces=1__pose=full_body__chapter=hero__exclude=photographer+second_shooter
+
+## sheet 05 [spread] Spread 3 — Maternal
+slot-s05-spread-maternal-a__scene=family_group__roles=expectant_mother+mother_of_expectant+father_of_expectant__faces=3-6__pose=full_body__chapter=maternal__exclude=photographer+second_shooter
+slot-s05-spread-siblings-b__scene=family_group__roles=expectant_mother+sister_of_expectant+aunt__faces=3-6__pose=full_body__chapter=maternal__exclude=photographer+second_shooter
+slot-s05-spread-siblings-c__scene=family_group__roles=expectant_mother+sister_of_expectant+aunt__faces=3-6__pose=full_body__chapter=maternal__exclude=photographer+second_shooter
+
+## sheet 06 [chapter] Chapter — Hero
+slot-s06-chapter-mother-hero-opener__scene=portrait__roles=expectant_mother__faces=1__pose=full_body__chapter=hero__exclude=photographer+second_shooter
+
+## sheet 07 [spread] Spread 5 — Gifts
+slot-s07-spread-gifts-hero__scene=group__roles=expectant_mother+gift_table_lead__faces=2-6__pose=half_body__chapter=gifts__exclude=photographer+second_shooter__objects=gifts
+slot-s07-spread-gifts-a__scene=group__roles=expectant_mother+gift_table_lead__faces=2-6__pose=half_body__chapter=gifts__exclude=photographer+second_shooter__objects=gifts
+slot-s07-spread-gifts-b__scene=group__roles=expectant_mother+gift_table_lead__faces=2-6__pose=half_body__chapter=gifts__exclude=photographer+second_shooter__objects=gifts
+
+## sheet 08 [spread] Spread 6 — Games
+slot-s08-spread-games-a__scene=candid__roles=expectant_mother+friend_of_mother__faces=3-8__pose=candid__chapter=games__exclude=photographer+second_shooter
+slot-s08-spread-games-b__scene=candid__roles=expectant_mother+friend_of_mother__faces=3-8__pose=candid__chapter=games__exclude=photographer+second_shooter
+slot-s08-spread-games-c__scene=candid__roles=expectant_mother+friend_of_mother__faces=3-8__pose=candid__chapter=games__exclude=photographer+second_shooter
+
+## sheet 09 [chapter] Chapter — Couple
+slot-s09-chapter-couple-opener__scene=couple__roles=expectant_mother+partner__faces=2__pose=full_body__chapter=couple__exclude=photographer+second_shooter
+
+## sheet 10 [spread] Spread 8 — Hero
+slot-s10-spread-mother-hero-hero__scene=portrait__roles=expectant_mother__faces=1__pose=full_body__chapter=hero__exclude=photographer+second_shooter
+
+## sheet 11 [closing] Closing
+slot-s11-closing-decor-tl__scene=decor__roles=any__faces=0__pose=detail__chapter=decor__exclude=photographer+second_shooter__objects=decor+cake
+slot-s11-closing-decor-tr__scene=decor__roles=any__faces=0__pose=detail__chapter=decor__exclude=photographer+second_shooter__objects=decor+cake
+slot-s11-closing-decor-bl__scene=decor__roles=any__faces=0__pose=detail__chapter=decor__exclude=photographer+second_shooter__objects=decor+cake
+slot-s11-closing-decor-br__scene=decor__roles=any__faces=0__pose=detail__chapter=decor__exclude=photographer+second_shooter__objects=decor+cake

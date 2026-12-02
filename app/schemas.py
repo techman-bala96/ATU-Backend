@@ -36,6 +36,8 @@ class SlotBrief(BaseModel):
     free_text: str | None = None
     raw_layer_name: str | None = None
     source: str | None = None
+    sheet_index: int | None = None
+    sheet_kind: str | None = None
 
 
 class BlueprintSlot(BaseModel):
@@ -58,6 +60,17 @@ class BlueprintCanvas(BaseModel):
     height: int
 
 
+class BlueprintSheet(BaseModel):
+    """One physical/design sheet inside a multi-sheet Indian album template."""
+
+    sheet_index: int
+    sheet_kind: str  # cover | flyleaf | transparent | chapter | spread | specialty | closing
+    title: str
+    specialty: str | None = None  # flyleaf | transparent | acetate | die_cut | gatefold | None
+    chapter: str | None = None
+    slots: list[BlueprintSlot] = Field(default_factory=list)
+
+
 class BlueprintData(BaseModel):
     template_id: str
     event_type: str
@@ -66,7 +79,10 @@ class BlueprintData(BaseModel):
     style_type: str
     canvas: BlueprintCanvas
     slots: list[BlueprintSlot]
+    sheets: list[BlueprintSheet] = Field(default_factory=list)
     instruction_convention_version: str = "atu-slot-brief-v1"
+    library_key: str | None = None
+    sheet_count: int | None = None
 
 
 class TemplateOut(BaseModel):
@@ -87,3 +103,6 @@ class TemplateOut(BaseModel):
 
 class TemplateDetail(TemplateOut):
     slots: list[BlueprintSlot] = Field(default_factory=list)
+    sheets: list[BlueprintSheet] = Field(default_factory=list)
+    sheet_count: int | None = None
+    library_key: str | None = None
