@@ -6,3 +6,19 @@ __pycache__/
 *.pyd
 *.db
 storage/
+
+# Full 50×event library is generated on demand (see scripts/generate_template_library.py).
+# Keep catalog.json + _examples/ committed; ignore regenerated event trees.
+fixtures/template_library/wedding/
+fixtures/template_library/reception/
+fixtures/template_library/engagement/
+fixtures/template_library/baby_shower/
+fixtures/template_library/valaikappu/
+fixtures/template_library/birthday/
+fixtures/template_library/corporate/
+fixtures/template_library/maternity/
+fixtures/template_library/retirement/
+fixtures/template_library/upanayanam/
+fixtures/template_library/housewarming/
+fixtures/template_library/anniversary/
+fixtures/template_library/annaprasanam/

@@ -1,0 +1,54 @@
+# Birthday — Traditional Gold · Compact 12-sheet #01
+# sheets=12 slots=28 convention=atu-slot-brief-v1
+
+## sheet 00 [cover] Cover
+slot-s00-cover-cover-hero__scene=stage__roles=birthday_person__faces=1-2__pose=full_body__chapter=cover__exclude=photographer+second_shooter
+
+## sheet 01 [flyleaf] Flyleaf
+slot-s01-flyleaf-stage-hero-plate__scene=stage__roles=birthday_person+mother+father__faces=1-3__pose=full_body__chapter=stage__exclude=photographer+second_shooter
+
+## sheet 02 [spread] Spread 1 — Stage
+slot-s02-spread-stage-hero-left__scene=stage__roles=birthday_person+mother+father__faces=1-3__pose=full_body__chapter=stage__exclude=photographer+second_shooter
+slot-s02-spread-stage-hero-couple__scene=stage__roles=birthday_person+mother+father__faces=1-3__pose=full_body__chapter=stage__exclude=photographer+second_shooter
+slot-s02-spread-stage-hero-right__scene=stage__roles=birthday_person+mother+father__faces=1-3__pose=full_body__chapter=stage__exclude=photographer+second_shooter
+
+## sheet 03 [spread] Spread 2 — Cake
+slot-s03-spread-cake-left__scene=cake__roles=birthday_person+cake_helper__faces=2-4__pose=half_body__chapter=cake__exclude=photographer+second_shooter__objects=cake
+slot-s03-spread-cake-couple__scene=cake__roles=birthday_person+cake_helper__faces=2-4__pose=half_body__chapter=cake__exclude=photographer+second_shooter__objects=cake
+slot-s03-spread-cake-right__scene=cake__roles=birthday_person+cake_helper__faces=2-4__pose=half_body__chapter=cake__exclude=photographer+second_shooter__objects=cake
+
+## sheet 04 [acetate] Specialty Acetate
+slot-s04-acetate-stage-hero-inset__scene=stage__roles=birthday_person+mother+father__faces=1-3__pose=full_body__chapter=stage__exclude=photographer+second_shooter
+
+## sheet 05 [spread] Spread 3 — Family
+slot-s05-spread-family-pano__scene=family_group__roles=birthday_person+mother+father+sibling+grandmother__faces=4-10__pose=full_body__chapter=family__exclude=photographer+second_shooter
+slot-s05-spread-parents-a__scene=portrait__roles=birthday_person+mother+father__faces=2-3__pose=full_body__chapter=family__exclude=photographer+second_shooter
+slot-s05-spread-grandparents-b__scene=family_group__roles=birthday_person+grandmother+grandfather__faces=2-5__pose=full_body__chapter=family__exclude=photographer+second_shooter
+slot-s05-spread-family-c__scene=family_group__roles=birthday_person+mother+father+sibling+grandmother__faces=4-10__pose=full_body__chapter=family__exclude=photographer+second_shooter
+
+## sheet 06 [chapter] Chapter — Stage
+slot-s06-chapter-stage-hero-opener__scene=stage__roles=birthday_person+mother+father__faces=1-3__pose=full_body__chapter=stage__exclude=photographer+second_shooter
+
+## sheet 07 [spread] Spread 5 — Candid
+slot-s07-spread-games-hero__scene=candid__roles=birthday_person+best_friend__faces=2-8__pose=candid__chapter=candid__exclude=photographer+second_shooter
+slot-s07-spread-games-a__scene=candid__roles=birthday_person+best_friend__faces=2-8__pose=candid__chapter=candid__exclude=photographer+second_shooter
+slot-s07-spread-games-b__scene=candid__roles=birthday_person+best_friend__faces=2-8__pose=candid__chapter=candid__exclude=photographer+second_shooter
+slot-s07-spread-games-c__scene=candid__roles=birthday_person+best_friend__faces=2-8__pose=candid__chapter=candid__exclude=photographer+second_shooter
+slot-s07-spread-games-d__scene=candid__roles=birthday_person+best_friend__faces=2-8__pose=candid__chapter=candid__exclude=photographer+second_shooter
+
+## sheet 08 [spread] Spread 6 — Decor
+slot-s08-spread-decor-tl__scene=decor__roles=any__faces=0__pose=detail__chapter=decor__exclude=photographer+second_shooter__objects=decor+balloons+cake
+slot-s08-spread-decor-tr__scene=decor__roles=any__faces=0__pose=detail__chapter=decor__exclude=photographer+second_shooter__objects=decor+balloons+cake
+slot-s08-spread-decor-bl__scene=decor__roles=any__faces=0__pose=detail__chapter=decor__exclude=photographer+second_shooter__objects=decor+balloons+cake
+slot-s08-spread-decor-br__scene=decor__roles=any__faces=0__pose=detail__chapter=decor__exclude=photographer+second_shooter__objects=decor+balloons+cake
+
+## sheet 09 [chapter] Chapter — Cake
+slot-s09-chapter-cake-opener__scene=cake__roles=birthday_person+cake_helper__faces=2-4__pose=half_body__chapter=cake__exclude=photographer+second_shooter__objects=cake
+
+## sheet 10 [spread] Spread 8 — Stage
+slot-s10-spread-stage-hero-left__scene=stage__roles=birthday_person+mother+father__faces=1-3__pose=full_body__chapter=stage__exclude=photographer+second_shooter
+slot-s10-spread-stage-hero-couple__scene=stage__roles=birthday_person+mother+father__faces=1-3__pose=full_body__chapter=stage__exclude=photographer+second_shooter
+slot-s10-spread-stage-hero-right__scene=stage__roles=birthday_person+mother+father__faces=1-3__pose=full_body__chapter=stage__exclude=photographer+second_shooter
+
+## sheet 11 [closing] Closing
+slot-s11-closing-honoree-hero__scene=portrait__roles=birthday_person+spouse__faces=1-2__pose=full_body__chapter=ritual__exclude=photographer+second_shooter

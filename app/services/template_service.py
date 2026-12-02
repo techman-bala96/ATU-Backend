@@ -1,6 +1,7 @@
 """Template use-cases: filesystem + blueprint extraction + repository (SRP per layer)."""
 from __future__ import annotations
 
+import json
 import shutil
 import uuid
 from pathlib import Path
@@ -12,7 +13,7 @@ from app.blueprint import extract_psd_blueprint
 from app.models import Template, TemplateSlot
 from app.rendering import render_template
 from app.repositories.template_repository import TemplateRepository
-from app.schemas import BlueprintSlot, SlotBrief, TemplateDetail, TemplateOut
+from app.schemas import BlueprintSheet, BlueprintSlot, SlotBrief, TemplateDetail, TemplateOut
 from app.storage import (
     build_template_folder,
     ensure_dir,
@@ -160,6 +161,28 @@ class TemplateService:
         )
         return [TemplateOut.model_validate(item) for item in items]
 
+    def _load_blueprint_extras(self, template: Template) -> tuple[list[BlueprintSheet], int | None, str | None]:
+        """Read multi-sheet metadata from on-disk blueprint.json when present."""
+        blueprint_url = template.blueprint_path or ""
+        rel = blueprint_url.split("/storage/", 1)[-1] if "/storage/" in blueprint_url else None
+        if not rel:
+            return [], None, None
+        blueprint_file = Path("storage") / rel
+        if not blueprint_file.exists():
+            return [], None, None
+        try:
+            raw = json.loads(blueprint_file.read_text(encoding="utf-8"))
+        except Exception:
+            return [], None, None
+        sheets_raw = raw.get("sheets") or []
+        sheets: list[BlueprintSheet] = []
+        for item in sheets_raw:
+            try:
+                sheets.append(BlueprintSheet.model_validate(item))
+            except Exception:
+                continue
+        return sheets, raw.get("sheet_count"), raw.get("library_key")
+
     async def get_template_detail(self, template_id: str) -> TemplateDetail | None:
         template = await self._templates.get_with_slots(template_id)
         if not template:
@@ -168,9 +191,13 @@ class TemplateService:
             _slot_row_to_blueprint(s)
             for s in sorted(template.slots, key=lambda slot: slot.z_index)
         ]
+        sheets, sheet_count, library_key = self._load_blueprint_extras(template)
         return TemplateDetail(
             **TemplateOut.model_validate(template).model_dump(),
             slots=slots,
+            sheets=sheets,
+            sheet_count=sheet_count if sheet_count is not None else (len(sheets) or None),
+            library_key=library_key,
         )
 
     async def get_template_slots(self, template_id: str) -> list[BlueprintSlot] | None:

@@ -1,0 +1,51 @@
+# Valaikappu — Traditional Gold · Compact 12-sheet #01
+# sheets=12 slots=25 convention=atu-slot-brief-v1
+
+## sheet 00 [cover] Cover
+slot-s00-cover-cover-hero__scene=bangle__roles=expectant_mother__faces=1-2__pose=full_body__chapter=cover__exclude=photographer+second_shooter__objects=bangles
+
+## sheet 01 [flyleaf] Flyleaf
+slot-s01-flyleaf-bangle-plate__scene=bangle__roles=expectant_mother+bangle_ritual_lead__faces=2-4__pose=half_body__chapter=bangle__exclude=photographer+second_shooter__objects=bangles
+
+## sheet 02 [spread] Spread 1 — Bangle
+slot-s02-spread-hero-close-hero__scene=portrait__roles=expectant_mother__faces=1__pose=close_up__chapter=bangle__exclude=photographer+second_shooter__objects=bangles
+
+## sheet 03 [spread] Spread 2 — Blessing
+slot-s03-spread-mil-bless-a__scene=blessing__roles=expectant_mother+mother_in_law__faces=2__pose=half_body__chapter=blessing__exclude=photographer+second_shooter__objects=bangles
+slot-s03-spread-mil-bless-b__scene=blessing__roles=expectant_mother+mother_in_law__faces=2__pose=half_body__chapter=blessing__exclude=photographer+second_shooter__objects=bangles
+slot-s03-spread-mil-bless-c__scene=blessing__roles=expectant_mother+mother_in_law__faces=2__pose=half_body__chapter=blessing__exclude=photographer+second_shooter__objects=bangles
+
+## sheet 04 [transparent] Specialty Transparent
+slot-s04-transparent-hero-close-inset__scene=portrait__roles=expectant_mother__faces=1__pose=close_up__chapter=bangle__exclude=photographer+second_shooter__objects=bangles
+
+## sheet 05 [spread] Spread 3 — Women
+slot-s05-spread-women-pano__scene=family_group__roles=expectant_mother+grandmother+aunt+mother_of_expectant__faces=4-10__pose=full_body__chapter=women__exclude=photographer+second_shooter
+slot-s05-spread-friends-a__scene=group__roles=expectant_mother+friend_of_mother__faces=3-8__pose=candid__chapter=women__exclude=photographer+second_shooter
+slot-s05-spread-women-b__scene=family_group__roles=expectant_mother+grandmother+aunt+mother_of_expectant__faces=4-10__pose=full_body__chapter=women__exclude=photographer+second_shooter
+slot-s05-spread-friends-c__scene=group__roles=expectant_mother+friend_of_mother__faces=3-8__pose=candid__chapter=women__exclude=photographer+second_shooter
+
+## sheet 06 [chapter] Chapter — Bangle
+slot-s06-chapter-hero-close-opener__scene=portrait__roles=expectant_mother__faces=1__pose=close_up__chapter=bangle__exclude=photographer+second_shooter__objects=bangles
+
+## sheet 07 [spread] Spread 5 — Family
+slot-s07-spread-family-tl__scene=family_group__roles=expectant_mother+partner+mother_of_expectant+father_of_expectant+mother_in_law__faces=4-10__pose=full_body__chapter=family__exclude=photographer+second_shooter
+slot-s07-spread-family-tr__scene=family_group__roles=expectant_mother+partner+mother_of_expectant+father_of_expectant+mother_in_law__faces=4-10__pose=full_body__chapter=family__exclude=photographer+second_shooter
+slot-s07-spread-family-bl__scene=family_group__roles=expectant_mother+partner+mother_of_expectant+father_of_expectant+mother_in_law__faces=4-10__pose=full_body__chapter=family__exclude=photographer+second_shooter
+slot-s07-spread-family-br__scene=family_group__roles=expectant_mother+partner+mother_of_expectant+father_of_expectant+mother_in_law__faces=4-10__pose=full_body__chapter=family__exclude=photographer+second_shooter
+
+## sheet 08 [spread] Spread 6 — Ritual
+slot-s08-spread-seemantham-hero__scene=ritual__roles=expectant_mother+priest+mother_of_expectant__faces=2-5__pose=full_body__chapter=ritual__exclude=photographer+second_shooter__objects=lamp
+slot-s08-spread-seemantham-a__scene=ritual__roles=expectant_mother+priest+mother_of_expectant__faces=2-5__pose=full_body__chapter=ritual__exclude=photographer+second_shooter__objects=lamp
+slot-s08-spread-seemantham-b__scene=ritual__roles=expectant_mother+priest+mother_of_expectant__faces=2-5__pose=full_body__chapter=ritual__exclude=photographer+second_shooter__objects=lamp
+
+## sheet 09 [chapter] Chapter — Blessing
+slot-s09-chapter-mil-bless-opener__scene=blessing__roles=expectant_mother+mother_in_law__faces=2__pose=half_body__chapter=blessing__exclude=photographer+second_shooter__objects=bangles
+
+## sheet 10 [spread] Spread 8 — Bangle
+slot-s10-spread-hero-close-hero__scene=portrait__roles=expectant_mother__faces=1__pose=close_up__chapter=bangle__exclude=photographer+second_shooter__objects=bangles
+
+## sheet 11 [closing] Closing
+slot-s11-closing-decor-tl__scene=decor__roles=any__faces=0__pose=detail__chapter=decor__exclude=photographer+second_shooter__objects=bangles+decor
+slot-s11-closing-decor-tr__scene=decor__roles=any__faces=0__pose=detail__chapter=decor__exclude=photographer+second_shooter__objects=bangles+decor
+slot-s11-closing-decor-bl__scene=decor__roles=any__faces=0__pose=detail__chapter=decor__exclude=photographer+second_shooter__objects=bangles+decor
+slot-s11-closing-decor-br__scene=decor__roles=any__faces=0__pose=detail__chapter=decor__exclude=photographer+second_shooter__objects=bangles+decor

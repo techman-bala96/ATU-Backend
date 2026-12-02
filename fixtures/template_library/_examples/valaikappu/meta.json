@@ -1,0 +1,40 @@
+{
+  "id": "f362e43d-5c3b-562e-a0ba-475de3509716",
+  "key": "valaikappu-01",
+  "event_type": "Valaikappu",
+  "event_type_slug": "valaikappu",
+  "role_pack_slug": "baby_shower",
+  "orientation": "Landscape",
+  "sheet_size": "12x36",
+  "style_type": "Traditional Gold \u00b7 Compact 12-sheet #01",
+  "title": "LIBRARY \u2014 Valaikappu \u2014 Traditional Gold \u00b7 Compact 12-sheet #01",
+  "sheet_count": 12,
+  "slot_count": 25,
+  "specialty_sheets": [
+    {
+      "index": 1,
+      "kind": "flyleaf",
+      "specialty": "flyleaf",
+      "title": "Flyleaf"
+    },
+    {
+      "index": 4,
+      "kind": "transparent",
+      "specialty": "transparent",
+      "title": "Specialty Transparent"
+    },
+    {
+      "index": 6,
+      "kind": "chapter",
+      "specialty": null,
+      "title": "Chapter \u2014 Bangle"
+    },
+    {
+      "index": 9,
+      "kind": "chapter",
+      "specialty": null,
+      "title": "Chapter \u2014 Blessing"
+    }
+  ],
+  "source": "template_library_generator"
+}
