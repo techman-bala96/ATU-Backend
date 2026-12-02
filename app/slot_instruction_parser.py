@@ -155,8 +155,22 @@ INDUSTRY_SLOT_RE = re.compile(
     r"^(?:slot[-_\s]?|frame[-_\s]?|photo[-_\s]?|placeholder[-_\s]?|pbdtpl[-_\s]?)(\d+)\s*$",
     re.IGNORECASE,
 )
+# Photoshop default shape placeholders (Drive 15×28 packs use "Rectangle N" / "Rectangle N copy M").
+SHAPE_FRAME_NAME_RE = re.compile(
+    r"^(?:"
+    r"rectangle|ellipse|polygon|"
+    r"rounded[\s_-]*rectangle|"
+    r"custom[\s_-]*shape"
+    r")"
+    r"(?:\s+\d+)?"
+    r"(?:\s+copy(?:\s+\d+)?)?"
+    r"\s*$",
+    re.IGNORECASE,
+)
 SLOT_PREFIX_RE = re.compile(r"^slot[-_]", re.IGNORECASE)
 INSTR_PREFIX_RE = re.compile(r"^(?:instr|instruction|note|brief)[-_]", re.IGNORECASE)
+# Photo-candidate filter: exclude tiny accent bars under Bride/Groom labels.
+DEFAULT_SHAPE_FRAME_MIN_SIDE_PX = 200
 KV_UNDERSCORE_RE = re.compile(
     r"__(scene|roles?|include|exclude|faces?|count|pose|objects?|obj|chapter|note|text)="
     r"((?:(?!__).)+?)(?=__|$|\|)",
@@ -183,6 +197,7 @@ class SlotBrief:
     free_text: str | None = None
     raw_layer_name: str | None = None
     source: str = "layer_name"
+    needs_briefing: bool | None = None
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
@@ -192,6 +207,8 @@ class SlotBrief:
             if value is None:
                 continue
             if isinstance(value, list) and not value:
+                continue
+            if key == "needs_briefing" and value is False:
                 continue
             out[key] = value
         return out
@@ -266,6 +283,17 @@ def is_slot_layer_name(name: str) -> bool:
     return bool(INDUSTRY_SLOT_RE.match(base))
 
 
+def is_shape_frame_layer_name(name: str) -> bool:
+    """True for Photoshop shape placeholders like 'Rectangle 1 copy 4'."""
+    text = name.strip()
+    if not text:
+        return False
+    if is_slot_layer_name(text):
+        return False
+    base = text.split("|", 1)[0].split("__", 1)[0].strip()
+    return bool(SHAPE_FRAME_NAME_RE.match(base))
+
+
 def is_instruction_layer_name(name: str) -> bool:
     return bool(INSTR_PREFIX_RE.match(name.strip()))
 
@@ -281,6 +309,23 @@ def normalize_slot_name(name: str) -> str:
     if not SLOT_PREFIX_RE.match(cleaned):
         cleaned = f"slot-{cleaned}"
     return cleaned.lower()
+
+
+def parse_shape_frame_slot(layer_name: str) -> tuple[str, None, SlotBrief]:
+    """Geometry-only shape frame: never invent role/scene briefs.
+
+    Returns empty instruction_text and a slot_brief marked needs_briefing so
+    catalog ingest can detect slots from Rectangle* frames without fabricating
+    who/what content that was not authored in the PSD.
+    """
+    raw = layer_name.strip()
+    slot_name = normalize_slot_name(raw)
+    brief = SlotBrief(
+        raw_layer_name=raw,
+        source="shape_frame",
+        needs_briefing=True,
+    )
+    return slot_name, None, brief
 
 
 def _extract_kv_pairs(name: str) -> tuple[dict[str, str], str | None]:

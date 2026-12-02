@@ -23,6 +23,9 @@ class SlotBrief(BaseModel):
 
     Consumed by AGI for matching (roles, counts, scene) while `instruction_text`
     remains the human-readable briefing string.
+
+    Shape-frame detections (Rectangle N, …) set `needs_briefing=True` and leave
+    role/scene fields empty — never invent who/what from geometry alone.
     """
 
     scene_type: str | None = None
@@ -38,6 +41,7 @@ class SlotBrief(BaseModel):
     source: str | None = None
     sheet_index: int | None = None
     sheet_kind: str | None = None
+    needs_briefing: bool | None = None
 
 
 class BlueprintSlot(BaseModel):
@@ -83,6 +87,11 @@ class BlueprintData(BaseModel):
     instruction_convention_version: str = "atu-slot-brief-v1"
     library_key: str | None = None
     sheet_count: int | None = None
+    # Catalog filters after event type: Traditional|Candid → size → dpi → bit depth.
+    style_family: str | None = None  # traditional | candid
+    resolution_dpi: int | None = None
+    color_mode: str | None = None  # RGB | CMYK | …
+    bit_depth: int | None = None  # 8 | 16
 
 
 class TemplateOut(BaseModel):
@@ -97,6 +106,10 @@ class TemplateOut(BaseModel):
     canvas_width: int
     canvas_height: int
     created_at: datetime
+    style_family: str | None = None
+    resolution_dpi: int | None = None
+    color_mode: str | None = None
+    bit_depth: int | None = None
 
     model_config = {"from_attributes": True}
 

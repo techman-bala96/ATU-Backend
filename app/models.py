@@ -15,6 +15,11 @@ class Template(Base):
     orientation: Mapped[str] = mapped_column(String(64), index=True)
     sheet_size: Mapped[str] = mapped_column(String(64), index=True)
     style_type: Mapped[str] = mapped_column(String(180), index=True)
+    # Gambit catalog filters (after event): Traditional|Candid → size → dpi → bit.
+    style_family: Mapped[str | None] = mapped_column(String(32), index=True, nullable=True)
+    resolution_dpi: Mapped[int | None] = mapped_column(Integer, index=True, nullable=True)
+    color_mode: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    bit_depth: Mapped[int | None] = mapped_column(Integer, index=True, nullable=True)
     folder_path: Mapped[str] = mapped_column(Text)
     preview_url: Mapped[str] = mapped_column(Text)
     blueprint_path: Mapped[str] = mapped_column(Text)

@@ -1,0 +1,209 @@
+{
+  "template_id": "1dbaac80-6fae-51cc-87d4-8bf79cc819f0",
+  "event_type": "wedding",
+  "orientation": "landscape",
+  "sheet_size": "15x28",
+  "style_type": "candid-drive-15x28",
+  "style_family": "candid",
+  "resolution_dpi": 300,
+  "color_mode": "RGB",
+  "bit_depth": 16,
+  "canvas": {
+    "width": 8400,
+    "height": 4500
+  },
+  "slots": [
+    {
+      "slot_name": "slot-rectangle-1",
+      "bbox": {
+        "x": 6054,
+        "y": 0,
+        "w": 2346,
+        "h": 4500
+      },
+      "bbox_norm": {
+        "x": 0.720714,
+        "y": 0.0,
+        "w": 0.279286,
+        "h": 1.0
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 1",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 0,
+      "blend_mode": "normal",
+      "overlaps_with": [
+        "slot-rectangle-1-copy-4",
+        "slot-rectangle-1-copy-5",
+        "slot-rectangle-1-copy-6"
+      ]
+    },
+    {
+      "slot_name": "slot-rectangle-1-copy-4",
+      "bbox": {
+        "x": 4390,
+        "y": 3101,
+        "w": 2239,
+        "h": 1112
+      },
+      "bbox_norm": {
+        "x": 0.522619,
+        "y": 0.689111,
+        "w": 0.266548,
+        "h": 0.247111
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 1 copy 4",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 1,
+      "blend_mode": "normal",
+      "overlaps_with": [
+        "slot-rectangle-1"
+      ]
+    },
+    {
+      "slot_name": "slot-rectangle-1-copy-5",
+      "bbox": {
+        "x": 4390,
+        "y": 1989,
+        "w": 2239,
+        "h": 1112
+      },
+      "bbox_norm": {
+        "x": 0.522619,
+        "y": 0.442,
+        "w": 0.266548,
+        "h": 0.247111
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 1 copy 5",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 2,
+      "blend_mode": "normal",
+      "overlaps_with": [
+        "slot-rectangle-1"
+      ]
+    },
+    {
+      "slot_name": "slot-rectangle-1-copy-6",
+      "bbox": {
+        "x": 4390,
+        "y": 867,
+        "w": 2239,
+        "h": 1112
+      },
+      "bbox_norm": {
+        "x": 0.522619,
+        "y": 0.192667,
+        "w": 0.266548,
+        "h": 0.247111
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 1 copy 6",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 3,
+      "blend_mode": "normal",
+      "overlaps_with": [
+        "slot-rectangle-1"
+      ]
+    },
+    {
+      "slot_name": "slot-rectangle-2",
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "w": 4200,
+        "h": 4500
+      },
+      "bbox_norm": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 0.5,
+        "h": 1.0
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 2",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 4,
+      "blend_mode": "normal",
+      "overlaps_with": []
+    }
+  ],
+  "sheets": [],
+  "instruction_convention_version": "atu-slot-brief-v1",
+  "library_key": "real-psd-candid-15x28/15x28-1_10",
+  "sheet_count": 1,
+  "source_psd": "1 (10).psd",
+  "pack": "drive-15X28",
+  "notes": "Geometry from Drive 15X28 Rectangle shape frames; briefs intentionally empty (needs_briefing)."
+}

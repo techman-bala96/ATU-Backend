@@ -1,0 +1,78 @@
+{
+  "pack": "drive-15X28-candid",
+  "style_family": "candid",
+  "sheet_size": "15x28",
+  "resolution_dpi": 300,
+  "color_mode": "RGB",
+  "bit_depth": 16,
+  "canvas_px": [
+    8400,
+    4500
+  ],
+  "note": "Folder had no Traditional/Candid label; defaulted to Candid per product decision 2026-12-02.",
+  "drive_file_id": "1M4eRodU9O0UmbvwVf6iL-uVmX2ZWOy-i",
+  "template_count": 5,
+  "slot_count_total": 33,
+  "samples": [
+    {
+      "key": "15x28-1_1",
+      "id": "fc733983-4377-5b89-b369-c525220ae709",
+      "title": "Candid 15\u00d728 sheet 1",
+      "event_type": "wedding",
+      "style_family": "candid",
+      "sheet_size": "15x28",
+      "resolution_dpi": 300,
+      "bit_depth": 16,
+      "slot_count": 1,
+      "source_psd": "1 (1).psd"
+    },
+    {
+      "key": "15x28-1_5",
+      "id": "8a8d4029-f104-5b44-a9e7-cb0bce127405",
+      "title": "Candid 15\u00d728 sheet 5",
+      "event_type": "wedding",
+      "style_family": "candid",
+      "sheet_size": "15x28",
+      "resolution_dpi": 300,
+      "bit_depth": 16,
+      "slot_count": 4,
+      "source_psd": "1 (5).psd"
+    },
+    {
+      "key": "15x28-1_6",
+      "id": "8c4331c5-538b-5508-ad74-954dbe52ba2d",
+      "title": "Candid 15\u00d728 sheet 6",
+      "event_type": "wedding",
+      "style_family": "candid",
+      "sheet_size": "15x28",
+      "resolution_dpi": 300,
+      "bit_depth": 16,
+      "slot_count": 9,
+      "source_psd": "1 (6).psd"
+    },
+    {
+      "key": "15x28-1_9",
+      "id": "d472af5e-1620-5281-8578-d1f3ce1ec5cb",
+      "title": "Candid 15\u00d728 sheet 9",
+      "event_type": "wedding",
+      "style_family": "candid",
+      "sheet_size": "15x28",
+      "resolution_dpi": 300,
+      "bit_depth": 16,
+      "slot_count": 14,
+      "source_psd": "1 (9).psd"
+    },
+    {
+      "key": "15x28-1_10",
+      "id": "1dbaac80-6fae-51cc-87d4-8bf79cc819f0",
+      "title": "Candid 15\u00d728 sheet 10",
+      "event_type": "wedding",
+      "style_family": "candid",
+      "sheet_size": "15x28",
+      "resolution_dpi": 300,
+      "bit_depth": 16,
+      "slot_count": 5,
+      "source_psd": "1 (10).psd"
+    }
+  ]
+}
