@@ -1,0 +1,4 @@
+slot-babyshower-mother-hero__scene=portrait__roles=expectant_mother__faces=1__pose=half_body__exclude=photographer
+slot-babyshower-couple__scene=couple__roles=expectant_mother+partner__faces=2__pose=full_body__exclude=photographer
+slot-babyshower-maternal-group__scene=family_group__roles=expectant_mother+mother_of_expectant+father_of_expectant__faces=3-6__pose=full_body__exclude=photographer
+slot-babyshower-friends__scene=group__roles=expectant_mother+friend_of_mother+hostess_of_shower__faces=3-8__pose=full_body__exclude=photographer
