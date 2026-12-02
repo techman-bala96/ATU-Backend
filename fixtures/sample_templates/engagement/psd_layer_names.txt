@@ -1,0 +1,3 @@
+slot-engagement-ring-exchange__scene=ring__roles=groom+bride+ring_exchange_pair__faces=2__pose=close_up__objects=ring__exclude=photographer
+slot-engagement-couple__scene=couple__roles=groom+bride__faces=2__pose=full_body__exclude=photographer
+slot-engagement-family-group__scene=family_group__roles=groom+bride+bride_father+bride_mother+groom_father+groom_mother__faces=6-10__pose=full_body__exclude=photographer

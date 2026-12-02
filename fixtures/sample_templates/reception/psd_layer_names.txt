@@ -1,0 +1,4 @@
+slot-reception-front-entrance__scene=entrance__roles=host+hostess+groom+bride__faces=2-4__pose=full_body__exclude=photographer__objects=decor+entrance
+slot-reception-stage-couple__scene=stage__roles=groom+bride__faces=2__pose=full_body__objects=stage__exclude=photographer
+slot-reception-cake-cut__scene=cake__roles=groom+bride+cake_cut_participant__faces=2-4__pose=half_body__objects=cake__exclude=photographer
+slot-reception-guest-line__scene=guest_line__roles=groom+bride+vip_guest__faces=3-6__pose=full_body__exclude=photographer
