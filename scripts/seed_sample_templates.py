@@ -79,6 +79,12 @@ async def seed(*, force: bool = False) -> list[str]:
                 seeded.append(template_id)
                 continue
             if existing and force:
+                # Explicit slot delete — SQLite may not honor ORM cascade without FK PRAGMA
+                from sqlalchemy import delete as sa_delete
+
+                await session.execute(
+                    sa_delete(TemplateSlot).where(TemplateSlot.template_id == template_id)
+                )
                 await session.delete(existing)
                 await session.flush()
 
