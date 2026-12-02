@@ -392,8 +392,8 @@ def extract_psd_blueprint(
     resolved_color = color_mode or doc_meta.get("color_mode")
     resolved_bits = bit_depth if bit_depth is not None else doc_meta.get("bit_depth")
     resolved_family = (style_family or "").strip().lower() or None
-    if resolved_family not in {None, "traditional", "candy"}:
-        raise ValueError("style_family must be 'traditional' or 'candy' when provided.")
+    if resolved_family not in {None, "traditional", "candid"}:
+        raise ValueError("style_family must be 'traditional' or 'candid' when provided.")
 
     slots = _walk_slot_groups(
         psd,

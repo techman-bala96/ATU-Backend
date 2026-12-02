@@ -74,8 +74,8 @@ class TemplateService:
         if family is None:
             # Infer from style_type labels when upload omits style_family.
             st = style_type.strip().lower()
-            if "candy" in st:
-                family = "candy"
+            if "candid" in st:
+                family = "candid"
             elif "traditional" in st:
                 family = "traditional"
 

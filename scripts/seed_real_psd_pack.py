@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Seed the Drive 15×28 real PSD Gambit pack (Candy style family).
+Seed the Drive 15×28 real PSD Gambit pack (Candid style family).
 
 Loads fixtures/real_psd_pack/*/blueprint.json — geometry from Rectangle shape
 frames with needs_briefing slots (no invented role briefs).
@@ -131,7 +131,7 @@ async def _seed_from_fixtures(*, force: bool) -> list[str]:
                 orientation=orientation,
                 sheet_size=sheet_size,
                 style_type=style_type,
-                style_family=blueprint.get("style_family") or "candy",
+                style_family=blueprint.get("style_family") or "candid",
                 resolution_dpi=blueprint.get("resolution_dpi") or 300,
                 color_mode=blueprint.get("color_mode") or "RGB",
                 bit_depth=blueprint.get("bit_depth") or 16,
@@ -174,7 +174,7 @@ async def _seed_from_fixtures(*, force: bool) -> list[str]:
             await session.commit()
             print(
                 f"seeded {key}: {template_id} "
-                f"({len(blueprint.get('slots') or [])} slots, style_family=candy)"
+                f"({len(blueprint.get('slots') or [])} slots, style_family=candid)"
             )
             seeded.append(template_id)
     return seeded
@@ -211,7 +211,7 @@ async def _seed_from_psd_dir(psd_dir: Path, *, force: bool) -> list[str]:
             event_type = "wedding"
             orientation = "landscape"
             sheet_size = "15x28"
-            style_type = "candy-drive-15x28"
+            style_type = "candid-drive-15x28"
             dest = build_template_folder(
                 event_type, orientation, sheet_size, style_type, template_id
             )
@@ -229,7 +229,7 @@ async def _seed_from_psd_dir(psd_dir: Path, *, force: bool) -> list[str]:
                 preview_path=dest / "preview.png",
                 blueprint_path=dest / "blueprint.json",
                 masks_dir=masks_dir,
-                style_family="candy",
+                style_family="candid",
                 resolution_dpi=300,
                 color_mode="RGB",
                 bit_depth=16,
@@ -240,7 +240,7 @@ async def _seed_from_psd_dir(psd_dir: Path, *, force: bool) -> list[str]:
                 orientation=orientation,
                 sheet_size=sheet_size,
                 style_type=style_type,
-                style_family=blueprint.style_family or "candy",
+                style_family=blueprint.style_family or "candid",
                 resolution_dpi=blueprint.resolution_dpi or 300,
                 color_mode=blueprint.color_mode or "RGB",
                 bit_depth=blueprint.bit_depth or 16,
@@ -287,7 +287,7 @@ async def _seed_from_psd_dir(psd_dir: Path, *, force: bool) -> list[str]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Seed Drive 15×28 Candy Gambit pack")
+    parser = argparse.ArgumentParser(description="Seed Drive 15×28 Candid Gambit pack")
     parser.add_argument("--force", action="store_true")
     parser.add_argument(
         "--from-psd-dir",

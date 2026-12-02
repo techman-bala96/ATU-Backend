@@ -87,8 +87,8 @@ class BlueprintData(BaseModel):
     instruction_convention_version: str = "atu-slot-brief-v1"
     library_key: str | None = None
     sheet_count: int | None = None
-    # Catalog filters after event type: Traditional|Candy → size → dpi → bit depth.
-    style_family: str | None = None  # traditional | candy
+    # Catalog filters after event type: Traditional|Candid → size → dpi → bit depth.
+    style_family: str | None = None  # traditional | candid
     resolution_dpi: int | None = None
     color_mode: str | None = None  # RGB | CMYK | …
     bit_depth: int | None = None  # 8 | 16

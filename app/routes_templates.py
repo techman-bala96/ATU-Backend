@@ -48,7 +48,7 @@ async def upload_template(
 async def list_templates(
     event_type: str | None = Query(default=None, description="Event pack filter (first)"),
     style_family: str | None = Query(
-        default=None, description="Album look: traditional | candy"
+        default=None, description="Album look: traditional | candid"
     ),
     sheet_size: str | None = Query(default=None, description="e.g. 15x28"),
     resolution_dpi: int | None = Query(default=None, description="e.g. 300"),

@@ -1,4 +1,4 @@
-"""Drive 15×28 Candy Gambit pack fixtures — catalog metadata + slot counts."""
+"""Drive 15×28 Candid Gambit pack fixtures — catalog metadata + slot counts."""
 from __future__ import annotations
 
 import json
@@ -20,9 +20,9 @@ EXPECTED_SLOTS = {
 }
 
 
-def test_catalog_candy_15x28_metadata():
+def test_catalog_candid_15x28_metadata():
     catalog = json.loads((PACK / "catalog.json").read_text())
-    assert catalog["style_family"] == "candy"
+    assert catalog["style_family"] == "candid"
     assert catalog["sheet_size"] == "15x28"
     assert catalog["resolution_dpi"] == 300
     assert catalog["bit_depth"] == 16
@@ -35,7 +35,7 @@ def test_catalog_candy_15x28_metadata():
 def test_each_blueprint_needs_briefing_slots():
     for key, expected in EXPECTED_SLOTS.items():
         bp = json.loads((PACK / key / "blueprint.json").read_text())
-        assert bp["style_family"] == "candy"
+        assert bp["style_family"] == "candid"
         assert bp["sheet_size"] == "15x28"
         assert bp["resolution_dpi"] == 300
         assert bp["bit_depth"] == 16
