@@ -150,6 +150,29 @@ STYLES: tuple[str, ...] = (
     "Pastel Storybook",
 )
 
+# Map LIBRARY style labels → catalog style_family (Traditional | Candid).
+STYLE_FAMILY_BY_STYLE: dict[str, str] = {
+    "Traditional Gold": "traditional",
+    "Royal Mandap": "traditional",
+    "Floral Soft": "traditional",
+    "Vintage Film": "traditional",
+    "Crystal White": "traditional",
+    "Modern Minimal": "candid",
+    "Candid Lifestyle": "candid",
+    "Luxury Velvet": "candid",
+    "Bold Contemporary": "candid",
+    "Pastel Storybook": "candid",
+}
+
+
+def style_family_for(style_label: str) -> str:
+    if style_label in STYLE_FAMILY_BY_STYLE:
+        return STYLE_FAMILY_BY_STYLE[style_label]
+    lower = style_label.lower()
+    if "traditional" in lower or "royal" in lower or "mandap" in lower:
+        return "traditional"
+    return "candid"
+
 
 # Album sheet-count profiles used by TN / pan-India printers.
 SHEET_PROFILES: tuple[dict, ...] = (

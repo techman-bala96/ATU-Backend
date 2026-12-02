@@ -1,4 +1,7 @@
-"""Drive 15×28 Candid Gambit pack fixtures — catalog metadata + slot counts."""
+"""Drive 15×28 Candid Gambit pack fixtures — catalog metadata + slot counts.
+
+Style family is **candid** (not candy).
+"""
 from __future__ import annotations
 
 import json
