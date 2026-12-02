@@ -12,7 +12,7 @@ from app.blueprint import extract_psd_blueprint
 from app.models import Template, TemplateSlot
 from app.rendering import render_template
 from app.repositories.template_repository import TemplateRepository
-from app.schemas import BlueprintSlot, TemplateDetail, TemplateOut
+from app.schemas import BlueprintSlot, SlotBrief, TemplateDetail, TemplateOut
 from app.storage import (
     build_template_folder,
     ensure_dir,
@@ -23,11 +23,19 @@ from app.storage import (
 
 def _slot_row_to_blueprint(s: TemplateSlot) -> BlueprintSlot:
     vd = s.vector_data or {}
+    brief_raw = vd.get("slot_brief")
+    slot_brief = None
+    if isinstance(brief_raw, dict) and brief_raw:
+        try:
+            slot_brief = SlotBrief.model_validate(brief_raw)
+        except Exception:
+            slot_brief = None
     return BlueprintSlot(
         slot_name=s.slot_name,
         bbox={"x": s.x, "y": s.y, "w": s.width, "h": s.height},
         bbox_norm=vd.get("bbox_norm"),
         instruction_text=vd.get("instruction_text"),
+        slot_brief=slot_brief,
         mask_type=s.mask_type,
         vector_path=vd.get("vector_path") if s.vector_data else None,
         mask_path=s.mask_path,
@@ -117,6 +125,9 @@ class TemplateService:
                         "bbox_norm": slot.bbox_norm.model_dump() if slot.bbox_norm else None,
                         "overlaps_with": slot.overlaps_with,
                         "instruction_text": slot.instruction_text,
+                        "slot_brief": slot.slot_brief.model_dump(exclude_none=True)
+                        if slot.slot_brief
+                        else None,
                     },
                     transform_matrix=slot.transform_matrix,
                     z_index=slot.z_index,
@@ -176,16 +187,62 @@ class TemplateService:
         template_id: str,
         slot_name: str,
         instruction_text: str,
+        slot_brief: SlotBrief | dict | None = None,
     ) -> BlueprintSlot | None:
         slot = await self._templates.get_slot(template_id, slot_name)
         if not slot:
             return None
         vector_data = dict(slot.vector_data or {})
         vector_data["instruction_text"] = instruction_text
+        if slot_brief is not None:
+            if isinstance(slot_brief, SlotBrief):
+                vector_data["slot_brief"] = slot_brief.model_dump(exclude_none=True)
+            elif isinstance(slot_brief, dict):
+                vector_data["slot_brief"] = slot_brief
         slot.vector_data = vector_data
+        template = await self._templates.get_by_id(template_id)
+        if template:
+            self._sync_blueprint_slot_instruction(
+                template,
+                slot_name=slot_name,
+                instruction_text=instruction_text,
+                slot_brief=vector_data.get("slot_brief"),
+            )
         await self._session.commit()
         await self._session.refresh(slot)
         return _slot_row_to_blueprint(slot)
+
+    def _sync_blueprint_slot_instruction(
+        self,
+        template: Template,
+        *,
+        slot_name: str,
+        instruction_text: str,
+        slot_brief: dict | None,
+    ) -> None:
+        import json
+
+        blueprint_url = template.blueprint_path or ""
+        rel = blueprint_url.split("/storage/", 1)[-1] if "/storage/" in blueprint_url else None
+        if not rel:
+            return
+        blueprint_file = Path("storage") / rel
+        if not blueprint_file.exists():
+            return
+        try:
+            data = json.loads(blueprint_file.read_text(encoding="utf-8"))
+        except Exception:
+            return
+        changed = False
+        for item in data.get("slots") or []:
+            if item.get("slot_name") == slot_name:
+                item["instruction_text"] = instruction_text
+                if slot_brief is not None:
+                    item["slot_brief"] = slot_brief
+                changed = True
+                break
+        if changed:
+            blueprint_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
     async def delete_template(self, template_id: str) -> bool:
         template = await self._templates.get_by_id(template_id)

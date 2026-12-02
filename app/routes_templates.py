@@ -4,7 +4,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel
 
 from app.api.deps import get_template_service
-from app.schemas import BlueprintSlot, TemplateDetail, TemplateOut
+from app.schemas import BlueprintSlot, SlotBrief, TemplateDetail, TemplateOut
 from app.services.template_service import TemplateService
 
 router = APIRouter(prefix="/templates", tags=["templates"])
@@ -12,6 +12,7 @@ router = APIRouter(prefix="/templates", tags=["templates"])
 
 class SlotInstructionUpdate(BaseModel):
     instruction_text: str
+    slot_brief: SlotBrief | None = None
 
 
 @router.post("/upload", response_model=TemplateDetail)
@@ -81,7 +82,10 @@ async def update_slot_instruction(
     svc: TemplateService = Depends(get_template_service),
 ) -> BlueprintSlot:
     updated = await svc.update_slot_instruction(
-        template_id, slot_name, payload.instruction_text
+        template_id,
+        slot_name,
+        payload.instruction_text,
+        slot_brief=payload.slot_brief,
     )
     if not updated:
         raise HTTPException(status_code=404, detail="Template slot not found.")

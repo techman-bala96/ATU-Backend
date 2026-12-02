@@ -18,11 +18,32 @@ class SlotBBoxNormalized(BaseModel):
     h: float
 
 
+class SlotBrief(BaseModel):
+    """Structured per-slot briefing extracted from PSD layer names / instruction layers.
+
+    Consumed by AGI for matching (roles, counts, scene) while `instruction_text`
+    remains the human-readable briefing string.
+    """
+
+    scene_type: str | None = None
+    chapter: str | None = None
+    must_include_roles: list[str] = Field(default_factory=list)
+    must_exclude_roles: list[str] = Field(default_factory=list)
+    min_faces: int | None = None
+    max_faces: int | None = None
+    pose_type: str | None = None
+    required_objects: list[str] = Field(default_factory=list)
+    free_text: str | None = None
+    raw_layer_name: str | None = None
+    source: str | None = None
+
+
 class BlueprintSlot(BaseModel):
     slot_name: str
     bbox: SlotBBox
     bbox_norm: SlotBBoxNormalized | None = None
     instruction_text: str | None = None
+    slot_brief: SlotBrief | None = None
     mask_type: str
     vector_path: list[Any] | None = None
     mask_path: str | None = None
@@ -45,6 +66,7 @@ class BlueprintData(BaseModel):
     style_type: str
     canvas: BlueprintCanvas
     slots: list[BlueprintSlot]
+    instruction_convention_version: str = "atu-slot-brief-v1"
 
 
 class TemplateOut(BaseModel):

@@ -1,0 +1,455 @@
+"""Parse rich per-slot briefing from PSD layer names / instruction layers.
+
+Industry album PSDs commonly use numbered Frame/Photo placeholders and clipping
+masks. ATU authors additionally encode scene + role constraints in layer names
+so AGI can match without a blind fill.
+
+Supported layer-name forms (case-insensitive):
+
+1. Canonical ATU:
+   slot-<chapter>-<scene>
+   slot-reception-front-entrance__scene=entrance__roles=groom+bride__faces=2-4__pose=full_body__exclude=photographer__objects=decor
+
+2. Pipe / colon tags (studio-friendly):
+   slot-reception-front-entrance | scene:entrance | roles:groom,bride | faces:2 | Wide shot of front entrance
+
+3. Industry aliases (detected as slots when prefixed or exact):
+   Frame 01, Photo 02, PBDTPL-03  → normalized to slot-frame-01 etc.
+   Rich tags may still follow after `__` or `|`.
+
+4. Free-text instruction layers (child or sibling):
+   instr-*, instruction-*, note-*, brief-*
+   Text layers whose name starts with those prefixes contribute free_text.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field, asdict
+from typing import Any
+
+
+KNOWN_CHAPTERS: set[str] = {
+    "wedding",
+    "muhurtham",
+    "reception",
+    "engagement",
+    "nichayathartham",
+    "birthday",
+    "kids_birthday",
+    "maternity",
+    "baby_shower",
+    "valaikappu",
+    "seemantham",
+    "annaprasanam",
+    "naming",
+    "newborn",
+    "retirement",
+    "corporate",
+    "conference",
+    "award_night",
+    "anniversary",
+    "housewarming",
+    "grihapravesam",
+    "upanayanam",
+    "school_annual",
+    "farewell",
+    "convocation",
+}
+
+SCENE_ALIASES: dict[str, str] = {
+    "entrance": "entrance",
+    "front-entrance": "entrance",
+    "front_entrance": "entrance",
+    "reception-entrance": "reception_entrance",
+    "reception_entrance": "reception_entrance",
+    "stage": "stage",
+    "dias": "stage",
+    "dais": "stage",
+    "cake": "cake",
+    "cake-cut": "cake",
+    "cake_cut": "cake",
+    "thaali": "thaali",
+    "thali": "thaali",
+    "mangalsutra": "thaali",
+    "nalangu": "nalangu",
+    "haldi": "haldi",
+    "mehndi": "mehndi",
+    "mehendi": "mehndi",
+    "baraat": "baraat",
+    "portrait": "portrait",
+    "couple": "couple_portrait",
+    "couple-portrait": "couple_portrait",
+    "family": "family_group",
+    "family-group": "family_group",
+    "group": "group",
+    "group-family": "family_group",
+    "group_family": "family_group",
+    "candid": "candid",
+    "detail": "detail",
+    "ritual": "ritual",
+    "ceremony": "ceremony",
+    "dance": "dance",
+    "first-dance": "first_dance",
+    "getting-ready": "getting_ready",
+    "vidai": "vidai",
+    "reception": "reception",
+    "muhurtham": "muhurtham",
+    "engagement": "engagement",
+    "birthday": "birthday",
+    "corporate": "corporate",
+}
+
+ROLE_ALIASES: dict[str, str] = {
+    "groom": "groom",
+    "bride": "bride",
+    "couple": "couple",
+    "host": "host",
+    "hostess": "hostess",
+    "emcee": "emcee",
+    "anchor": "emcee",
+    "birthday-person": "birthday_person",
+    "birthday_person": "birthday_person",
+    "birthday-child": "birthday_person",
+    "birthday_child": "birthday_person",
+    "mother": "mother",
+    "father": "father",
+    "parents": "parents",
+    "guardian": "guardian",
+    "bride-father": "bride_father",
+    "bride_father": "bride_father",
+    "bride-mother": "bride_mother",
+    "bride_mother": "bride_mother",
+    "groom-father": "groom_father",
+    "groom_father": "groom_father",
+    "groom-mother": "groom_mother",
+    "groom_mother": "groom_mother",
+    "family": "family",
+    "vip": "vip",
+    "ceo": "ceo",
+    "award-recipient": "award_recipient",
+    "award_recipient": "award_recipient",
+    "retiree": "retiree",
+    "photographer": "photographer",
+    "assistant": "assistant",
+    "priest": "priest",
+    "friend": "friend",
+    "relative": "relative",
+}
+
+POSE_ALIASES: dict[str, str] = {
+    "full": "full_body",
+    "full-body": "full_body",
+    "full_body": "full_body",
+    "fullbody": "full_body",
+    "half": "half_body",
+    "half-body": "half_body",
+    "half_body": "half_body",
+    "close": "close_up",
+    "close-up": "close_up",
+    "close_up": "close_up",
+    "closeup": "close_up",
+    "portrait": "close_up",
+}
+
+INDUSTRY_SLOT_RE = re.compile(
+    r"^(?:slot[-_\s]?|frame[-_\s]?|photo[-_\s]?|placeholder[-_\s]?|pbdtpl[-_\s]?)(\d+)\s*$",
+    re.IGNORECASE,
+)
+SLOT_PREFIX_RE = re.compile(r"^slot[-_]", re.IGNORECASE)
+INSTR_PREFIX_RE = re.compile(r"^(?:instr|instruction|note|brief)[-_]", re.IGNORECASE)
+KV_UNDERSCORE_RE = re.compile(
+    r"__(scene|roles?|include|exclude|faces?|count|pose|objects?|obj|chapter|note|text)="
+    r"((?:(?!__).)+?)(?=__|$|\|)",
+    re.IGNORECASE,
+)
+KV_PIPE_RE = re.compile(
+    r"(?:^|\|)\s*(scene|roles?|include|exclude|faces?|count|pose|objects?|obj|chapter|note|text)\s*[:=]\s*([^|]+)",
+    re.IGNORECASE,
+)
+FACES_RANGE_RE = re.compile(r"^\s*(\d+)\s*(?:-|to|–|—)\s*(\d+)\s*$", re.IGNORECASE)
+FACES_SINGLE_RE = re.compile(r"^\s*(\d+)\s*(?:\+|plus)?\s*$", re.IGNORECASE)
+
+
+@dataclass
+class SlotBrief:
+    scene_type: str | None = None
+    chapter: str | None = None
+    must_include_roles: list[str] = field(default_factory=list)
+    must_exclude_roles: list[str] = field(default_factory=list)
+    min_faces: int | None = None
+    max_faces: int | None = None
+    pose_type: str | None = None
+    required_objects: list[str] = field(default_factory=list)
+    free_text: str | None = None
+    raw_layer_name: str | None = None
+    source: str = "layer_name"
+
+    def to_dict(self) -> dict[str, Any]:
+        data = asdict(self)
+        # Drop empty lists / Nones for compact blueprint JSON.
+        out: dict[str, Any] = {}
+        for key, value in data.items():
+            if value is None:
+                continue
+            if isinstance(value, list) and not value:
+                continue
+            out[key] = value
+        return out
+
+
+def _norm_token(value: str) -> str:
+    return re.sub(r"[_\s]+", "-", value.strip().lower())
+
+
+def _split_list(value: str) -> list[str]:
+    parts = re.split(r"[+,;/|]+", value)
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _normalize_roles(values: list[str]) -> list[str]:
+    out: list[str] = []
+    seen: set[str] = set()
+    for raw in values:
+        key = _norm_token(raw)
+        role = ROLE_ALIASES.get(key) or ROLE_ALIASES.get(key.replace("-", "_")) or key.replace("-", "_")
+        if role not in seen:
+            seen.add(role)
+            out.append(role)
+    return out
+
+
+def _normalize_scene(value: str | None) -> str | None:
+    if not value:
+        return None
+    key = _norm_token(value)
+    return SCENE_ALIASES.get(key) or SCENE_ALIASES.get(key.replace("-", "_")) or key.replace("-", "_")
+
+
+def _normalize_pose(value: str | None) -> str | None:
+    if not value:
+        return None
+    key = _norm_token(value)
+    return POSE_ALIASES.get(key) or POSE_ALIASES.get(key.replace("-", "_"))
+
+
+def _parse_faces(value: str) -> tuple[int | None, int | None]:
+    text = value.strip()
+    m = FACES_RANGE_RE.match(text)
+    if m:
+        lo, hi = int(m.group(1)), int(m.group(2))
+        if lo > hi:
+            lo, hi = hi, lo
+        return lo, hi
+    m = FACES_SINGLE_RE.match(text)
+    if m:
+        n = int(m.group(1))
+        if text.endswith("+") or "plus" in text.lower():
+            return n, None
+        return n, n
+    return None, None
+
+
+def _humanize_slug(slug: str) -> str:
+    parts = [p for p in re.split(r"[-_]+", slug) if p and p.lower() != "slot"]
+    if not parts:
+        return slug
+    return " ".join(p.capitalize() if len(p) > 2 else p.upper() if p.isupper() else p.capitalize() for p in parts)
+
+
+def is_slot_layer_name(name: str) -> bool:
+    text = name.strip()
+    if not text:
+        return False
+    if SLOT_PREFIX_RE.match(text):
+        return True
+    base = text.split("|", 1)[0].split("__", 1)[0].strip()
+    return bool(INDUSTRY_SLOT_RE.match(base))
+
+
+def is_instruction_layer_name(name: str) -> bool:
+    return bool(INSTR_PREFIX_RE.match(name.strip()))
+
+
+def normalize_slot_name(name: str) -> str:
+    """Stable slot_name for blueprint / AGI slot_id (strip tags, keep base)."""
+    base = name.strip().split("|", 1)[0].split("__", 1)[0].strip()
+    industry = INDUSTRY_SLOT_RE.match(base)
+    if industry:
+        return f"slot-frame-{int(industry.group(1)):02d}"
+    # Keep first path segment before tags; collapse spaces.
+    cleaned = re.sub(r"\s+", "-", base)
+    if not SLOT_PREFIX_RE.match(cleaned):
+        cleaned = f"slot-{cleaned}"
+    return cleaned.lower()
+
+
+def _extract_kv_pairs(name: str) -> tuple[dict[str, str], str | None]:
+    pairs: dict[str, str] = {}
+    for match in KV_UNDERSCORE_RE.finditer(name):
+        pairs[match.group(1).lower()] = match.group(2).strip()
+    for match in KV_PIPE_RE.finditer(name):
+        key = match.group(1).lower()
+        if key not in pairs:
+            pairs[key] = match.group(2).strip()
+
+    free: str | None = None
+    if "|" in name:
+        # Trailing free text: last pipe segment that is not a key:value pair.
+        segments = [s.strip() for s in name.split("|") if s.strip()]
+        for seg in reversed(segments[1:]):
+            if re.match(
+                r"^(scene|roles?|include|exclude|faces?|count|pose|objects?|obj|chapter|note|text)\s*[:=]",
+                seg,
+                re.IGNORECASE,
+            ):
+                continue
+            free = seg
+            break
+    note = pairs.get("note") or pairs.get("text")
+    if note:
+        free = f"{free}; {note}".strip("; ") if free else note
+    return pairs, free
+
+
+def _chapter_scene_from_base(base_name: str) -> tuple[str | None, str | None]:
+    base = base_name.split("|", 1)[0].split("__", 1)[0].strip()
+    industry = INDUSTRY_SLOT_RE.match(base)
+    if industry:
+        return None, None
+    # strip slot- prefix
+    body = SLOT_PREFIX_RE.sub("", base, count=1)
+    body = re.sub(r"\s+", "-", body).strip("-_")
+    if not body:
+        return None, None
+    parts = [p for p in re.split(r"[-_]+", body) if p]
+    if not parts:
+        return None, None
+    if len(parts) == 1:
+        return None, _normalize_scene(parts[0])
+    first = parts[0].lower().replace("-", "_")
+    if first in KNOWN_CHAPTERS:
+        scene_slug = "-".join(parts[1:])
+        return first, _normalize_scene(scene_slug)
+    # First token is scene vocabulary (stage, cake, …) — chapter comes from group/tag.
+    return None, _normalize_scene("-".join(parts))
+
+
+def parse_slot_layer_name(
+    layer_name: str,
+    *,
+    parent_group_name: str | None = None,
+    extra_free_text: str | None = None,
+) -> tuple[str, str, SlotBrief]:
+    """Return (normalized_slot_name, instruction_text, SlotBrief)."""
+    raw = layer_name.strip()
+    slot_name = normalize_slot_name(raw)
+    pairs, free_from_name = _extract_kv_pairs(raw)
+    chapter, scene_from_base = _chapter_scene_from_base(raw)
+
+    if pairs.get("chapter"):
+        chapter = _norm_token(pairs["chapter"]).replace("-", "_")
+    elif parent_group_name:
+        group = parent_group_name.strip()
+        # Ignore industry group buckets like "[02] PHOTO FRAMES"
+        if not re.search(r"photo\s*frames?|clipping|ornament|background|text\s*&?\s*titles?", group, re.I):
+            group_body = re.sub(r"^\[\d+\]\s*", "", group).strip()
+            if group_body and not is_slot_layer_name(group_body):
+                chapter = chapter or _norm_token(group_body).replace("-", "_")
+
+    scene = _normalize_scene(pairs.get("scene")) or scene_from_base
+
+    include_roles = _normalize_roles(
+        _split_list(pairs.get("roles") or pairs.get("role") or pairs.get("include") or "")
+    )
+    exclude_roles = _normalize_roles(_split_list(pairs.get("exclude") or ""))
+    objects = [
+        _norm_token(o).replace("-", "_")
+        for o in _split_list(pairs.get("objects") or pairs.get("object") or pairs.get("obj") or "")
+    ]
+    pose = _normalize_pose(pairs.get("pose"))
+    faces_raw = pairs.get("faces") or pairs.get("face") or pairs.get("count")
+    min_faces, max_faces = _parse_faces(faces_raw) if faces_raw else (None, None)
+
+    free_parts = [p for p in (free_from_name, extra_free_text) if p]
+    free_text = " ".join(free_parts).strip() or None
+
+    brief = SlotBrief(
+        scene_type=scene,
+        chapter=chapter,
+        must_include_roles=include_roles,
+        must_exclude_roles=exclude_roles,
+        min_faces=min_faces,
+        max_faces=max_faces,
+        pose_type=pose,
+        required_objects=objects,
+        free_text=free_text,
+        raw_layer_name=raw,
+        source="layer_name",
+    )
+    instruction = compose_instruction_text(brief, fallback_slug=slot_name)
+    return slot_name, instruction, brief
+
+
+def compose_instruction_text(brief: SlotBrief, *, fallback_slug: str) -> str:
+    if brief.free_text:
+        base = brief.free_text.strip()
+    else:
+        bits: list[str] = []
+        if brief.chapter:
+            bits.append(brief.chapter.replace("_", " ").title())
+        if brief.scene_type:
+            bits.append(brief.scene_type.replace("_", " "))
+        if not bits:
+            bits.append(_humanize_slug(fallback_slug))
+        base = " — ".join(bits) if len(bits) > 1 else bits[0]
+        base = base[0].upper() + base[1:] if base else fallback_slug
+
+    clauses: list[str] = [base.rstrip(".")]
+    if brief.must_include_roles:
+        roles = ", ".join(r.replace("_", " ") for r in brief.must_include_roles)
+        clauses.append(f"include {roles}")
+    if brief.must_exclude_roles:
+        roles = ", ".join(r.replace("_", " ") for r in brief.must_exclude_roles)
+        clauses.append(f"exclude {roles}")
+    if brief.min_faces is not None or brief.max_faces is not None:
+        if brief.min_faces is not None and brief.max_faces is not None:
+            if brief.min_faces == brief.max_faces:
+                clauses.append(f"{brief.min_faces} face(s)")
+            else:
+                clauses.append(f"{brief.min_faces}-{brief.max_faces} faces")
+        elif brief.min_faces is not None:
+            clauses.append(f"≥{brief.min_faces} faces")
+        else:
+            clauses.append(f"≤{brief.max_faces} faces")
+    if brief.pose_type:
+        clauses.append(brief.pose_type.replace("_", " "))
+    if brief.required_objects:
+        clauses.append("objects: " + ", ".join(brief.required_objects))
+    return "; ".join(clauses) + "."
+
+
+def harvest_instruction_text_from_layer(layer: Any) -> str | None:
+    """Pull free text from instruction-named layers (including Type layers)."""
+    name = str(getattr(layer, "name", "") or "").strip()
+    if not is_instruction_layer_name(name):
+        return None
+    # Strip prefix → remainder may be the instruction body.
+    body = INSTR_PREFIX_RE.sub("", name, count=1).strip(" -_:")
+    texts: list[str] = []
+    if body and body.lower() not in {"text", "note", "brief", "instruction"}:
+        texts.append(body)
+    # Type layers expose .text in psd-tools when kind is type.
+    kind = str(getattr(layer, "kind", "") or "")
+    if kind == "type":
+        engine = getattr(layer, "engine_dict", None) or getattr(layer, "text", None)
+        if isinstance(engine, str) and engine.strip():
+            texts.append(engine.strip())
+        elif hasattr(layer, "text"):
+            try:
+                t = layer.text
+                if isinstance(t, str) and t.strip():
+                    texts.append(t.strip())
+            except Exception:
+                pass
+    merged = " ".join(dict.fromkeys(texts)).strip()
+    return merged or None

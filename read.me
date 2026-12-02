@@ -46,9 +46,12 @@ AGI then continues unchanged with:
   - `template_file` (PSD)
 
 2.2 Slot extraction rules
-- Strict extraction only from PSD layers whose name starts with `slot-` (case-insensitive).
-- No auto rectangle fallback in current flow.
-- If no valid `slot-` layer exists, upload fails.
+- Photo slots from PSD layers named `slot-*` (canonical) or industry aliases `Frame N` / `Photo N` / `PBDTPL-N`.
+- Rich briefing is parsed from the layer name (and optional `instr-*` / `instruction-*` child layers):
+  scene, roles include/exclude, face counts, pose, objects, chapter, free text.
+- Tag forms: `__roles=groom+bride__faces=2-4__scene=entrance` or `| scene:entrance | roles:groom,bride | …`.
+- See `docs/psd-slot-instruction-convention.md`.
+- If no valid slot layer exists, upload fails.
 
 2.3 Blueprint generation
 - Creates:
@@ -62,12 +65,14 @@ AGI then continues unchanged with:
   - `transform_matrix`
   - `z_index`, `blend_mode`
   - `overlaps_with`
-  - `instruction_text` (if saved later)
+  - `instruction_text` (auto from layer name; editable later)
+  - `slot_brief` (structured scene/roles/counts/pose/objects for AGI)
+  - `instruction_convention_version`: `atu-slot-brief-v1`
 
 2.4 Save template metadata
 - Stores template rows in `templates`
 - Stores slot rows in `template_slots`
-- Slot JSON storage: `vector_data` keeps `bbox_norm`, `vector_path`, `overlaps_with`, `instruction_text`
+- Slot JSON storage: `vector_data` keeps `bbox_norm`, `vector_path`, `overlaps_with`, `instruction_text`, `slot_brief`
 
 2.5 Save slot instructions
 - Endpoint:
@@ -185,6 +190,7 @@ ATU slot -> AGI frame mapping:
 - `bbox_norm.h` -> `h_pct / 100`
 - `z_index` -> `z_index`
 - `instruction_text` -> `instructions.text`
+- `slot_brief.*` -> `instructions.scene_type|must_include_roles|must_exclude_roles|min_faces|max_faces|pose_type|required_objects|chapter`
 
 ATU overlap/mask/vector fields are retained in ATU source data and can be extended for AGI advanced compositor usage later.
 
