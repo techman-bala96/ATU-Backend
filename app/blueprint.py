@@ -6,7 +6,20 @@ from typing import Any
 
 from PIL import Image
 
-from app.schemas import BlueprintCanvas, BlueprintData, BlueprintSlot, SlotBBox, SlotBBoxNormalized
+from app.schemas import (
+    BlueprintCanvas,
+    BlueprintData,
+    BlueprintSlot,
+    SlotBBox,
+    SlotBBoxNormalized,
+    SlotBrief,
+)
+from app.slot_instruction_parser import (
+    harvest_instruction_text_from_layer,
+    is_instruction_layer_name,
+    is_slot_layer_name,
+    parse_slot_layer_name,
+)
 
 try:
     from psd_tools import PSDImage
@@ -27,13 +40,9 @@ class ExtractedSlot:
     transform_matrix: list[float] | None
     z_index: int
     blend_mode: str | None
-
-
-SLOT_NAME_RE = re.compile(r"^slot-", re.IGNORECASE)
-
-
-def _is_slot_name(name: str) -> bool:
-    return bool(SLOT_NAME_RE.match(name.strip()))
+    instruction_text: str | None = None
+    slot_brief: dict[str, Any] | None = None
+    raw_layer_name: str | None = None
 
 
 def _safe_bbox(layer: Any) -> tuple[int, int, int, int] | None:
@@ -113,6 +122,39 @@ def _extract_transform_matrix(layer: Any) -> list[float] | None:
         return [1, 0, 0, 1, 0, 0]
 
 
+def _collect_instruction_texts(layer: Any) -> list[str]:
+    texts: list[str] = []
+
+    def walk(node: Any) -> None:
+        name = str(getattr(node, "name", "") or "").strip()
+        if is_instruction_layer_name(name):
+            harvested = harvest_instruction_text_from_layer(node)
+            if harvested:
+                texts.append(harvested)
+        if getattr(node, "is_group", lambda: False)():
+            for child in node:
+                walk(child)
+
+    if getattr(layer, "is_group", lambda: False)():
+        for child in layer:
+            walk(child)
+    # Clipped layers sitting above a shape often carry notes in some packs.
+    for clipped in getattr(layer, "clip_layers", []) or []:
+        walk(clipped)
+    return texts
+
+
+def _parent_group_name(layer: Any) -> str | None:
+    parent = getattr(layer, "parent", None)
+    if parent is None:
+        return None
+    # PSDImage root is not a named group.
+    name = getattr(parent, "name", None)
+    if name is None:
+        return None
+    return str(name).strip() or None
+
+
 def _walk_slot_groups(psd: Any) -> list[ExtractedSlot]:
     slots: list[ExtractedSlot] = []
     z_counter = 0
@@ -120,13 +162,26 @@ def _walk_slot_groups(psd: Any) -> list[ExtractedSlot]:
     def walk(layer: Any) -> None:
         nonlocal z_counter
         name = str(getattr(layer, "name", "")).strip()
-        if _is_slot_name(name):
+        if is_slot_layer_name(name):
             bbox = _safe_bbox(layer)
             if bbox:
                 x, y, w, h = bbox
+                extra = " ".join(_collect_instruction_texts(layer)).strip() or None
+                slot_name, instruction_text, brief = parse_slot_layer_name(
+                    name,
+                    parent_group_name=_parent_group_name(layer),
+                    extra_free_text=extra,
+                )
+                # Avoid colliding slot_names when two Frame 01 appear — suffix.
+                existing = {s.slot_name for s in slots}
+                unique_name = slot_name
+                suffix = 2
+                while unique_name in existing:
+                    unique_name = f"{slot_name}-{suffix}"
+                    suffix += 1
                 slots.append(
                     ExtractedSlot(
-                        slot_name=name,
+                        slot_name=unique_name,
                         x=x,
                         y=y,
                         w=w,
@@ -137,6 +192,9 @@ def _walk_slot_groups(psd: Any) -> list[ExtractedSlot]:
                         transform_matrix=_extract_transform_matrix(layer),
                         z_index=z_counter,
                         blend_mode=str(getattr(layer, "blend_mode", "normal")),
+                        instruction_text=instruction_text,
+                        slot_brief=brief.to_dict(),
+                        raw_layer_name=name,
                     )
                 )
                 z_counter += 1
@@ -147,8 +205,12 @@ def _walk_slot_groups(psd: Any) -> list[ExtractedSlot]:
 
     for root in psd:
         walk(root)
-    # For strict mode, named slot layers are authoritative.
     return slots
+
+
+def _safe_mask_filename(slot_name: str) -> str:
+    cleaned = re.sub(r"[^A-Za-z0-9._-]+", "_", slot_name).strip("._") or "slot"
+    return f"{cleaned}.png"
 
 
 def _save_slot_masks(slots: list[ExtractedSlot], masks_dir: Path, canvas_size: tuple[int, int]) -> list[ExtractedSlot]:
@@ -156,7 +218,7 @@ def _save_slot_masks(slots: list[ExtractedSlot], masks_dir: Path, canvas_size: t
     width, height = canvas_size
     out: list[ExtractedSlot] = []
     for slot in slots:
-        mask_name = f"{slot.slot_name}.png"
+        mask_name = _safe_mask_filename(slot.slot_name)
         rel_mask = f"masks/{mask_name}"
         mask_path = masks_dir / mask_name
         mask = Image.new("L", (width, height), color=0)
@@ -176,6 +238,9 @@ def _save_slot_masks(slots: list[ExtractedSlot], masks_dir: Path, canvas_size: t
                 transform_matrix=slot.transform_matrix,
                 z_index=slot.z_index,
                 blend_mode=slot.blend_mode,
+                instruction_text=slot.instruction_text,
+                slot_brief=slot.slot_brief,
+                raw_layer_name=slot.raw_layer_name,
             )
         )
     return out
@@ -215,7 +280,10 @@ def extract_psd_blueprint(
     slots = _save_slot_masks(slots, masks_dir, (canvas_width, canvas_height))
 
     if not slots:
-        raise ValueError("No slots detected. Name PSD layers as slot-* (or use clearer placeholders).")
+        raise ValueError(
+            "No slots detected. Name photo placeholders as slot-* "
+            "(or Frame/Photo N) and encode briefing tags in the layer name."
+        )
 
     for slot in slots:
         if slot.w <= 0 or slot.h <= 0:
@@ -250,6 +318,8 @@ def extract_psd_blueprint(
                     w=round(s.w / canvas_width, 6),
                     h=round(s.h / canvas_height, 6),
                 ),
+                instruction_text=s.instruction_text,
+                slot_brief=SlotBrief.model_validate(s.slot_brief) if s.slot_brief else None,
                 mask_type=s.mask_type,
                 vector_path=s.vector_path,
                 mask_path=s.mask_path,
