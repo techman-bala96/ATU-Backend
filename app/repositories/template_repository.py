@@ -23,6 +23,10 @@ class TemplateRepository(Protocol):
         orientation: str | None,
         sheet_size: str | None,
         style_type: str | None,
+        style_family: str | None = None,
+        resolution_dpi: int | None = None,
+        bit_depth: int | None = None,
+        color_mode: str | None = None,
     ) -> list[Template]: ...
     async def get_with_slots(self, template_id: str) -> Template | None: ...
     async def get_slot(self, template_id: str, slot_name: str) -> TemplateSlot | None: ...
@@ -49,6 +53,10 @@ class SqlAlchemyTemplateRepository:
         orientation: str | None,
         sheet_size: str | None,
         style_type: str | None,
+        style_family: str | None = None,
+        resolution_dpi: int | None = None,
+        bit_depth: int | None = None,
+        color_mode: str | None = None,
     ) -> list[Template]:
         stmt: Select[tuple[Template]] = select(Template).order_by(Template.created_at.desc())
         if event_type:
@@ -59,6 +67,14 @@ class SqlAlchemyTemplateRepository:
             stmt = stmt.where(Template.sheet_size == sheet_size)
         if style_type:
             stmt = stmt.where(Template.style_type == style_type)
+        if style_family:
+            stmt = stmt.where(Template.style_family == style_family.lower())
+        if resolution_dpi is not None:
+            stmt = stmt.where(Template.resolution_dpi == resolution_dpi)
+        if bit_depth is not None:
+            stmt = stmt.where(Template.bit_depth == bit_depth)
+        if color_mode:
+            stmt = stmt.where(Template.color_mode == color_mode)
         result = await self._session.execute(stmt)
         return list(result.scalars().all())
 

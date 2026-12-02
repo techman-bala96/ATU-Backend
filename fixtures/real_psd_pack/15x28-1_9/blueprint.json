@@ -1,0 +1,547 @@
+{
+  "template_id": "d472af5e-1620-5281-8578-d1f3ce1ec5cb",
+  "event_type": "wedding",
+  "orientation": "landscape",
+  "sheet_size": "15x28",
+  "style_type": "candy-drive-15x28",
+  "style_family": "candy",
+  "resolution_dpi": 300,
+  "color_mode": "RGB",
+  "bit_depth": 16,
+  "canvas": {
+    "width": 8400,
+    "height": 4500
+  },
+  "slots": [
+    {
+      "slot_name": "slot-rectangle-3",
+      "bbox": {
+        "x": 0,
+        "y": 2772,
+        "w": 4200,
+        "h": 1728
+      },
+      "bbox_norm": {
+        "x": 0.0,
+        "y": 0.616,
+        "w": 0.5,
+        "h": 0.384
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 3",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 0,
+      "blend_mode": "normal",
+      "overlaps_with": [
+        "slot-rectangle-1-2",
+        "slot-rectangle-2-copy-7"
+      ]
+    },
+    {
+      "slot_name": "slot-rectangle-4",
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "w": 4200,
+        "h": 1452
+      },
+      "bbox_norm": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 0.5,
+        "h": 0.322667
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 4",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 1,
+      "blend_mode": "normal",
+      "overlaps_with": [
+        "slot-rectangle-1",
+        "slot-rectangle-2"
+      ]
+    },
+    {
+      "slot_name": "slot-rectangle-1",
+      "bbox": {
+        "x": 328,
+        "y": 941,
+        "w": 1762,
+        "h": 1239
+      },
+      "bbox_norm": {
+        "x": 0.039048,
+        "y": 0.209111,
+        "w": 0.209762,
+        "h": 0.275333
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 1",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 2,
+      "blend_mode": "normal",
+      "overlaps_with": [
+        "slot-rectangle-4"
+      ]
+    },
+    {
+      "slot_name": "slot-rectangle-2-copy-2",
+      "bbox": {
+        "x": 4937,
+        "y": 891,
+        "w": 1102,
+        "h": 717
+      },
+      "bbox_norm": {
+        "x": 0.587738,
+        "y": 0.198,
+        "w": 0.13119,
+        "h": 0.159333
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 2 copy 2",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 3,
+      "blend_mode": "normal",
+      "overlaps_with": [
+        "slot-rectangle-1-copy-3"
+      ]
+    },
+    {
+      "slot_name": "slot-rectangle-2-copy-4",
+      "bbox": {
+        "x": 6058,
+        "y": 891,
+        "w": 1103,
+        "h": 717
+      },
+      "bbox_norm": {
+        "x": 0.72119,
+        "y": 0.198,
+        "w": 0.13131,
+        "h": 0.159333
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 2 copy 4",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 4,
+      "blend_mode": "normal",
+      "overlaps_with": [
+        "slot-rectangle-1-copy-3"
+      ]
+    },
+    {
+      "slot_name": "slot-rectangle-2-copy-5",
+      "bbox": {
+        "x": 4936,
+        "y": 1621,
+        "w": 1744,
+        "h": 717
+      },
+      "bbox_norm": {
+        "x": 0.587619,
+        "y": 0.360222,
+        "w": 0.207619,
+        "h": 0.159333
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 2 copy 5",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 5,
+      "blend_mode": "normal",
+      "overlaps_with": [
+        "slot-rectangle-1-copy-3"
+      ]
+    },
+    {
+      "slot_name": "slot-rectangle-2-copy-5-2",
+      "bbox": {
+        "x": 6712,
+        "y": 1621,
+        "w": 452,
+        "h": 717
+      },
+      "bbox_norm": {
+        "x": 0.799048,
+        "y": 0.360222,
+        "w": 0.05381,
+        "h": 0.159333
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 2 copy 5",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 6,
+      "blend_mode": "normal",
+      "overlaps_with": [
+        "slot-rectangle-1-copy-3"
+      ]
+    },
+    {
+      "slot_name": "slot-rectangle-2-copy-6",
+      "bbox": {
+        "x": 4937,
+        "y": 2350,
+        "w": 1102,
+        "h": 717
+      },
+      "bbox_norm": {
+        "x": 0.587738,
+        "y": 0.522222,
+        "w": 0.13119,
+        "h": 0.159333
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 2 copy 6",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 7,
+      "blend_mode": "normal",
+      "overlaps_with": [
+        "slot-rectangle-1-copy-3"
+      ]
+    },
+    {
+      "slot_name": "slot-rectangle-2-copy-6-2",
+      "bbox": {
+        "x": 6062,
+        "y": 2350,
+        "w": 1103,
+        "h": 717
+      },
+      "bbox_norm": {
+        "x": 0.721667,
+        "y": 0.522222,
+        "w": 0.13131,
+        "h": 0.159333
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 2 copy 6",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 8,
+      "blend_mode": "normal",
+      "overlaps_with": [
+        "slot-rectangle-1-copy-3"
+      ]
+    },
+    {
+      "slot_name": "slot-rectangle-1-copy-3",
+      "bbox": {
+        "x": 5017,
+        "y": 0,
+        "w": 3383,
+        "h": 4500
+      },
+      "bbox_norm": {
+        "x": 0.597262,
+        "y": 0.0,
+        "w": 0.402738,
+        "h": 1.0
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 1 copy 3",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 9,
+      "blend_mode": "normal",
+      "overlaps_with": [
+        "slot-rectangle-2-copy-2",
+        "slot-rectangle-2-copy-4",
+        "slot-rectangle-2-copy-5",
+        "slot-rectangle-2-copy-5-2",
+        "slot-rectangle-2-copy-6",
+        "slot-rectangle-2-copy-6-2"
+      ]
+    },
+    {
+      "slot_name": "slot-rectangle-1-2",
+      "bbox": {
+        "x": 329,
+        "y": 2193,
+        "w": 1761,
+        "h": 1080
+      },
+      "bbox_norm": {
+        "x": 0.039167,
+        "y": 0.487333,
+        "w": 0.209643,
+        "h": 0.24
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 1",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 10,
+      "blend_mode": "normal",
+      "overlaps_with": [
+        "slot-rectangle-3"
+      ]
+    },
+    {
+      "slot_name": "slot-rectangle-2",
+      "bbox": {
+        "x": 2135,
+        "y": 939,
+        "w": 1460,
+        "h": 754
+      },
+      "bbox_norm": {
+        "x": 0.254167,
+        "y": 0.208667,
+        "w": 0.17381,
+        "h": 0.167556
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 2",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 11,
+      "blend_mode": "normal",
+      "overlaps_with": [
+        "slot-rectangle-4"
+      ]
+    },
+    {
+      "slot_name": "slot-rectangle-2-copy-3",
+      "bbox": {
+        "x": 2135,
+        "y": 1725,
+        "w": 1460,
+        "h": 755
+      },
+      "bbox_norm": {
+        "x": 0.254167,
+        "y": 0.383333,
+        "w": 0.17381,
+        "h": 0.167778
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 2 copy 3",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 12,
+      "blend_mode": "normal",
+      "overlaps_with": []
+    },
+    {
+      "slot_name": "slot-rectangle-2-copy-7",
+      "bbox": {
+        "x": 2135,
+        "y": 2512,
+        "w": 1460,
+        "h": 761
+      },
+      "bbox_norm": {
+        "x": 0.254167,
+        "y": 0.558222,
+        "w": 0.17381,
+        "h": 0.169111
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 2 copy 7",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 13,
+      "blend_mode": "normal",
+      "overlaps_with": [
+        "slot-rectangle-3"
+      ]
+    }
+  ],
+  "sheets": [],
+  "instruction_convention_version": "atu-slot-brief-v1",
+  "library_key": "real-psd-candy-15x28/15x28-1_9",
+  "sheet_count": 1,
+  "source_psd": "1 (9).psd",
+  "pack": "drive-15X28",
+  "notes": "Geometry from Drive 15X28 Rectangle shape frames; briefs intentionally empty (needs_briefing)."
+}

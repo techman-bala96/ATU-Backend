@@ -15,16 +15,21 @@ from app.schemas import (
     SlotBrief,
 )
 from app.slot_instruction_parser import (
+    DEFAULT_SHAPE_FRAME_MIN_SIDE_PX,
     harvest_instruction_text_from_layer,
     is_instruction_layer_name,
+    is_shape_frame_layer_name,
     is_slot_layer_name,
+    parse_shape_frame_slot,
     parse_slot_layer_name,
 )
 
 try:
     from psd_tools import PSDImage
+    from psd_tools.constants import Resource
 except Exception:  # pragma: no cover
     PSDImage = None
+    Resource = None
 
 
 @dataclass
@@ -155,30 +160,95 @@ def _parent_group_name(layer: Any) -> str | None:
     return str(name).strip() or None
 
 
-def _walk_slot_groups(psd: Any) -> list[ExtractedSlot]:
+def _clamp_bbox_to_canvas(
+    x: int, y: int, w: int, h: int, canvas_w: int, canvas_h: int
+) -> tuple[int, int, int, int] | None:
+    """Intersect slot geometry with canvas (Drive packs often bleed past edges)."""
+    x2, y2 = x + w, y + h
+    nx1 = max(0, min(x, canvas_w))
+    ny1 = max(0, min(y, canvas_h))
+    nx2 = max(0, min(x2, canvas_w))
+    ny2 = max(0, min(y2, canvas_h))
+    if nx2 <= nx1 or ny2 <= ny1:
+        return None
+    return nx1, ny1, nx2 - nx1, ny2 - ny1
+
+
+def _is_shape_frame_photo_candidate(
+    layer: Any,
+    name: str,
+    *,
+    min_side_px: int = DEFAULT_SHAPE_FRAME_MIN_SIDE_PX,
+) -> bool:
+    if not is_shape_frame_layer_name(name):
+        return False
+    bbox = _safe_bbox(layer)
+    if not bbox:
+        return False
+    _x, _y, w, h = bbox
+    if min(w, h) < min_side_px:
+        return False
+    kind = str(getattr(layer, "kind", "") or "").lower()
+    # Skip type layers even if misnamed; accept shape / fill / vector-masked / pixel frames.
+    if kind == "type":
+        return False
+    if kind in {"shape", "solidcolorfill", "pixel", ""}:
+        return True
+    if getattr(layer, "has_vector_mask", lambda: False)():
+        return True
+    # Unknown kind but name + size passed — still treat as a frame.
+    return True
+
+
+def _unique_slot_name(base: str, existing: set[str]) -> str:
+    unique_name = base
+    suffix = 2
+    while unique_name in existing:
+        unique_name = f"{base}-{suffix}"
+        suffix += 1
+    return unique_name
+
+
+def _walk_slot_groups(
+    psd: Any,
+    *,
+    canvas_size: tuple[int, int],
+    min_shape_side_px: int = DEFAULT_SHAPE_FRAME_MIN_SIDE_PX,
+) -> list[ExtractedSlot]:
     slots: list[ExtractedSlot] = []
     z_counter = 0
+    canvas_w, canvas_h = canvas_size
 
     def walk(layer: Any) -> None:
         nonlocal z_counter
         name = str(getattr(layer, "name", "")).strip()
+        bbox = None
+        instruction_text: str | None = None
+        brief_dict: dict[str, Any] | None = None
+        slot_name: str | None = None
+
         if is_slot_layer_name(name):
             bbox = _safe_bbox(layer)
             if bbox:
-                x, y, w, h = bbox
                 extra = " ".join(_collect_instruction_texts(layer)).strip() or None
                 slot_name, instruction_text, brief = parse_slot_layer_name(
                     name,
                     parent_group_name=_parent_group_name(layer),
                     extra_free_text=extra,
                 )
-                # Avoid colliding slot_names when two Frame 01 appear — suffix.
-                existing = {s.slot_name for s in slots}
-                unique_name = slot_name
-                suffix = 2
-                while unique_name in existing:
-                    unique_name = f"{slot_name}-{suffix}"
-                    suffix += 1
+                brief_dict = brief.to_dict()
+        elif _is_shape_frame_photo_candidate(layer, name, min_side_px=min_shape_side_px):
+            bbox = _safe_bbox(layer)
+            if bbox:
+                slot_name, instruction_text, brief = parse_shape_frame_slot(name)
+                brief_dict = brief.to_dict()
+
+        if bbox and slot_name:
+            x, y, w, h = bbox
+            clamped = _clamp_bbox_to_canvas(x, y, w, h, canvas_w, canvas_h)
+            if clamped:
+                x, y, w, h = clamped
+                unique_name = _unique_slot_name(slot_name, {s.slot_name for s in slots})
                 slots.append(
                     ExtractedSlot(
                         slot_name=unique_name,
@@ -193,7 +263,7 @@ def _walk_slot_groups(psd: Any) -> list[ExtractedSlot]:
                         z_index=z_counter,
                         blend_mode=str(getattr(layer, "blend_mode", "normal")),
                         instruction_text=instruction_text,
-                        slot_brief=brief.to_dict(),
+                        slot_brief=brief_dict,
                         raw_layer_name=name,
                     )
                 )
@@ -206,6 +276,38 @@ def _walk_slot_groups(psd: Any) -> list[ExtractedSlot]:
     for root in psd:
         walk(root)
     return slots
+
+
+def _extract_document_meta(psd: Any) -> dict[str, Any]:
+    """Pull print catalog fields from the PSD header / resolution resource."""
+    color_mode = None
+    bit_depth = None
+    resolution_dpi = None
+    header = getattr(psd, "header", None)
+    if header is not None:
+        raw_mode = getattr(header, "color_mode", None)
+        if raw_mode is not None:
+            color_mode = str(raw_mode).split(".")[-1]
+        depth = getattr(header, "depth", None)
+        if depth is not None:
+            bit_depth = int(depth)
+    if Resource is not None:
+        try:
+            resources = getattr(psd, "image_resources", None)
+            if resources is not None:
+                info = resources.get_data(Resource.RESOLUTION_INFO)
+                if info is not None:
+                    # Fixed-point 16.16 pixels-per-inch in many PSDs.
+                    horizontal = int(getattr(info, "horizontal", 0) or 0)
+                    if horizontal > 0:
+                        resolution_dpi = horizontal >> 16 if horizontal > 10_000 else horizontal
+        except Exception:
+            resolution_dpi = None
+    return {
+        "color_mode": color_mode,
+        "bit_depth": bit_depth,
+        "resolution_dpi": resolution_dpi,
+    }
 
 
 def _safe_mask_filename(slot_name: str) -> str:
@@ -265,6 +367,11 @@ def extract_psd_blueprint(
     preview_path: Path,
     blueprint_path: Path,
     masks_dir: Path,
+    style_family: str | None = None,
+    resolution_dpi: int | None = None,
+    color_mode: str | None = None,
+    bit_depth: int | None = None,
+    min_shape_side_px: int = DEFAULT_SHAPE_FRAME_MIN_SIDE_PX,
 ) -> BlueprintData:
     if PSDImage is None:
         raise RuntimeError("psd-tools is not available in this environment.")
@@ -273,16 +380,32 @@ def extract_psd_blueprint(
     composite = psd.composite()
     if composite is None:
         raise ValueError("Could not render PSD preview.")
-    composite.save(preview_path)
+    # 16-bit composites → 8-bit PNG for web preview.
+    if getattr(composite, "mode", "") in {"RGB", "RGBA", "L"}:
+        composite.save(preview_path)
+    else:
+        composite.convert("RGB").save(preview_path)
     canvas_width, canvas_height = composite.size
 
-    slots = _walk_slot_groups(psd)
+    doc_meta = _extract_document_meta(psd)
+    resolved_dpi = resolution_dpi if resolution_dpi is not None else doc_meta.get("resolution_dpi")
+    resolved_color = color_mode or doc_meta.get("color_mode")
+    resolved_bits = bit_depth if bit_depth is not None else doc_meta.get("bit_depth")
+    resolved_family = (style_family or "").strip().lower() or None
+    if resolved_family not in {None, "traditional", "candy"}:
+        raise ValueError("style_family must be 'traditional' or 'candy' when provided.")
+
+    slots = _walk_slot_groups(
+        psd,
+        canvas_size=(canvas_width, canvas_height),
+        min_shape_side_px=min_shape_side_px,
+    )
     slots = _save_slot_masks(slots, masks_dir, (canvas_width, canvas_height))
 
     if not slots:
         raise ValueError(
             "No slots detected. Name photo placeholders as slot-* "
-            "(or Frame/Photo N) and encode briefing tags in the layer name."
+            "(or Frame/Photo N), or use large Rectangle/Ellipse shape frames."
         )
 
     for slot in slots:
@@ -307,6 +430,10 @@ def extract_psd_blueprint(
         orientation=orientation,
         sheet_size=sheet_size,
         style_type=style_type,
+        style_family=resolved_family,
+        resolution_dpi=resolved_dpi,
+        color_mode=resolved_color,
+        bit_depth=resolved_bits,
         canvas=BlueprintCanvas(width=canvas_width, height=canvas_height),
         slots=[
             BlueprintSlot(
@@ -333,5 +460,5 @@ def extract_psd_blueprint(
     )
 
     blueprint_path.parent.mkdir(parents=True, exist_ok=True)
-    blueprint_path.write_text(json.dumps(blueprint.model_dump(), indent=2), encoding="utf-8")
+    blueprint_path.write_text(json.dumps(blueprint.model_dump(exclude_none=True), indent=2), encoding="utf-8")
     return blueprint

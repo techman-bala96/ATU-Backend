@@ -21,8 +21,9 @@ A layer is a photo slot when its name matches any of:
 
 - `slot-*` (ATU canonical)
 - `Frame N` / `Photo N` / `PBDTPL-N` (industry aliases → normalized to `slot-frame-NN`)
+- **Shape frames** (real designer packs): `Rectangle N`, `Rectangle N copy M`, `Ellipse N`, `Rounded Rectangle N`, … with min side ≥ 200 px (vector/bbox geometry). These become slots **without inventing briefs** — `instruction_text` stays empty and `slot_brief.needs_briefing=true` until an author tags who/what.
 
-Decorative groups (`Background`, `Ornaments`, `Text & Titles`, `[02] PHOTO FRAMES` buckets) are not slots by themselves.
+Decorative groups (`Background`, `Ornaments`, `Text & Titles`, `[02] PHOTO FRAMES` buckets) are not slots by themselves. Tiny accent bars under labels are excluded by the min-side filter.
 
 ## Encoding briefing in the layer name
 

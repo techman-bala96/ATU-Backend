@@ -22,6 +22,10 @@ async def upload_template(
     sheet_size: str = Form(...),
     style_type: str = Form(...),
     template_file: UploadFile = File(...),
+    style_family: str | None = Form(default=None),
+    resolution_dpi: int | None = Form(default=None),
+    color_mode: str | None = Form(default=None),
+    bit_depth: int | None = Form(default=None),
     svc: TemplateService = Depends(get_template_service),
 ) -> TemplateDetail:
     try:
@@ -31,6 +35,10 @@ async def upload_template(
             sheet_size=sheet_size,
             style_type=style_type,
             template_file=template_file,
+            style_family=style_family,
+            resolution_dpi=resolution_dpi,
+            color_mode=color_mode,
+            bit_depth=bit_depth,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -38,9 +46,15 @@ async def upload_template(
 
 @router.get("/", response_model=list[TemplateOut])
 async def list_templates(
-    event_type: str | None = Query(default=None),
+    event_type: str | None = Query(default=None, description="Event pack filter (first)"),
+    style_family: str | None = Query(
+        default=None, description="Album look: traditional | candy"
+    ),
+    sheet_size: str | None = Query(default=None, description="e.g. 15x28"),
+    resolution_dpi: int | None = Query(default=None, description="e.g. 300"),
+    bit_depth: int | None = Query(default=None, description="e.g. 8 or 16"),
+    color_mode: str | None = Query(default=None, description="e.g. RGB"),
     orientation: str | None = Query(default=None),
-    sheet_size: str | None = Query(default=None),
     style_type: str | None = Query(default=None),
     svc: TemplateService = Depends(get_template_service),
 ) -> list[TemplateOut]:
@@ -49,6 +63,10 @@ async def list_templates(
         orientation=orientation,
         sheet_size=sheet_size,
         style_type=style_type,
+        style_family=style_family,
+        resolution_dpi=resolution_dpi,
+        bit_depth=bit_depth,
+        color_mode=color_mode,
     )
 
 

@@ -1,8 +1,9 @@
 fastapi
 uvicorn
-sqlalchemy
+sqlalchemy[asyncio]
 asyncpg
 aiosqlite
+greenlet
 python-multipart
 pydantic-settings
 Pillow

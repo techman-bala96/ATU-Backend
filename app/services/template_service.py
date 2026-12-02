@@ -62,9 +62,22 @@ class TemplateService:
         sheet_size: str,
         style_type: str,
         template_file: UploadFile,
+        style_family: str | None = None,
+        resolution_dpi: int | None = None,
+        color_mode: str | None = None,
+        bit_depth: int | None = None,
     ) -> TemplateDetail:
         if not template_file.filename or not template_file.filename.lower().endswith(".psd"):
             raise ValueError("Only PSD uploads are supported.")
+
+        family = (style_family or "").strip().lower() or None
+        if family is None:
+            # Infer from style_type labels when upload omits style_family.
+            st = style_type.strip().lower()
+            if "candy" in st:
+                family = "candy"
+            elif "traditional" in st:
+                family = "traditional"
 
         template_id = str(uuid.uuid4())
         folder = build_template_folder(event_type, orientation, sheet_size, style_type, template_id)
@@ -89,6 +102,10 @@ class TemplateService:
                 preview_path=preview_path,
                 blueprint_path=blueprint_path,
                 masks_dir=masks_dir,
+                style_family=family,
+                resolution_dpi=resolution_dpi,
+                color_mode=color_mode,
+                bit_depth=bit_depth,
             )
         except Exception as exc:
             raise ValueError(f"Template extraction failed: {exc}") from exc
@@ -99,6 +116,10 @@ class TemplateService:
             orientation=orientation,
             sheet_size=sheet_size,
             style_type=style_type,
+            style_family=blueprint.style_family,
+            resolution_dpi=blueprint.resolution_dpi,
+            color_mode=blueprint.color_mode,
+            bit_depth=blueprint.bit_depth,
             folder_path=relative_to_storage(folder),
             preview_url=public_storage_url(relative_to_storage(preview_path)),
             blueprint_path=public_storage_url(relative_to_storage(blueprint_path)),
@@ -152,12 +173,20 @@ class TemplateService:
         orientation: str | None = None,
         sheet_size: str | None = None,
         style_type: str | None = None,
+        style_family: str | None = None,
+        resolution_dpi: int | None = None,
+        bit_depth: int | None = None,
+        color_mode: str | None = None,
     ) -> list[TemplateOut]:
         items = await self._templates.list_filtered(
             event_type=event_type,
             orientation=orientation,
             sheet_size=sheet_size,
             style_type=style_type,
+            style_family=style_family,
+            resolution_dpi=resolution_dpi,
+            bit_depth=bit_depth,
+            color_mode=color_mode,
         )
         return [TemplateOut.model_validate(item) for item in items]
 
