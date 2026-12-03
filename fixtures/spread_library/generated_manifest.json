@@ -2329,5 +2329,73 @@
     "note": "chapter-correct, preview-only, not print dpi",
     "source": "synthetic",
     "preview_only": true
+  },
+  {
+    "file": "gen-wt-30-thaali.jpg",
+    "category": "ritual",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "thaali"
+    },
+    "hard": false,
+    "note": "chapter-correct, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-31-thaali.jpg",
+    "category": "ritual",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "thaali"
+    },
+    "hard": false,
+    "note": "chapter-correct, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-32-saptapadi.jpg",
+    "category": "ritual",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "saptapadi"
+    },
+    "hard": false,
+    "note": "chapter-correct, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-33-saptapadi.jpg",
+    "category": "ritual",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "saptapadi"
+    },
+    "hard": false,
+    "note": "chapter-correct, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   }
 ]

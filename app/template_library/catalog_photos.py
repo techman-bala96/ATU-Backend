@@ -141,8 +141,13 @@ _PEOPLE_SHOTS = {"portrait", "couple_portrait", "group_photo", "candid", "ritual
 _PERSON_CATEGORIES = {"bride", "groom", "mother", "father", "honoree", "solo", "couple", "family", "group", "ritual"}
 
 
+_WESTERN = ("tuxedo", "gen-wt-05-groom.jpg")
+
+
 def _looks_of(photo: dict) -> set[str]:
     name = photo["name"]
+    if any(token in name for token in _WESTERN):
+        return {"candid"}
     if "gen-wc-" in name or "gen-bc-" in name:
         return {"candid"}
     if "gen-wt-" in name or "gen-bt-" in name:
@@ -167,9 +172,9 @@ def _chapter_matches(photo: dict, chapter: str, shot: str, tags: tuple[str, ...]
     if chapter in {"muhurtham", "sendoff"}:
         return category == "couple"
     if chapter == "thaali":
-        return "thaali" in name and category in {"couple", "ritual"}
+        return "thaali" in name and photo["faces"] and category in {"couple", "ritual"}
     if chapter == "saptapadi":
-        return "saptapadi" in name or "walk" in name
+        return "saptapadi" in name and category in {"couple", "ritual"} and photo["faces"]
     if chapter == "kanya_vara":
         return "kanya" in name or (category == "bride" and "ritual" in name)
     if chapter == "first_rituals":
