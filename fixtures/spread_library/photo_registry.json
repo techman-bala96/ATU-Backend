@@ -48809,5 +48809,382 @@
    "luma": 157.3
   },
   "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-bless-tall1-1.jpg",
+  "category": "family",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "blessings"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 712,
+  "height": 1266,
+  "faces": [
+   [
+    171.9,
+    331.2,
+    69.4,
+    98.7
+   ],
+   [
+    324.6,
+    421.6,
+    75.7,
+    84.0
+   ]
+  ],
+  "heads": [
+   [
+    171.9,
+    331.2,
+    69.4,
+    98.7,
+    291.7,
+    1,
+    1
+   ],
+   [
+    324.6,
+    421.6,
+    75.7,
+    84.0,
+    356.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   49,
+   293,
+   662,
+   900
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   712.0,
+   1266.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 498.5,
+   "luma": 79.9
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-bless-tall2-1.jpg",
+  "category": "family",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "blessings"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 712,
+  "height": 1266,
+  "faces": [
+   [
+    197.9,
+    265.5,
+    77.5,
+    110.7
+   ]
+  ],
+  "heads": [
+   [
+    197.9,
+    265.5,
+    77.5,
+    110.7,
+    221.2,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   57,
+   203,
+   608,
+   978
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   712.0,
+   1266.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 645.7,
+   "luma": 161.9
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-bless-tall3-1.jpg",
+  "category": "family",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "blessings"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 712,
+  "height": 1266,
+  "faces": [
+   [
+    420.5,
+    284.6,
+    79.2,
+    98.9
+   ],
+   [
+    193.9,
+    337.0,
+    68.3,
+    91.3
+   ]
+  ],
+  "heads": [
+   [
+    420.5,
+    284.6,
+    79.2,
+    98.9,
+    241.0,
+    1,
+    1
+   ],
+   [
+    193.9,
+    337.0,
+    68.3,
+    91.3,
+    300.5,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   85,
+   241,
+   552,
+   942
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   712.0,
+   1266.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 1294.6,
+   "luma": 109.4
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-candids-sq1-1.jpg",
+  "category": "group",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "candids"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1012,
+  "height": 1012,
+  "faces": [
+   [
+    584.7,
+    201.2,
+    86.7,
+    124.2
+   ],
+   [
+    354.7,
+    187.4,
+    86.6,
+    127.9
+   ]
+  ],
+  "heads": [
+   [
+    584.7,
+    201.2,
+    86.7,
+    124.2,
+    151.6,
+    1,
+    1
+   ],
+   [
+    354.7,
+    187.4,
+    86.6,
+    127.9,
+    136.2,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   169,
+   144,
+   701,
+   867
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1012.0,
+   1012.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 1708.5,
+   "luma": 108.3
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-candids-sq2-1.jpg",
+  "category": "group",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "candids"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1012,
+  "height": 1012,
+  "faces": [
+   [
+    573.9,
+    211.5,
+    80.5,
+    123.1
+   ],
+   [
+    317.0,
+    222.9,
+    85.9,
+    134.3
+   ]
+  ],
+  "heads": [
+   [
+    573.9,
+    211.5,
+    80.5,
+    123.1,
+    162.3,
+    1,
+    1
+   ],
+   [
+    317.0,
+    222.9,
+    85.9,
+    134.3,
+    169.2,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   75,
+   170,
+   846,
+   841
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1012.0,
+   1012.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 772.1,
+   "luma": 128.2
+  },
+  "problems": []
  }
 ]
