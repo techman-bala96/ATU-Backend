@@ -1,0 +1,514 @@
+[
+  {
+    "file": "gen-wedding-bride-portrait.jpg",
+    "category": "bride",
+    "roles": [
+      "bride"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "gr-bride"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-wedding-groom-portrait.jpg",
+    "category": "groom",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "gr-groom"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-wedding-couple-wide.jpg",
+    "category": "couple",
+    "roles": [
+      "bride",
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "couple-outdoor"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-wedding-venue-wide.jpg",
+    "category": "building",
+    "roles": [],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "decor-details"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-object-bangle-tray.jpg",
+    "category": "ritual_item",
+    "roles": [],
+    "events": [
+      "valaikappu",
+      "wedding"
+    ],
+    "scenes": {
+      "valaikappu": "decor",
+      "wedding": "decor-details"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-object-vilakku-flowers.jpg",
+    "category": "ritual_item",
+    "roles": [],
+    "events": [
+      "wedding",
+      "housewarming",
+      "upanayanam",
+      "valaikappu"
+    ],
+    "scenes": {
+      "wedding": "decor-details",
+      "housewarming": "rooms",
+      "upanayanam": "detail",
+      "valaikappu": "decor"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-object-kalasam.jpg",
+    "category": "ritual_item",
+    "roles": [],
+    "events": [
+      "wedding",
+      "housewarming"
+    ],
+    "scenes": {
+      "wedding": "decor-details",
+      "housewarming": "rooms"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-object-thaali.jpg",
+    "category": "ritual_item",
+    "roles": [],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "decor-details"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-object-cake-whole.jpg",
+    "category": "detail",
+    "roles": [],
+    "events": [
+      "birthday",
+      "anniversary",
+      "reception",
+      "retirement"
+    ],
+    "scenes": {
+      "birthday": "decor",
+      "anniversary": "decor",
+      "reception": "decor",
+      "retirement": "decor"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-object-rings-whole.jpg",
+    "category": "detail",
+    "roles": [],
+    "events": [
+      "engagement",
+      "wedding"
+    ],
+    "scenes": {
+      "engagement": "decor",
+      "wedding": "decor-details"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-object-balloons-cake.jpg",
+    "category": "detail",
+    "roles": [],
+    "events": [
+      "baby_shower",
+      "birthday"
+    ],
+    "scenes": {
+      "baby_shower": "decor",
+      "birthday": "decor"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-object-rice-bowl.jpg",
+    "category": "ritual_item",
+    "roles": [],
+    "events": [
+      "annaprasanam"
+    ],
+    "scenes": {
+      "annaprasanam": "detail"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-object-kolam-whole.jpg",
+    "category": "detail",
+    "roles": [],
+    "events": [
+      "housewarming"
+    ],
+    "scenes": {
+      "housewarming": "rooms"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-object-thambalam-whole.jpg",
+    "category": "ritual_item",
+    "roles": [],
+    "events": [
+      "wedding",
+      "engagement"
+    ],
+    "scenes": {
+      "wedding": "decor-details",
+      "engagement": "decor"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-object-plaque-whole.jpg",
+    "category": "detail",
+    "roles": [],
+    "events": [
+      "retirement"
+    ],
+    "scenes": {
+      "retirement": "decor"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-object-mandap-wide.jpg",
+    "category": "detail",
+    "roles": [],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "decor-details"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-reception-couple-stage.jpg",
+    "category": "couple",
+    "roles": [
+      "bride",
+      "groom"
+    ],
+    "events": [
+      "reception"
+    ],
+    "scenes": {
+      "reception": "stage-couple"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-maternity-mother-portrait.jpg",
+    "category": "mother",
+    "roles": [
+      "expectant_mother"
+    ],
+    "events": [
+      "maternity"
+    ],
+    "scenes": {
+      "maternity": "mother"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-upanayanam-boy-priest.jpg",
+    "category": "ritual",
+    "roles": [
+      "vatu",
+      "priest"
+    ],
+    "events": [
+      "upanayanam"
+    ],
+    "scenes": {
+      "upanayanam": "guru"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-corporate-stage-wide.jpg",
+    "category": "building",
+    "roles": [],
+    "events": [
+      "corporate"
+    ],
+    "scenes": {
+      "corporate": "brand"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-retirement-honoree.jpg",
+    "category": "honoree",
+    "roles": [
+      "retiree"
+    ],
+    "events": [
+      "retirement"
+    ],
+    "scenes": {
+      "retirement": "retiree"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-housewarming-couple-door.jpg",
+    "category": "couple",
+    "roles": [
+      "homeowner_a",
+      "homeowner_b"
+    ],
+    "events": [
+      "housewarming"
+    ],
+    "scenes": {
+      "housewarming": "entrance"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-annaprasanam-family.jpg",
+    "category": "family",
+    "roles": [
+      "infant",
+      "mother",
+      "father"
+    ],
+    "events": [
+      "annaprasanam"
+    ],
+    "scenes": {
+      "annaprasanam": "parents"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-valaikappu-mother.jpg",
+    "category": "mother",
+    "roles": [
+      "expectant_mother"
+    ],
+    "events": [
+      "valaikappu"
+    ],
+    "scenes": {
+      "valaikappu": "hero-close"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-birthday-honoree.jpg",
+    "category": "honoree",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "honoree"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-engagement-couple-walk.jpg",
+    "category": "couple",
+    "roles": [
+      "bride",
+      "groom"
+    ],
+    "events": [
+      "engagement"
+    ],
+    "scenes": {
+      "engagement": "couple"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-anniversary-cake.jpg",
+    "category": "couple",
+    "roles": [
+      "spouse_a",
+      "spouse_b"
+    ],
+    "events": [
+      "anniversary"
+    ],
+    "scenes": {
+      "anniversary": "cake"
+    },
+    "hard": false,
+    "note": "",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-hard-cut-head-groom.jpg",
+    "category": "groom",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "gr-groom"
+    },
+    "hard": true,
+    "note": "deliberate cut head",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-hard-blurry-bride.jpg",
+    "category": "bride",
+    "roles": [
+      "bride"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "gr-bride"
+    },
+    "hard": true,
+    "note": "deliberate blur",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-hard-neardup-bride.jpg",
+    "category": "bride",
+    "roles": [
+      "bride"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "gr-bride"
+    },
+    "hard": true,
+    "note": "near-duplicate of gen-wedding-bride-portrait",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-hard-lowres-tray.jpg",
+    "category": "ritual_item",
+    "roles": [],
+    "events": [
+      "valaikappu"
+    ],
+    "scenes": {
+      "valaikappu": "decor"
+    },
+    "hard": true,
+    "note": "320px downsample, below print dpi",
+    "source": "synthetic"
+  },
+  {
+    "file": "gen-babyshower-mother-portrait.jpg",
+    "category": "mother",
+    "roles": [
+      "expectant_mother"
+    ],
+    "events": [
+      "baby_shower"
+    ],
+    "scenes": {
+      "baby_shower": "mother-hero"
+    },
+    "hard": false,
+    "note": "copy of the maternity portrait, one event only",
+    "source": "synthetic"
+  }
+]

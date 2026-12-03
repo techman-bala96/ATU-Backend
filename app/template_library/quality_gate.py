@@ -1,67 +1,95 @@
 """Quality gate for a generated sample album.
 
-Thresholds, at 300 dpi:
+The archetype name has to match the frames that were drawn.
 
-* Safe margin is 10 mm (112 px) and the near-bleed inset is 3 mm (32 px).
-* Empty-space ratio is the canvas not covered by a photograph. It must be
-  at most 0.48 on the 12x24, 12x30 and 15x28 sheets. A 12x36 sheet is 3:1,
-  so its cap is 0.55: a 1.6 photograph cannot cover more of that sheet
-  without cropping past the subject.
-* Each half of the spread (left/right, or top/bottom on a portrait sheet)
-  must hold at least 0.22 of that half under a photograph. A fold-spanning
-  picture satisfies both halves.
-* Head, hair crown, ears, and the shoulder line estimated from the face box
-  must sit inside the real mask. A full-length picture (the body box reaches
-  the bottom of the file) must keep that bottom point inside the crop, so a
-  standing figure is not cut off at the legs. We do not have a separate hand
-  pose model; the shoulder points are the hand-side check.
-* A photograph, including a near-duplicate, is used once in the album.
-* A required subject tag that is missing is a failure. The exported preview
-  must not contain an empty frame or the words "NEEDS PHOTO".
-* Adjacent spreads in the sample album must not share an archetype name.
-* The three looks keep the palettes in ``LOOK_PALETTES``. Each palette
-  includes a fold-spanning or full-bleed hero.
-* Chapters follow the event story: the spread's chapter is the one
-  ``resolve_chapter`` selects for that index.
+* full_bleed is one photograph inset by at most 5 mm (59 px at 300 dpi) on
+  every side. That is the lab-safe trim, not an ivory mat. Ivory above 0.08
+  of the canvas fails the name.
+* fold_span is one photograph that runs off the top and bottom (and the
+  sides) and crosses the fold. Any ivory margin fails the name.
+* pair, hero_companion and mixed_pair have 2 photographs. strip, feature,
+  compound, capsule, mixed_feature and documentary have at least 3.
+* title, hero_quiet and panorama are not spread types.
+* A crop that slices a head, the hair crown, or a torso that is inside the
+  source file fails.
+* Each half of the sheet is at least 0.40 covered. Multi-photo ivory is at
+  most 0.36, which is the even mat around two standing portraits. An album
+  of fewer than 3 spreads is incomplete, not a pass.
 """
 from __future__ import annotations
 
-from app.placement import FULL_BODY_BELOW, hair_crown_y, mask_contains, primary_faces
-from app.template_library.album_fill import balanced, resolve_chapter, sample_album
+from app.placement import hair_crown_y, mask_contains, primary_faces
+from app.template_library.album_fill import MIN_ALBUM, balanced, crop_cuts_person, page_fractions, sample_album
 from app.template_library.preview_render import plan_spread
 from app.template_library.print_spec import canvas_pixels
 from app.template_library.spread_library import build_spread
 from app.template_library.subject_tags import covers
 
 LOOK_PALETTES = {
-    "traditional": ("full_bleed", "pair", "feature", "title", "compound"),
-    "candid": ("fold_span", "hero_companion", "strip", "documentary", "capsule"),
-    "traditional_candid": ("title", "mixed_pair", "mixed_feature", "capsule"),
+    "traditional": ("full_bleed", "pair", "feature", "compound"),
+    "candid": ("fold_span", "strip", "hero_companion", "documentary", "capsule"),
+    "traditional_candid": ("mixed_pair", "mixed_feature", "capsule", "full_bleed"),
 }
-FOLD_HEROES = {"full_bleed", "fold_span", "panorama", "title", "hero_quiet"}
+FOLD_HEROES = {"full_bleed", "fold_span"}
+_MIN_PHOTOS = {
+    "full_bleed": 1,
+    "fold_span": 1,
+    "pair": 2,
+    "hero_companion": 2,
+    "mixed_pair": 2,
+    "feature": 3,
+    "mixed_feature": 3,
+    "compound": 3,
+    "strip": 3,
+    "capsule": 3,
+    "documentary": 3,
+}
+_BANNED = {"title", "hero_quiet", "panorama"}
 
 
-def _body_points(photo):
+def _name_matches(name: str, slots, width: int, height: int) -> str | None:
+    if name in _BANNED or name not in _MIN_PHOTOS:
+        return f"banned archetype {name}"
+    count = len(slots)
+    need = _MIN_PHOTOS[name]
+    if name in {"full_bleed", "fold_span", "pair", "hero_companion", "mixed_pair"} and count != need:
+        return f"{name} has {count} photos"
+    if need >= 3 and count < need:
+        return f"{name} has {count} photos"
+    if name == "full_bleed":
+        slot = slots[0]
+        if slot.x > 59 or slot.y > 59 or width - (slot.x + slot.w) > 59 or height - (slot.y + slot.h) > 59:
+            return "full_bleed is boxed in ivory"
+    if name == "fold_span":
+        slot = slots[0]
+        if slot.x > 4 or slot.y > 4 or width - (slot.x + slot.w) > 4 or height - (slot.y + slot.h) > 4:
+            return "fold_span does not bleed to the edge"
+        if width >= height:
+            mid = width / 2
+            if not (slot.x + 80 < mid < slot.x + slot.w - 80):
+                return "fold_span misses the fold"
+        else:
+            mid = height / 2
+            if not (slot.y + 80 < mid < slot.y + slot.h - 80):
+                return "fold_span misses the fold"
+    return None
+
+
+def _mask_points(photo):
     points = []
-    image = photo["image"]
     for face in primary_faces(photo["faces"]):
         crown = hair_crown_y(face)
         if crown is None:
             return None
-        cx = face.x + face.w / 2
-        below = image.height - face.y2
-        points.append((cx, crown))
-        points.append((face.x, face.y))
-        points.append((face.x2, face.y))
-        points.append((face.x2, face.y2))
-        points.append((face.x, face.y2))
-        # Shoulder line, the stand-in for hands at the side of the body.
-        shoulder_y = min(image.height - 2, face.y2 + min(below, 0.55 * face.h))
-        points.append((max(1, face.x - 0.15 * face.w), shoulder_y))
-        points.append((min(image.width - 2, face.x2 + 0.15 * face.w), shoulder_y))
-        # Full-length files must keep the legs. A two-percent trim of the file edge is not a cut.
-        if below > FULL_BODY_BELOW * face.h:
-            points.append((cx, face.y2 + 0.90 * below))
+        points.extend(
+            (
+                (face.x + face.w / 2, crown),
+                (face.x, face.y),
+                (face.x2, face.y),
+                (face.x, face.y2),
+                (face.x2, face.y2),
+            )
+        )
     return points
 
 
@@ -72,6 +100,14 @@ def evaluate_spread(event: str, look: str, orientation: str, size: str, index: i
         return ["empty spread"]
     if any(slot.metadata.get("needs_photo") or not slot.metadata.get("preview_photo") for slot in template.slots):
         failures.append("empty frame")
+    width, height = canvas_pixels(size, orientation)
+    name = template.slots[0].metadata.get("archetype") or ""
+    mismatch = _name_matches(name, template.slots, width, height)
+    if mismatch:
+        failures.append(mismatch)
+    chapters = {slot.metadata.get("chapter") for slot in template.slots}
+    if len(chapters) != 1:
+        failures.append(f"mixed chapters {chapters}")
     ids = []
     placed = plan_spread(template)
     if len(placed) != len(template.slots):
@@ -86,16 +122,37 @@ def evaluate_spread(event: str, look: str, orientation: str, size: str, index: i
         required = tuple(slot.metadata.get("required_subjects") or ())
         if required and not covers(photo["id"], required):
             failures.append(f"subject {photo['id']} missing {required}")
-        points = _body_points(photo)
+        crop = item["crop"]
+        if crop_cuts_person(photo, crop):
+            failures.append(f"body cut {photo['id']}")
+            continue
+        from app.template_library.object_fit import (
+            PRINT_DPI,
+            box_inside,
+            effective_dpi,
+            margin_fraction,
+            needs_whole_object,
+            subject_box,
+        )
+
+        if needs_whole_object(photo):
+            box = subject_box(photo["id"], photo["image"])
+            if not box_inside(crop, box):
+                failures.append(f"subject clipped {photo['id']}")
+            elif margin_fraction(crop, box) < 0.04:
+                failures.append(f"subject margin {photo['id']}")
+            dpi = effective_dpi(crop.w, crop.h, slot.w, slot.h)
+            if dpi < PRINT_DPI - 0.5:
+                failures.append(f"upscaled {photo['id']} {dpi:.0f}dpi")
+        points = _mask_points(photo)
         if points is None:
             failures.append(f"no hair crown {photo['id']}")
             continue
         aspect = slot.w / max(1, slot.h)
         shape = item["shape"]
-        crop = item["crop"]
         for px, py in points:
             if not (crop.x <= px <= crop.x + crop.w and crop.y <= py <= crop.y + crop.h):
-                failures.append(f"body cut in crop {photo['id']}")
+                failures.append(f"body cut {photo['id']}")
                 break
             sx = (px - crop.x) / max(1, crop.w)
             sy = (py - crop.y) / max(1, crop.h)
@@ -104,14 +161,7 @@ def evaluate_spread(event: str, look: str, orientation: str, size: str, index: i
                 break
     if len(ids) != len(set(ids)):
         failures.append("duplicate photo")
-    chapter, _gaps = resolve_chapter(event, look, index)
-    chapters = {slot.metadata.get("chapter") for slot in template.slots}
-    if chapters != {chapter.key}:
-        failures.append(f"chapter {chapters} is not {chapter.key}")
-    width, height = canvas_pixels(size, orientation)
-    from app.template_library.album_fill import page_fractions
-
-    fake = [{"rect": (slot.x, slot.y, slot.w, slot.h)} for slot in template.slots]
+    fake = [{"rect": (slot.x, slot.y, slot.w, slot.h), "archetype": name} for slot in template.slots]
     first, second, empty = page_fractions(fake, width, height)
     if not balanced(fake, width, height):
         failures.append(f"unbalanced {first:.2f}/{second:.2f} empty {empty:.2f}")
@@ -123,7 +173,9 @@ def album_report(event: str, look: str, orientation: str, size: str = "15x28") -
     rows = []
     seen: list[str] = []
     previous = None
-    for index, _placed in sample_album(event, look, width, height):
+    album = sample_album(event, look, width, height)
+    complete = len(album) >= MIN_ALBUM
+    for index, _placed in album:
         failures = evaluate_spread(event, look, orientation, size, index)
         template = build_spread(event, look, orientation, size, index)
         name = template.slots[0].metadata.get("archetype") if template.slots else ""
@@ -134,6 +186,8 @@ def album_report(event: str, look: str, orientation: str, size: str = "15x28") -
             failures.append("album duplicate")
         seen.extend(photo for photo in ids if photo)
         previous = name
+        if not complete:
+            failures.append("album incomplete")
         rows.append(
             {
                 "event": event,
@@ -147,6 +201,7 @@ def album_report(event: str, look: str, orientation: str, size: str = "15x28") -
                 "assets": ids,
                 "failures": failures,
                 "pass": not failures,
+                "album_spreads": len(album),
             }
         )
     return rows

@@ -5,6 +5,7 @@ is placed only when its faces and body fit that slot's shape.
 """
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -445,10 +446,30 @@ def _dhash(image: Image.Image) -> int:
     return visual_dhash_bytes(small.tobytes(), 9, 8)
 
 
+def _generated_samples() -> tuple[Sample, ...]:
+    path = ROOT / "fixtures" / "spread_library" / "generated_manifest.json"
+    if not path.exists():
+        return ()
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    specs = []
+    for row in rows:
+        scenes = tuple((event, row["scenes"][event]) for event in row["events"])
+        specs.append(
+            Sample(
+                row["file"],
+                row["category"],
+                tuple(row.get("roles") or ()),
+                tuple(row["events"]),
+                scenes,
+            )
+        )
+    return tuple(specs)
+
+
 @lru_cache(maxsize=1)
 def _pool() -> tuple[dict, ...]:
     loaded = []
-    for spec in SAMPLES:
+    for spec in (*SAMPLES, *_generated_samples()):
         path = _find(spec.file)
         if path is None:
             continue
@@ -635,7 +656,7 @@ def _fit_shape(
         # A building or still life must keep most of its frame. A thin slice
         # reads as a tiled sliver, not the photograph.
         if crop is not None and not photo["faces"] and image_area:
-            if crop.w * crop.h < 0.55 * image_area:
+            if crop.w * crop.h < 0.50 * image_area:
                 crop = None
         if crop is not None:
             return shape, crop

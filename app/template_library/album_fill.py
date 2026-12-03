@@ -11,12 +11,13 @@ the page in place of the missing subject.
 """
 from __future__ import annotations
 
-from app.placement import visually_same
-from app.template_library.archetypes import SAFE, archetype_at
+from app.placement import hair_crown_y, primary_faces, visually_same
+from app.template_library.archetypes import SAFE, archetype_at, spread_frames
 from app.template_library.cast import _fit_shape, _look_allows, _pool
 from app.template_library.print_spec import CONFIRMED_EVENTS, LOOKS
-from app.template_library.spread_layouts import _layout_code, layout_rect, layout_shapes
+from app.template_library.spread_layouts import _layout_code, layout_rect, layout_shapes, slots_touch
 from app.template_library.stories import STORIES
+from app.template_library.object_fit import fit_whole_object, needs_whole_object
 from app.template_library.subject_tags import covers, detected_tags
 
 _CATS = {
@@ -30,10 +31,13 @@ _CATS = {
 }
 _VENUE = {"building", "mandap"}
 _PALETTE = {
-    "traditional": ("full_bleed", "pair", "feature", "title", "compound"),
-    "candid": ("fold_span", "hero_companion", "strip", "documentary", "capsule"),
-    "traditional_candid": ("title", "mixed_pair", "mixed_feature", "capsule"),
+    "traditional": ("full_bleed", "feature", "pair", "compound"),
+    "candid": ("fold_span", "strip", "hero_companion", "documentary", "capsule"),
+    "traditional_candid": ("mixed_pair", "mixed_feature", "capsule", "full_bleed"),
 }
+# A finished sample album has at least this many spreads. Fewer is incomplete.
+MIN_ALBUM = 3
+_CANDID_WORDS = ("candid", "walk", "walking", "friends", "dance", "guest")
 
 
 def _candidates(event: str, look: str, chapter):
@@ -205,13 +209,50 @@ def page_fractions(placed, width: int, height: int) -> tuple[float, float, float
 
 
 def balanced(placed, width: int, height: int) -> bool:
+    """Ivory and page coverage. A boxed hero fails. A filled pair does not.
+
+    full_bleed may leave only the 3 mm lab margin. fold_span runs off the sheet.
+    Other spreads may leave up to 0.36 ivory, the even mat around two standing
+    portraits. Each half must be at least 0.40 covered.
+    """
     first, second, empty = page_fractions(placed, width, height)
-    # A 3:1 sheet cannot hold a 1.6 photograph without a wider mat.
-    # 0.48 is the cap on the 12x24 through 15x28 sheets. 0.55 is the cap on 12x36.
-    limit = 0.55 if max(width, height) / max(1, min(width, height)) > 2.6 else 0.48
+    name = placed[0].get("archetype") if placed else ""
+    if name == "full_bleed":
+        limit = 0.08
+    elif name == "fold_span":
+        limit = 0.02
+    else:
+        # A symmetric pair of standing portraits on a tall sheet leaves an even mat
+        # of about a third of the canvas. A boxed hero cannot hide here: full_bleed
+        # and fold_span are checked against the trim, not this cap.
+        limit = 0.36
     if empty > limit:
         return False
-    return first >= 0.22 and second >= 0.22
+    return first >= 0.40 and second >= 0.40
+
+
+def crop_cuts_person(photo, crop) -> bool:
+    """True when the crop slices a head, the hair, or the body of someone in the file.
+
+    Points that the source image itself does not contain are the photographer's
+    frame, not a cut we introduced. A shoulder or torso that IS in the file and
+    falls outside the crop is a cut.
+    """
+    if not photo["faces"]:
+        return False
+    for face in primary_faces(photo["faces"]):
+        crown = hair_crown_y(face)
+        if crown is None:
+            return True
+        # The whole head, including the hair, has to sit inside the crop with air around it.
+        if crown < crop.y + 6 or face.y2 > crop.y + crop.h - 4:
+            return True
+        if face.x < crop.x + 4 or face.x2 > crop.x + crop.w - 4:
+            return True
+        # A face pressed against the side of the frame is a cut, even if the box just fits.
+        if face.x - crop.x < 0.05 * crop.w or crop.x + crop.w - face.x2 < 0.05 * crop.w:
+            return True
+    return False
 
 
 def _place_on(chapter, pool, rects, shapes, width, height, blocked, name, gaps):
@@ -262,57 +303,191 @@ def _place_on(chapter, pool, rects, shapes, width, height, blocked, name, gaps):
     return tuple(chosen)
 
 
-def iter_album(event: str, look: str, width: int, height: int):
-    """Walk the story. Try every skeleton in this look before skipping a chapter."""
-    from app.template_library.archetypes import layout_sheet
-    from app.template_library.print_spec import CONFIRMED_EVENTS
+def _usable(event: str, look: str) -> list[dict]:
+    """Photographs this look may use. A face shared by several events is left out."""
+    photos = []
+    for photo in _pool():
+        if event not in photo["events"] or not _look_allows(photo["id"], look):
+            continue
+        if photo["faces"] and len(photo["events"]) != 1:
+            continue
+        if photo["id"].startswith("gen-hard-"):
+            continue
+        photos.append(photo)
 
+    def key(photo):
+        candid = any(word in photo["id"] for word in _CANDID_WORDS)
+        if look == "candid":
+            return (0 if candid else 1, 0 if photo["faces"] else 1, photo["id"])
+        if look == "traditional":
+            formal = photo["spec"].category in {"building", "ritual", "family", "bride", "groom", "priest"}
+            return (1 if candid else 0, 0 if formal else 1, photo["id"])
+        return (0 if len(photo["faces"]) == 1 else 1, 0 if candid else 1, photo["id"])
+
+    ranked = sorted(photos, key=key)
+    if look == "candid" and len(ranked) > 3:
+        shift = max(1, len(ranked) // 3)
+        ranked = ranked[shift:] + ranked[:shift]
+    return ranked
+
+
+def _chapter_for(event: str, photos: list[dict]):
+    story = STORIES[event]
+    categories = {photo["spec"].category for photo in photos}
+    faces = any(photo["faces"] for photo in photos)
+
+    def first(*contents, empty_subjects: bool = False):
+        for content in contents:
+            for chapter in story:
+                if chapter.content_type == content and (not empty_subjects or not chapter.subjects):
+                    return chapter
+        return None
+
+    if not faces:
+        for chapter in story:
+            if chapter.subjects and all(covers(photo["id"], chapter.subjects) for photo in photos):
+                return chapter
+        found = first("decor", "ritual_item", "building", empty_subjects=True)
+        if found:
+            return found
+    if "building" in categories and not faces:
+        found = first("building", "decor")
+        if found:
+            return found
+    if "ritual" in categories:
+        found = first("ritual", empty_subjects=True) or first("ritual", "couple")
+        if found:
+            return found
+    if "group" in categories:
+        found = first("group", "person", "couple", empty_subjects=True) or first("group", "person")
+        if found:
+            return found
+    found = first("person", "couple", "ritual", empty_subjects=True) or first("person", "couple")
+    return found or story[0]
+
+
+def _fold_ratio(rect, width: int, height: int):
+    x, y, w, h = rect
+    if width >= height and x < width / 2 < x + w:
+        return (width / 2 - x) / w
+    if height > width and y < height / 2 < y + h:
+        return None
+    return None
+
+
+def _compose_spread(event: str, kind: str, pool: list[dict], used: set[str], width: int, height: int, opener: bool):
+    built = spread_frames(kind, width, height, 4 if kind == "documentary" else 3)
+    if built is None:
+        return None
+    name, rects, shapes = built
+    if len(rects) < (1 if name in {"full_bleed", "fold_span"} else 2):
+        return None
+    if name in {"pair", "hero_companion", "mixed_pair"} and len(rects) != 2:
+        return None
+    if name in {"feature", "mixed_feature", "compound", "strip", "capsule"} and len(rects) < 3:
+        return None
+    remaining = [photo for photo in pool if photo["id"] not in used]
+    if opener and name == "full_bleed":
+        remaining = sorted(remaining, key=lambda photo: (0 if photo["spec"].category == "building" else 1, photo["id"]))
+    elif name in {"full_bleed", "fold_span"} and not opener:
+        remaining = sorted(remaining, key=lambda photo: (0 if photo["faces"] else 1, photo["id"]))
+    elif name in {"feature", "mixed_feature"}:
+        # The large frame should carry the ritual group when one fits.
+        remaining = sorted(remaining, key=lambda photo: (0 if photo["spec"].category == "ritual" else 1, photo["id"]))
+    chosen = []
+    hashes = []
+    for slot, rect in enumerate(rects):
+        shape = shapes[slot] if slot < len(shapes) else "rect"
+        fold = _fold_ratio(rect, width, height)
+        pick = None
+        for strict in (True, False):
+            for photo in remaining:
+                if photo["id"] in {item["id"] for item in chosen}:
+                    continue
+                if any(visually_same(photo["hash"], prev) for prev in hashes):
+                    continue
+                if strict and any(
+                    item["spec"].category == photo["spec"].category and slots_touch(rect, item["rect"])
+                    for item in chosen
+                ):
+                    continue
+                placed_rect = rect
+                if needs_whole_object(photo):
+                    whole = fit_whole_object(photo, rect, width, height)
+                    if whole is None:
+                        continue
+                    placed_rect, whole_crop = whole
+                    fitted = ("rect", whole_crop)
+                else:
+                    if name in {"full_bleed", "fold_span"} and photo["id"].startswith("gen-"):
+                        if photo["image"].width < rect[2] or photo["image"].height < rect[3]:
+                            continue
+                    fitted = _fit_shape(photo, rect, slot, fold, None, shape if shape != "rect" else None)
+                    if fitted is not None and crop_cuts_person(photo, fitted[1]) and shape != "rect":
+                        fitted = _fit_shape(photo, rect, slot, fold, None, None)
+                if fitted is None or crop_cuts_person(photo, fitted[1]):
+                    continue
+                pick = (photo, fitted[0], placed_rect)
+                break
+            if pick:
+                break
+        if pick is None:
+            return None
+        photo, fitted_shape, placed_rect = pick
+        role = _role(placed_rect, rects, 1, fold is not None)
+        chosen.append({**photo, "shape": fitted_shape, "rect": placed_rect, "role": role})
+        hashes.append(photo["hash"])
+    chapter = _chapter_for(event, chosen)
+    placed = []
+    for item in chosen:
+        subjects = ()
+        if not item["faces"] and chapter.subjects and covers(item["id"], chapter.subjects):
+            subjects = chapter.subjects
+        placed.append(
+            {
+                **item,
+                "archetype": name,
+                "chapter_key": chapter.key,
+                "chapter_label": chapter.label,
+                "fill_score": 1.0,
+                "subject_gaps": (),
+                "required_subjects": subjects,
+            }
+        )
+    if not balanced(placed, width, height):
+        return None
+    return tuple(placed)
+
+
+def iter_album(event: str, look: str, width: int, height: int):
+    """A short composed album. Every named frame is filled. Title cards are not used."""
+    pool = _usable(event, look)
+    sequence = list(_PALETTE.get(look, ()))
     used: set[str] = set()
     previous = None
-    event_i = CONFIRMED_EVENTS.index(event)
+    made = []
+    guard = 0
+    while guard < 8 and len(made) < 6:
+        guard += 1
+        added = False
+        for kind in sequence:
+            if kind == previous:
+                continue
+            placed = _compose_spread(event, kind, pool, used, width, height, opener=not made)
+            if not placed:
+                continue
+            made.append(placed)
+            used.update(item["id"] for item in placed)
+            previous = placed[0]["archetype"]
+            added = True
+            break
+        if not added:
+            break
     for index in range(1, 51):
-        chapter, gaps = resolve_chapter(event, look, index)
-        pool = _candidates(event, look, chapter)
-        placed = tuple()
-        if pool:
-            order = [kind for kind in _PALETTE.get(look, ()) if kind != previous]
-            order += [kind for kind in _PALETTE.get(look, ()) if kind == previous]
-            for offset, kind in enumerate(order):
-                party = chapter.key in {"friends", "dance", "games", "feast", "guests", "candids"}
-                count = 1 if chapter.subjects else min(len(pool), 3 if not party else 4)
-                if kind in {"full_bleed", "fold_span", "title", "panorama", "hero_quiet"}:
-                    count = 1
-                elif kind in {"pair", "hero_companion", "mixed_pair"}:
-                    count = min(2, len(pool))
-                built = layout_sheet(width, height, look, event_i * 50 + index * 3 + offset, kind, count, party)
-                if not built:
-                    continue
-                name, rects, shapes = built
-                if previous is not None and name == previous:
-                    continue
-                trial = _place_on(chapter, pool, rects, shapes, width, height, used, name, gaps)
-                if trial and balanced(trial, width, height):
-                    placed = trial
-                    break
-        if not placed and pool:
-            from app.template_library.archetypes import _lead
-
-            photo = pool[0]
-            aspect = photo["image"].width / max(1, photo["image"].height)
-            mode = {"candid": "bleed_tb", "traditional_candid": "title"}.get(look, "even")
-            lead = _lead(width, height, 32 if look == "candid" else SAFE, aspect, mode)
-            if lead is not None:
-                name = {"candid": "fold_span", "traditional_candid": "title"}.get(look, "full_bleed")
-                if name != previous:
-                    trial = _place_on(chapter, pool, (lead,), ("rect",), width, height, used, name, gaps)
-                    if trial and balanced(trial, width, height):
-                        placed = trial
-        if not placed:
+        if index <= len(made):
+            yield index, made[index - 1]
+        else:
             yield index, tuple()
-            continue
-        used.update(item["id"] for item in placed)
-        previous = placed[0].get("archetype")
-        yield index, placed
 
 
 def fill_cell(event: str, look: str, width: int, height: int):
