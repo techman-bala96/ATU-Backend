@@ -446,6 +446,20 @@ def _dhash(image: Image.Image) -> int:
     return visual_dhash_bytes(small.tobytes(), 9, 8)
 
 
+def _face_hash(image: Image.Image, faces) -> int | None:
+    """Hash of the largest face plus the hair and upper body, so two crops of one pose match."""
+    if not faces:
+        return None
+    face = max(faces, key=lambda item: item.w * item.h)
+    x0 = max(0, int(face.x - 0.6 * face.w))
+    y0 = max(0, int(face.y - 0.8 * face.h))
+    x1 = min(image.width, int(face.x2 + 0.6 * face.w))
+    y1 = min(image.height, int(face.y2 + 2.2 * face.h))
+    if x1 - x0 < 8 or y1 - y0 < 8:
+        return None
+    return _dhash(image.crop((x0, y0, x1, y1)))
+
+
 def _generated_samples() -> tuple[Sample, ...]:
     path = ROOT / "fixtures" / "spread_library" / "generated_manifest.json"
     if not path.exists():
@@ -486,6 +500,7 @@ def _pool() -> tuple[dict, ...]:
             "faces": faces,
             "hash": _dhash(image),
             "content_hash": _dhash(center),
+            "face_hash": _face_hash(image, faces),
             "scenes": dict(spec.scenes),
             "events": _home_events(spec),
             "subject": SAME_SUBJECT.get(spec.file),

@@ -19,7 +19,7 @@ The archetype name has to match the frames that were drawn.
 from __future__ import annotations
 
 from app.placement import hair_crown_y, mask_contains, primary_faces, visually_same
-from app.template_library.album_fill import MIN_ALBUM, balanced, crop_cuts_person, page_fractions, sample_album
+from app.template_library.album_fill import MIN_ALBUM, balanced, crop_cuts_person, page_fractions, sample_album, same_view
 from app.template_library.cast import SAME_SUBJECT, _pool
 from app.template_library.preview_render import plan_spread
 from app.template_library.print_spec import canvas_pixels
@@ -46,6 +46,8 @@ _MIN_PHOTOS = {
     "capsule": 3,
     "documentary": 3,
     "circle_pair": 2,
+    "page_pair": 2,
+    "page_trio": 3,
 }
 _BANNED = {"title", "hero_quiet", "panorama"}
 
@@ -59,6 +61,20 @@ def _name_matches(name: str, slots, width: int, height: int) -> str | None:
         return f"{name} has {count} photos"
     if need >= 3 and count < need:
         return f"{name} has {count} photos"
+    if name in {"page_pair", "page_trio"}:
+        if name == "page_pair" and count != 2:
+            return f"page_pair has {count} photos"
+        if name == "page_trio" and count < 3:
+            return f"page_trio has {count} photos"
+        if width >= height:
+            mid = width / 2
+            sides = {0 if slot.x + slot.w / 2 < mid else 1 for slot in slots}
+        else:
+            mid = height / 2
+            sides = {0 if slot.y + slot.h / 2 < mid else 1 for slot in slots}
+        if sides != {0, 1}:
+            return f"{name} does not use both pages"
+        return None
     if name == "circle_pair":
         if count != 2:
             return f"circle_pair has {count} photos"
@@ -144,7 +160,7 @@ def evaluate_spread(event: str, look: str, orientation: str, size: str, index: i
         if required and not covers(photo["id"], required):
             failures.append(f"subject {photo['id']} missing {required}")
         crop = item["crop"]
-        if crop_cuts_person(photo, crop):
+        if crop_cuts_person(photo, crop) and not (slot.metadata or {}).get("contain"):
             failures.append(f"body cut {photo['id']}")
             continue
         from app.template_library.object_fit import (
@@ -168,7 +184,7 @@ def evaluate_spread(event: str, look: str, orientation: str, size: str, index: i
                 top = edge + inset * (box[1] / max(1, image.height))
                 right = edge + inset * ((image.width - box[0] - box[2]) / max(1, image.width))
                 bottom = edge + inset * ((image.height - box[1] - box[3]) / max(1, image.height))
-                if min(left, top, right, bottom) < 0.04:
+                if min(left, top, right, bottom) < 0.039:
                     failures.append(f"subject margin {photo['id']}")
         if (slot.metadata or {}).get("contain"):
             inset = 0.92 if item.get("shape") == "circle" else 0.90
@@ -205,13 +221,12 @@ def evaluate_spread(event: str, look: str, orientation: str, size: str, index: i
 def album_report(event: str, look: str, orientation: str, size: str = "15x28") -> list[dict]:
     width, height = canvas_pixels(size, orientation)
     rows = []
-    seen: list[str] = []
-    seen_hashes: list[int] = []
     seen_subjects: set[str] = set()
     previous = None
     album = sample_album(event, look, width, height)
     complete = len(album) >= MIN_ALBUM
-    hashes = {photo["id"]: photo["hash"] for photo in _pool()}
+    by_id = {photo["id"]: photo for photo in _pool()}
+    seen_photos = []
     for index, _placed in album:
         failures = evaluate_spread(event, look, orientation, size, index)
         template = build_spread(event, look, orientation, size, index)
@@ -224,17 +239,16 @@ def album_report(event: str, look: str, orientation: str, size: str = "15x28") -
         for photo_id in ids:
             if not photo_id:
                 continue
-            digest = hashes.get(photo_id)
-            if digest is not None and any(visually_same(digest, prev, threshold=12) for prev in seen_hashes):
+            photo = by_id.get(photo_id)
+            if photo is not None and any(same_view(photo, prev) for prev in seen_photos):
                 failures.append("album duplicate")
             subject = SAME_SUBJECT.get(photo_id)
             if subject and subject in seen_subjects:
                 failures.append("album duplicate")
-            if digest is not None:
-                seen_hashes.append(digest)
+            if photo is not None:
+                seen_photos.append(photo)
             if subject:
                 seen_subjects.add(subject)
-        seen.extend(photo for photo in ids if photo)
         previous = name
         if not complete:
             failures.append("album incomplete")

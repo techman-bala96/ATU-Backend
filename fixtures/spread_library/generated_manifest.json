@@ -677,5 +677,290 @@
     "note": "preview-only, not print dpi",
     "source": "synthetic",
     "preview_only": true
+  },
+  {
+    "file": "gen-maternity-garden-couple.jpg",
+    "category": "couple",
+    "roles": [
+      "expectant_mother",
+      "partner"
+    ],
+    "events": [
+      "maternity"
+    ],
+    "scenes": {
+      "maternity": "couple"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-maternity-sofa-portrait.jpg",
+    "category": "mother",
+    "roles": [
+      "expectant_mother"
+    ],
+    "events": [
+      "maternity"
+    ],
+    "scenes": {
+      "maternity": "mother"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-maternity-family-wide.jpg",
+    "category": "family",
+    "roles": [
+      "expectant_mother",
+      "partner",
+      "mother_of_expectant"
+    ],
+    "events": [
+      "maternity"
+    ],
+    "scenes": {
+      "maternity": "grandmother"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-maternity-belly-flowers.jpg",
+    "category": "detail",
+    "roles": [],
+    "events": [
+      "maternity"
+    ],
+    "scenes": {
+      "maternity": "detail"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-babyshower-games.jpg",
+    "category": "group",
+    "roles": [
+      "expectant_mother",
+      "friend_of_mother"
+    ],
+    "events": [
+      "baby_shower"
+    ],
+    "scenes": {
+      "baby_shower": "friends"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-babyshower-partner.jpg",
+    "category": "couple",
+    "roles": [
+      "expectant_mother",
+      "partner"
+    ],
+    "events": [
+      "baby_shower"
+    ],
+    "scenes": {
+      "baby_shower": "couple"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-anniversary-dance.jpg",
+    "category": "couple",
+    "roles": [
+      "spouse_a",
+      "spouse_b"
+    ],
+    "events": [
+      "anniversary"
+    ],
+    "scenes": {
+      "anniversary": "couple"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-corporate-workshop.jpg",
+    "category": "group",
+    "roles": [
+      "employee",
+      "team_lead"
+    ],
+    "events": [
+      "corporate"
+    ],
+    "scenes": {
+      "corporate": "team"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-valaikappu-aunt-bangle.jpg",
+    "category": "ritual",
+    "roles": [
+      "expectant_mother",
+      "aunt"
+    ],
+    "events": [
+      "valaikappu"
+    ],
+    "scenes": {
+      "valaikappu": "bangle"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-retirement-bouquet.jpg",
+    "category": "ritual",
+    "roles": [
+      "retiree",
+      "colleague"
+    ],
+    "events": [
+      "retirement"
+    ],
+    "scenes": {
+      "retirement": "award"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-annaprasanam-feeding.jpg",
+    "category": "ritual",
+    "roles": [
+      "infant",
+      "mother"
+    ],
+    "events": [
+      "annaprasanam"
+    ],
+    "scenes": {
+      "annaprasanam": "feeding"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-engagement-parents.jpg",
+    "category": "family",
+    "roles": [
+      "bride",
+      "groom",
+      "bride_mother",
+      "groom_mother"
+    ],
+    "events": [
+      "engagement"
+    ],
+    "scenes": {
+      "engagement": "family-both"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-reception-dance.jpg",
+    "category": "couple",
+    "roles": [
+      "bride",
+      "groom"
+    ],
+    "events": [
+      "reception"
+    ],
+    "scenes": {
+      "reception": "first-dance"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-birthday-cake-cut.jpg",
+    "category": "ritual",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "cake"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-housewarming-kolam.jpg",
+    "category": "detail",
+    "roles": [
+      "homeowner_b"
+    ],
+    "events": [
+      "housewarming"
+    ],
+    "scenes": {
+      "housewarming": "rooms"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-upanayanam-blessing.jpg",
+    "category": "ritual",
+    "roles": [
+      "vatu",
+      "father"
+    ],
+    "events": [
+      "upanayanam"
+    ],
+    "scenes": {
+      "upanayanam": "blessing"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   }
 ]

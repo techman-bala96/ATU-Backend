@@ -217,7 +217,7 @@ def balanced(placed, width: int, height: int) -> bool:
     """
     first, second, empty = page_fractions(placed, width, height)
     name = placed[0].get("archetype") if placed else ""
-    if name == "circle_pair":
+    if name in {"circle_pair", "page_pair", "page_trio"}:
         return empty <= 0.52 and first >= 0.35 and second >= 0.35
     if name == "full_bleed":
         limit = 0.08
@@ -308,11 +308,7 @@ def _usable(event: str, look: str) -> list[dict]:
     for photo in _pool():
         if event not in photo["events"] or not _look_allows(photo["id"], look):
             continue
-        if photo["faces"] and len(photo["events"]) != 1:
-            continue
         if photo["id"].startswith("gen-hard-"):
-            continue
-        if "bangle-tray" in photo["id"] and photo["id"] != "gen-object-bangle-tray.jpg":
             continue
         photos.append(photo)
 
@@ -367,12 +363,43 @@ def _chapter_for(event: str, photos: list[dict]):
     return found or story[0]
 
 
-def _seen_before(photo, used_ids: set[str], used_hashes: list[int], used_subjects: set[str]) -> bool:
-    """Album-wide: one file, one near-duplicate, and one named person."""
+def same_view(left, right) -> bool:
+    """True when two files are the same pose, even if one is a wider crop of the other.
+
+    The face region is what the eye matches. A blurred sidebar can push a
+    whole-frame hash apart while the person is unchanged.
+    """
+    left_face = left.get("face_hash")
+    right_face = right.get("face_hash")
+    if left_face is not None and right_face is not None and visually_same(left_face, right_face, threshold=12):
+        return True
+    if visually_same(left["hash"], right["hash"], threshold=10):
+        return True
+    return visually_same(
+        left.get("content_hash", left["hash"]),
+        right.get("content_hash", right["hash"]),
+        threshold=14,
+    )
+
+
+def _seen_before(
+    photo,
+    used_ids: set[str],
+    used_hashes: list[int],
+    used_subjects: set[str],
+    used_faces: list[int] | None = None,
+    peers: list | None = None,
+) -> bool:
+    """Album-wide: one file, one near-duplicate pose, and one named person."""
     if photo["id"] in used_ids:
         return True
     subject = photo.get("subject")
     if subject and subject in used_subjects:
+        return True
+    if peers and any(same_view(photo, other) for other in peers):
+        return True
+    face = photo.get("face_hash")
+    if face is not None and any(visually_same(face, prev, threshold=12) for prev in (used_faces or ())):
         return True
     digest = photo.get("content_hash", photo["hash"])
     return any(visually_same(digest, prev, threshold=14) for prev in used_hashes)
@@ -408,6 +435,7 @@ def _compose_spread(
     width: int,
     height: int,
     opener: bool,
+    used_faces: list[int] | None = None,
 ):
     built = spread_frames(kind, width, height, 4 if kind == "documentary" else 3)
     if built is None:
@@ -429,6 +457,7 @@ def _compose_spread(
         remaining = sorted(remaining, key=lambda photo: (0 if photo["spec"].category == "ritual" else 1, photo["id"]))
     chosen = []
     hashes = []
+    faces = list(used_faces or [])
     for slot, rect in enumerate(rects):
         shape = shapes[slot] if slot < len(shapes) else "rect"
         fold = _fold_ratio(rect, width, height)
@@ -440,6 +469,8 @@ def _compose_spread(
                     {item["id"] for item in chosen} | used,
                     hashes + used_hashes,
                     used_subjects | {item.get("subject") for item in chosen if item.get("subject")},
+                    faces,
+                    chosen,
                 ):
                     continue
                 if strict and any(
@@ -479,6 +510,8 @@ def _compose_spread(
         role = _role(placed_rect, rects, 1, fold is not None)
         chosen.append({**photo, "shape": fitted_shape, "rect": placed_rect, "role": role})
         hashes.append(photo.get("content_hash", photo["hash"]))
+        if photo.get("face_hash") is not None:
+            faces.append(photo["face_hash"])
     chapter = _chapter_for(event, chosen)
     placed = []
     for item in chosen:
@@ -582,11 +615,11 @@ def _circle_pair(event: str, look: str, obj, companion, width: int, height: int)
     return ordered
 
 
-def _round_object_spreads(event, look, pool, used, used_hashes, used_subjects, width, height, previous):
+def _round_object_spreads(event, look, pool, used, used_hashes, used_subjects, used_faces, width, height, previous):
     """Add composed spreads for round stills. No event name is special-cased."""
     rounds = [
         photo for photo in pool
-        if _is_round_object(photo) and not _seen_before(photo, used, used_hashes, used_subjects)
+        if _is_round_object(photo) and not _seen_before(photo, used, used_hashes, used_subjects, used_faces)
     ]
     rounds.sort(key=lambda photo: abs(photo["image"].width / photo["image"].height - 1))
     spreads = []
@@ -598,7 +631,7 @@ def _round_object_spreads(event, look, pool, used, used_hashes, used_subjects, w
         for companion in companions:
             if companion["id"] == obj["id"] or _is_round_object(companion):
                 continue
-            if _seen_before(companion, used, used_hashes, used_subjects):
+            if _seen_before(companion, used, used_hashes, used_subjects, used_faces):
                 continue
             placed = _circle_pair(event, look, obj, companion, width, height)
             if not placed:
@@ -606,6 +639,7 @@ def _round_object_spreads(event, look, pool, used, used_hashes, used_subjects, w
             spreads.append(placed)
             used.update(item["id"] for item in placed)
             used_hashes.extend(item.get("content_hash", item["hash"]) for item in placed)
+            used_faces.extend(item["face_hash"] for item in placed if item.get("face_hash") is not None)
             used_subjects.update(item["subject"] for item in placed if item.get("subject"))
             last = "circle_pair"
             break
@@ -614,12 +648,126 @@ def _round_object_spreads(event, look, pool, used, used_hashes, used_subjects, w
     return spreads
 
 
+def _page_frame(photo, bounds):
+    """Largest frame of the photograph's own aspect inside one page. Nothing is cropped."""
+    bx, by, bw, bh = bounds
+    aspect = photo["image"].width / max(1, photo["image"].height)
+    if bw / max(1, bh) > aspect:
+        frame_h = bh
+        frame_w = max(1, int(frame_h * aspect))
+    else:
+        frame_w = bw
+        frame_h = max(1, int(frame_w / aspect))
+    return (bx + (bw - frame_w) // 2, by + (bh - frame_h) // 2, frame_w, frame_h)
+
+
+def _page_bounds(width: int, height: int, side: int):
+    margin = 96
+    if width >= height:
+        mid = width // 2
+        if side == 0:
+            return (margin, margin, mid - margin - 36, height - 2 * margin)
+        return (mid + 36, margin, width - mid - margin - 36, height - 2 * margin)
+    mid = height // 2
+    if side == 0:
+        return (margin, margin, width - 2 * margin, mid - margin - 36)
+    return (margin, mid + 36, width - 2 * margin, height - mid - margin - 36)
+
+
+def _chapter_for_pages(event: str, photos, used_keys: set[str]):
+    story = STORIES[event]
+    for chapter in story:
+        if chapter.key in used_keys:
+            continue
+        if chapter.subjects and not all(covers(photo["id"], chapter.subjects) for photo in photos):
+            continue
+        return chapter
+    for chapter in story:
+        if chapter.key not in used_keys and not chapter.subjects:
+            return chapter
+    return next((chapter for chapter in story if not chapter.subjects), story[0])
+
+
+def _remember(placed, used, used_hashes, used_subjects, used_faces):
+    used.update(item["id"] for item in placed)
+    used_hashes.extend(item.get("content_hash", item["hash"]) for item in placed)
+    used_faces.extend(item["face_hash"] for item in placed if item.get("face_hash") is not None)
+    used_subjects.update(item["subject"] for item in placed if item.get("subject"))
+
+
+def _slot_for(photo, bounds):
+    """The page is the frame. The whole file sits inside it, so a wide still is not sliced."""
+    return bounds, True
+
+
+def _frames_for(kind, look, photos, width, height):
+    flip = look == "candid"
+    if kind == "page_pair":
+        sides = (1, 0) if flip else (0, 1)
+        return [(photos[0], *_slot_for(photos[0], _page_bounds(width, height, sides[0]))),
+                (photos[1], *_slot_for(photos[1], _page_bounds(width, height, sides[1])))]
+    left = _page_bounds(width, height, 1 if flip else 0)
+    right = _page_bounds(width, height, 0 if flip else 1)
+    rx, ry, rw, rh = right
+    gap = 36
+    top = (rx, ry, rw, (rh - gap) // 2)
+    bottom = (rx, ry + (rh + gap) // 2, rw, rh - ((rh + gap) // 2))
+    return [
+        (photos[0], *_slot_for(photos[0], left)),
+        (photos[1], *_slot_for(photos[1], top)),
+        (photos[2], *_slot_for(photos[2], bottom)),
+    ]
+
+
+def _balanced_pages(event, look, pool, used, used_hashes, used_subjects, used_faces, width, height, kind, used_chapters):
+    """Both pages carry a photograph. The file is not stretched to the trim."""
+    if kind not in {"page_pair", "page_trio"}:
+        return None
+    need = 3 if kind == "page_trio" else 2
+    available = []
+    for photo in pool:
+        if _is_round_object(photo):
+            continue
+        if _seen_before(photo, used, used_hashes, used_subjects, used_faces):
+            continue
+        available.append(photo)
+    if len(available) < need:
+        return None
+    from itertools import combinations
+    for picks in combinations(available, need):
+        if any(same_view(picks[i], picks[j]) for i in range(need) for j in range(i + 1, need)):
+            continue
+        frames = _frames_for(kind, look, picks, width, height)
+        chapter = _chapter_for_pages(event, picks, used_chapters)
+        placed = []
+        for photo, rect, contain in frames:
+            required = tuple(chapter.subjects) if chapter.subjects and covers(photo["id"], chapter.subjects) else ()
+            placed.append({
+                **photo,
+                "shape": "rect",
+                "rect": rect,
+                "role": "hero",
+                "archetype": kind,
+                "contain": contain,
+                "chapter_key": chapter.key,
+                "chapter_label": chapter.label,
+                "fill_score": 1.0,
+                "subject_gaps": (),
+                "required_subjects": required,
+                "content_type": "person" if photo["faces"] else photo["spec"].category,
+            })
+        if balanced(placed, width, height):
+            return tuple(placed)
+    return None
+
+
 def iter_album(event: str, look: str, width: int, height: int):
     """A short composed album. Every named frame is filled. Title cards are not used."""
     pool = _usable(event, look)
     sequence = list(_PALETTE.get(look, ()))
     used: set[str] = set()
     used_hashes: list[int] = []
+    used_faces: list[int] = []
     used_subjects: set[str] = set()
     previous = None
     made = []
@@ -631,21 +779,40 @@ def iter_album(event: str, look: str, width: int, height: int):
             if kind == previous:
                 continue
             placed = _compose_spread(
-                event, kind, pool, used, used_hashes, used_subjects, width, height, opener=not made
+                event, kind, pool, used, used_hashes, used_subjects, width, height, opener=not made, used_faces=used_faces
             )
             if not placed:
                 continue
             made.append(placed)
-            used.update(item["id"] for item in placed)
-            used_hashes.extend(item.get("content_hash", item["hash"]) for item in placed)
-            used_subjects.update(item["subject"] for item in placed if item.get("subject"))
+            _remember(placed, used, used_hashes, used_subjects, used_faces)
             previous = placed[0]["archetype"]
             added = True
             break
         if not added:
             break
-    for placed in _round_object_spreads(event, look, pool, used, used_hashes, used_subjects, width, height, previous):
+    for placed in _round_object_spreads(
+        event, look, pool, used, used_hashes, used_subjects, used_faces, width, height, previous
+    ):
         made.append(placed)
+        previous = placed[0]["archetype"]
+    chapters = {item.get("chapter_key") for spread in made for item in spread}
+    while len(made) < 3:
+        kind = "page_trio" if previous == "page_pair" else "page_pair"
+        placed = _balanced_pages(
+            event, look, pool, used, used_hashes, used_subjects, used_faces, width, height, kind, chapters
+        )
+        if placed is None and kind == "page_trio":
+            placed = _balanced_pages(
+                event, look, pool, used, used_hashes, used_subjects, used_faces, width, height, "page_pair", chapters
+            )
+            if placed is not None and previous == "page_pair":
+                placed = None
+        if not placed:
+            break
+        made.append(placed)
+        _remember(placed, used, used_hashes, used_subjects, used_faces)
+        chapters.add(placed[0].get("chapter_key"))
+        previous = placed[0]["archetype"]
     for index in range(1, 51):
         if index <= len(made):
             yield index, made[index - 1]
