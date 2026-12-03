@@ -49186,5 +49186,1205 @@
    "luma": 128.2
   },
   "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-first-tall1-1.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "first_rituals"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 712,
+  "height": 1266,
+  "faces": [
+   [
+    329.8,
+    459.4,
+    54.1,
+    63.8
+   ]
+  ],
+  "heads": [
+   [
+    329.8,
+    459.4,
+    54.1,
+    63.8,
+    415.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   223,
+   415,
+   262,
+   379
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   712.0,
+   1266.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 304.3,
+   "luma": 155.5
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-first-tall2-1.jpg",
+  "category": "priest",
+  "roles": [
+   "priest"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "first_rituals"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 712,
+  "height": 1266,
+  "faces": [
+   [
+    320.6,
+    414.8,
+    66.6,
+    89.5
+   ]
+  ],
+  "heads": [
+   [
+    320.6,
+    414.8,
+    66.6,
+    89.5,
+    379.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   238,
+   397,
+   237,
+   770
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   712.0,
+   1266.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 595.9,
+   "luma": 68.5
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-first-tall3-1.jpg",
+  "category": "bride",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "first_rituals"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 712,
+  "height": 1266,
+  "faces": [
+   [
+    322.3,
+    333.7,
+    75.4,
+    89.0
+   ]
+  ],
+  "heads": [
+   [
+    322.3,
+    333.7,
+    75.4,
+    89.0,
+    281.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   220,
+   281,
+   247,
+   922
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   712.0,
+   1266.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 372.3,
+   "luma": 179.8
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-thaali-tall1-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 712,
+  "height": 1266,
+  "faces": [
+   [
+    369.1,
+    598.8,
+    61.6,
+    79.3
+   ],
+   [
+    302.3,
+    424.3,
+    78.6,
+    69.4
+   ]
+  ],
+  "heads": [
+   [
+    369.1,
+    598.8,
+    61.6,
+    79.3,
+    551.2,
+    0,
+    1
+   ],
+   [
+    302.3,
+    424.3,
+    78.6,
+    69.4,
+    362.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   140,
+   362,
+   457,
+   814
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   712.0,
+   1266.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 434.7,
+   "luma": 126.6
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-thaali-tall2-1.jpg",
+  "category": "bride",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 712,
+  "height": 1266,
+  "faces": [
+   [
+    197.0,
+    323.2,
+    189.7,
+    231.4
+   ]
+  ],
+  "heads": [
+   [
+    197.0,
+    323.2,
+    189.7,
+    231.4,
+    182.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   32,
+   182,
+   679,
+   1083
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   712.0,
+   1266.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 673.8,
+   "luma": 112.6
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-sapta-tall1-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "saptapadi"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 712,
+  "height": 1266,
+  "faces": [
+   [
+    423.8,
+    460.5,
+    35.0,
+    53.7
+   ],
+   [
+    226.1,
+    410.4,
+    36.7,
+    58.4
+   ]
+  ],
+  "heads": [
+   [
+    423.8,
+    460.5,
+    35.0,
+    53.7,
+    439.0,
+    1,
+    1
+   ],
+   [
+    226.1,
+    410.4,
+    36.7,
+    58.4,
+    387.1,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   172,
+   387,
+   403,
+   560
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   712.0,
+   1266.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 317.8,
+   "luma": 129.7
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-sendoff-tall1-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "sendoff"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 712,
+  "height": 1266,
+  "faces": [
+   [
+    240.2,
+    466.2,
+    48.7,
+    60.3
+   ],
+   [
+    414.3,
+    423.8,
+    49.8,
+    63.1
+   ]
+  ],
+  "heads": [
+   [
+    240.2,
+    466.2,
+    48.7,
+    60.3,
+    439.0,
+    1,
+    1
+   ],
+   [
+    414.3,
+    423.8,
+    49.8,
+    63.1,
+    388.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   165,
+   388,
+   388,
+   633
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   712.0,
+   1266.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 477.9,
+   "luma": 153.7
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-kanya-left1-1.jpg",
+  "category": "family",
+  "roles": [
+   "bride",
+   "groom",
+   "bride_father",
+   "bride_mother"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "kanya_vara"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1140,
+  "height": 854,
+  "faces": [
+   [
+    387.2,
+    176.7,
+    75.0,
+    96.5
+   ],
+   [
+    220.3,
+    137.6,
+    87.7,
+    106.0
+   ],
+   [
+    471.4,
+    336.8,
+    66.5,
+    91.7
+   ],
+   [
+    587.2,
+    393.5,
+    76.5,
+    97.6
+   ]
+  ],
+  "heads": [
+   [
+    387.2,
+    176.7,
+    75.0,
+    96.5,
+    136.0,
+    1,
+    1
+   ],
+   [
+    220.3,
+    137.6,
+    87.7,
+    106.0,
+    85.0,
+    1,
+    1
+   ],
+   [
+    471.4,
+    336.8,
+    66.5,
+    91.7,
+    281.8,
+    0,
+    1
+   ],
+   [
+    587.2,
+    393.5,
+    76.5,
+    97.6,
+    321.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   0,
+   85,
+   850,
+   768
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1140.0,
+   854.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 2776.4,
+   "luma": 150.5
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-muhurtham-tall1-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "muhurtham"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 712,
+  "height": 1266,
+  "faces": [
+   [
+    418.6,
+    479.4,
+    67.4,
+    80.4
+   ],
+   [
+    209.7,
+    487.3,
+    65.9,
+    79.4
+   ]
+  ],
+  "heads": [
+   [
+    418.6,
+    479.4,
+    67.4,
+    80.4,
+    417.0,
+    1,
+    1
+   ],
+   [
+    209.7,
+    487.3,
+    65.9,
+    79.4,
+    447.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   80,
+   417,
+   544,
+   577
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   712.0,
+   1266.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 396.0,
+   "luma": 164.9
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-muhurtham-tall2-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "muhurtham"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 712,
+  "height": 1266,
+  "faces": [
+   [
+    378.9,
+    446.5,
+    56.3,
+    63.7
+   ],
+   [
+    266.7,
+    471.5,
+    54.4,
+    69.3
+   ]
+  ],
+  "heads": [
+   [
+    378.9,
+    446.5,
+    56.3,
+    63.7,
+    399.0,
+    1,
+    1
+   ],
+   [
+    266.7,
+    471.5,
+    54.4,
+    69.3,
+    443.8,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   188,
+   399,
+   345,
+   701
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   712.0,
+   1266.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 644.4,
+   "luma": 161.0
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-thaali-tall3-1.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 712,
+  "height": 1266,
+  "faces": [
+   [
+    340.3,
+    492.3,
+    52.6,
+    66.2
+   ]
+  ],
+  "heads": [
+   [
+    340.3,
+    492.3,
+    52.6,
+    66.2,
+    459.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   243,
+   459,
+   221,
+   633
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   712.0,
+   1266.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 789.3,
+   "luma": 150.0
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-thaali-tall4-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 712,
+  "height": 1266,
+  "faces": [
+   [
+    405.7,
+    496.7,
+    82.7,
+    119.6
+   ],
+   [
+    211.4,
+    540.0,
+    87.0,
+    104.6
+   ]
+  ],
+  "heads": [
+   [
+    405.7,
+    496.7,
+    82.7,
+    119.6,
+    444.0,
+    1,
+    1
+   ],
+   [
+    211.4,
+    540.0,
+    87.0,
+    104.6,
+    498.2,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   38,
+   441,
+   638,
+   824
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   712.0,
+   1266.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 329.1,
+   "luma": 153.8
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-kanya-left2-1.jpg",
+  "category": "family",
+  "roles": [
+   "bride",
+   "groom",
+   "bride_father",
+   "bride_mother"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "kanya_vara"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1140,
+  "height": 854,
+  "faces": [
+   [
+    365.9,
+    275.7,
+    73.1,
+    93.3
+   ],
+   [
+    713.6,
+    293.6,
+    65.5,
+    83.9
+   ],
+   [
+    539.6,
+    289.0,
+    65.9,
+    80.1
+   ],
+   [
+    127.5,
+    289.6,
+    61.0,
+    81.6
+   ]
+  ],
+  "heads": [
+   [
+    365.9,
+    275.7,
+    73.1,
+    93.3,
+    236.0,
+    1,
+    1
+   ],
+   [
+    713.6,
+    293.6,
+    65.5,
+    83.9,
+    235.0,
+    1,
+    1
+   ],
+   [
+    539.6,
+    289.0,
+    65.9,
+    80.1,
+    248.0,
+    1,
+    1
+   ],
+   [
+    127.5,
+    289.6,
+    61.0,
+    81.6,
+    256.9,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   0,
+   235,
+   921,
+   516
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1140.0,
+   854.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 2937.4,
+   "luma": 165.8
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-kanya-left3-1.jpg",
+  "category": "family",
+  "roles": [
+   "bride",
+   "groom",
+   "bride_father",
+   "bride_mother"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "kanya_vara"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1140,
+  "height": 854,
+  "faces": [
+   [
+    181.3,
+    217.3,
+    86.0,
+    108.7
+   ],
+   [
+    335.2,
+    245.0,
+    79.5,
+    94.9
+   ],
+   [
+    551.2,
+    259.5,
+    82.7,
+    102.9
+   ]
+  ],
+  "heads": [
+   [
+    181.3,
+    217.3,
+    86.0,
+    108.7,
+    164.0,
+    1,
+    1
+   ],
+   [
+    335.2,
+    245.0,
+    79.5,
+    94.9,
+    192.0,
+    1,
+    1
+   ],
+   [
+    551.2,
+    259.5,
+    82.7,
+    102.9,
+    179.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   0,
+   163,
+   861,
+   607
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1140.0,
+   854.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 2697.4,
+   "luma": 161.7
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-sapta-pano2-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "saptapadi"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1266,
+  "height": 712,
+  "faces": [
+   [
+    220.9,
+    96.2,
+    48.1,
+    62.7
+   ],
+   [
+    368.6,
+    80.7,
+    52.6,
+    62.2
+   ]
+  ],
+  "heads": [
+   [
+    220.9,
+    96.2,
+    48.1,
+    62.7,
+    62.0,
+    1,
+    1
+   ],
+   [
+    368.6,
+    80.7,
+    52.6,
+    62.2,
+    41.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   101,
+   41,
+   350,
+   627
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1266.0,
+   712.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 3262.0,
+   "luma": 159.1
+  },
+  "problems": []
  }
 ]

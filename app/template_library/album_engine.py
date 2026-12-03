@@ -33,6 +33,8 @@ SAMPLES = ROOT / "fixtures" / "spread_library" / "sample_images"
 PREVIEW_LONG_SIDE = 2000
 MAX_PREVIEW_UPSCALE = 2.0
 FOLD_ZONE = 0.035
+# A frame across the fold also keeps faces clear of the fold by this share of its own width.
+FOLD_SLOT_SHARE = 0.045
 
 # ---------------------------------------------------------------- look styling
 
@@ -415,7 +417,7 @@ def design_spread(event: str, look: str, orientation: str, size: str, index: int
     return spread
 
 
-def _design_spread(event: str, look: str, orientation: str, size: str, index: int, extra: int = 0):
+def _design_spread(event: str, look: str, orientation: str, size: str, index: int, extra: int = 0, pick: int | None = None):
     from app.template_library.premium_catalog import CatalogSlot, CatalogSpread, _chapter, _treatment
 
     if not 1 <= index <= TEMPLATES_PER_CELL:
@@ -432,7 +434,10 @@ def _design_spread(event: str, look: str, orientation: str, size: str, index: in
     style["margin"] = style["margin"] * (1.0 + 0.025 * event_n)
     style["gutter"] = style["gutter"] * (1.0 + 0.02 * ((index + event_n) % 4))
     style["spine"] = event_n
-    name, module, variant = chosen_pattern(event, look, orientation, size, index)
+    if pick is None:
+        name, module, variant = chosen_pattern(event, look, orientation, size, index)
+    else:
+        name, module, variant = pattern_options(index, look, event_n)[pick]
     # Every repeat of a pattern in this cell gets its own margins, so no two drawings match.
     occ = sum(1 for earlier in range(1, index) if chosen_pattern(event, look, orientation, size, earlier)[0] == name)
     occ += extra
@@ -523,8 +528,19 @@ def pool(event: str, look: str) -> tuple[dict, ...]:
     return tuple(
         row
         for row in registry()
-        if event in row.get("events", ()) and _look_ok(row, look) and not _wrong_dress(row, event)
+        if event in home_events(row) and _look_ok(row, look) and not _wrong_dress(row, event)
     )
+
+
+def home_events(row: dict) -> tuple[str, ...]:
+    """The same faces never appear in two families' albums: a people photograph belongs to
+    its first event only. Decor and details may serve every event they are tagged for."""
+    from app.template_library.cast import EVENT_LOCK
+
+    if row.get("file") in EVENT_LOCK:
+        return (EVENT_LOCK[row["file"]],)
+    events = tuple(row.get("events") or ())
+    return events[:1] if row.get("kind") == "people" else events
 
 
 PEOPLE_SHOTS = {"portrait", "couple_portrait", "group_photo", "candid", "ritual_shot", "cake_cutting", "thaali_tying", "ring_exchange"}
@@ -548,7 +564,8 @@ def _fold_clear(slot, spread, crop, heads) -> bool:
     cx, cy, cw, ch = crop
     if landscape:
         fold = spread.width / 2
-        lo, hi = fold - FOLD_ZONE * spread.width, fold + FOLD_ZONE * spread.width
+        zone = max(FOLD_ZONE * spread.width, FOLD_SLOT_SHARE * slot.w)
+        lo, hi = fold - zone, fold + zone
         for head in heads:
             a = slot.x + (head.left - cx) / cw * slot.w
             b = slot.x + (head.right - cx) / cw * slot.w
@@ -556,7 +573,8 @@ def _fold_clear(slot, spread, crop, heads) -> bool:
                 return False
     else:
         fold = spread.height / 2
-        lo, hi = fold - FOLD_ZONE * spread.height, fold + FOLD_ZONE * spread.height
+        zone = max(FOLD_ZONE * spread.height, FOLD_SLOT_SHARE * slot.h)
+        lo, hi = fold - zone, fold + zone
         for head in heads:
             a = slot.y + (head.top - cy) / ch * slot.h
             b = slot.y + (head.chin - cy) / ch * slot.h
@@ -572,6 +590,61 @@ SUBSET_MAX_SHARE = 0.25
 def subset_allowed(slot, spread) -> bool:
     return slot.w * slot.h < SUBSET_MAX_SHARE * spread.width * spread.height
 
+
+
+PERSON_MASKS = ROOT / "fixtures" / "spread_library" / "person_masks.npz"
+# Share of the head-and-shoulders band a window edge may run through a person: almost none.
+EDGE_PERSON_SHARE = 0.12
+
+
+@lru_cache(maxsize=1)
+def _mask_store():
+    if not PERSON_MASKS.exists():
+        return None
+    import numpy as np
+
+    return np.load(PERSON_MASKS)
+
+
+@lru_cache(maxsize=64)
+def person_mask(file: str):
+    """The stored person mask (rows x cols of bool) for a photograph, or None."""
+    import numpy as np
+
+    store = _mask_store()
+    if store is None or f"{file}|bits" not in store.files:
+        return None
+    shape = tuple(int(v) for v in store[f"{file}|shape"])
+    return np.unpackbits(store[f"{file}|bits"])[: shape[0] * shape[1]].reshape(shape).astype(bool)
+
+
+def edge_cuts_person(row: dict, crop, heads) -> bool:
+    """True when a window edge runs through a person the face detector may have missed:
+    a side edge through anyone's head-and-shoulders band, or the top edge through anyone."""
+    if row.get("kind") != "people":
+        return False
+    mask = person_mask(row["file"])
+    if mask is None:
+        return False
+    rows_n, cols_n = mask.shape
+    sx, sy = cols_n / row["width"], rows_n / row["height"]
+    cx, cy, cw, ch = crop
+    x0, x1 = int(cx * sx), int(min(cols_n, round((cx + cw) * sx)))
+    y0, y1 = int(cy * sy), int(min(rows_n, round((cy + ch) * sy)))
+    if x1 - x0 < 6 or y1 - y0 < 6:
+        return False
+    if heads:
+        top = min(h.top for h in heads)
+        bottom = max(h.chin + 0.8 * h.fh for h in heads)
+        b0, b1 = max(y0, int(top * sy)), min(y1, int(round(bottom * sy)))
+    else:
+        b0, b1 = y0, y1
+    if b1 - b0 >= 3:
+        for col in (x0 + 1, x1 - 2):
+            if mask[b0:b1, col].mean() > EDGE_PERSON_SHARE:
+                return True
+    top_row = mask[y0 + 1, x0:x1]
+    return bool(top_row.sum() >= 2 and top_row.mean() > 0.02)
 
 def fit(row: dict, slot, spread, zoom: float) -> Placed | None:
     """A head-safe window for this slot, or None. Never stretched, never centre-cut."""
@@ -598,6 +671,8 @@ def fit(row: dict, slot, spread, zoom: float) -> Placed | None:
             continue
         report = window_report(crop, heads) if heads else {"headroom_face": None, "problems": []}
         if crop_problems(crop, heads, subset):
+            continue
+        if edge_cuts_person(row, crop, heads):
             continue
         return Placed(row["file"], crop, report["headroom_face"], round(upscale, 2))
     return None
@@ -690,4 +765,36 @@ def fill_cell(event: str, look: str, orientation: str, size: str) -> Cell:
                 best = cell
             if not rows:
                 return best
-    return best
+    return _relayout_short_pages(best, rows, zoom)
+
+
+def _relayout_short_pages(cell: Cell, rows, zoom: float) -> Cell:
+    """A page whose windows the photographs cannot fill without cutting someone gets
+    another layout of the same rhythm (hero, quiet, busy) instead of a bad crop."""
+    from app.template_library.premium_catalog import geometry_signature
+
+    used = {p.file for page in cell.pages if page.review is None for p in page.placed}
+    taken = {geometry_signature(page.spread) for page in cell.pages}
+    event_n = CONFIRMED_EVENTS.index(cell.event)
+    for n, page in enumerate(cell.pages):
+        if page.review is None:
+            continue
+        index = page.spread.index
+        current = chosen_pattern(cell.event, cell.look, cell.orientation, cell.size, index)[0]
+        options = pattern_options(index, cell.look, event_n)
+        for pick, (name, _module, _variant) in enumerate(options):
+            if name == current:
+                continue
+            for extra in range(6):
+                spread = _design_spread(cell.event, cell.look, cell.orientation, cell.size, index, extra, pick)
+                if geometry_signature(spread) not in taken:
+                    break
+            else:
+                continue
+            placed, review = _fill_spread(spread, rows, used, zoom, True)
+            if review is None:
+                used.update(p.file for p in placed)
+                taken.add(geometry_signature(spread))
+                cell.pages[n] = Page(spread, placed, None)
+                break
+    return cell

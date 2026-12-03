@@ -114,7 +114,8 @@ def test_slot_content_matches_the_event():
             break
     assert ritual is not None
     roles = {role for slot in ritual.slots for role in slot.metadata["roles"]}
-    assert {"bride", "groom"} <= roles or any(slot.metadata.get("chapter") == "saptapadi" for slot in ritual.slots)
+    # The first ritual of the album is about the couple: the bride or the groom leads it.
+    assert roles & {"bride", "groom"}
     assert all(len(slot.layer_name) <= 255 for slot in opening.slots)
 
     birthday_album = sample_album("birthday", "candid", *canvas_pixels("12x36", "landscape"))

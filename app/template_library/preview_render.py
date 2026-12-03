@@ -181,6 +181,33 @@ def _cast_photo(file_name: str) -> dict | None:
     return None
 
 
+@lru_cache(maxsize=24)
+def _library_photo(file_name: str) -> dict | None:
+    """A sample photograph from the album engine's registry, at its stored size (crops are in its pixels)."""
+    from app.template_library.album_engine import SAMPLES
+
+    path = SAMPLES / file_name
+    if not path.exists():
+        return None
+    from app.placement import FaceBox
+    from app.template_library.album_engine import home_events, registry
+    from app.template_library.cast import _dhash
+
+    row = next((item for item in registry() if item["file"] == file_name), {})
+    with Image.open(path) as handle:
+        image = handle.convert("RGB")
+    faces = [FaceBox(h[0], h[1], h[2], h[3]) for h in row.get("heads") or []]
+    return {
+        "id": file_name,
+        "image": image,
+        "faces": faces,
+        "hash": _dhash(image),
+        "events": home_events(row),
+        "roles": set(row.get("roles") or ()),
+        "spec": None,
+    }
+
+
 def plan_spread(template: SpreadTemplate, *, used_album: set[str] | None = None) -> list[dict]:
     """The photograph stored on the slot, cropped so the subject sits inside the real mask."""
     used = set(used_album or ())
@@ -191,6 +218,19 @@ def plan_spread(template: SpreadTemplate, *, used_album: set[str] | None = None)
         shape = ((slot.metadata or {}).get("mask") or {}).get("shape") or "rect"
         if (slot.metadata or {}).get("needs_photo"):
             placed.append({"photo": None, "crop": None, "slot": slot, "shape": shape, "needs_photo": True})
+            continue
+        engine_crop = (slot.metadata or {}).get("preview_crop")
+        if engine_crop and file_name:
+            if file_name in used:
+                raise RuntimeError(f"Repeated photograph {file_name} on {template.template_id}")
+            from app.placement import Crop
+
+            photo = _library_photo(file_name)
+            if photo is None:
+                raise RuntimeError(f"Missing library photograph {file_name} on {template.template_id}")
+            used.add(file_name)
+            x, y, w, h = (int(v) for v in engine_crop)
+            placed.append({"photo": photo, "crop": Crop(x, y, w, h), "slot": slot, "shape": "rect"})
             continue
         photo = _cast_photo(file_name) if file_name else None
         if photo is None or photo["id"] in used:
@@ -275,7 +315,29 @@ def _tracked(draw: ImageDraw.ImageDraw, xy: tuple[int, int], text: str, font, fi
         x += font.getlength(character) + tracking
 
 
+def _engine_preview(template: SpreadTemplate, longest: int) -> bytes | None:
+    """Album-engine pages render with their own paper, titles and windows."""
+    if not template.slots or not all((slot.metadata or {}).get("preview_crop") for slot in template.slots):
+        return None
+    from app.template_library import album_engine
+    from app.template_library.spread_render import render_page
+
+    cell = album_engine.fill_cell(template.event_key, template.look, template.orientation, template.sheet_size)
+    if template.index > len(cell.pages):
+        return None
+    page = cell.pages[template.index - 1]
+    if page.review is not None or [p.file for p in page.placed] != [s.metadata["preview_photo"] for s in template.slots]:
+        return None
+    image = render_page(page, long_side=longest, label=False).convert("RGB")
+    buffer = BytesIO()
+    image.save(buffer, format="JPEG", quality=86, optimize=True)
+    return buffer.getvalue()
+
+
 def render_filled_preview(template: SpreadTemplate, *, longest: int = 1400) -> bytes:
+    engine = _engine_preview(template, longest)
+    if engine is not None:
+        return engine
     scale = min(1.0, longest / max(template.width, template.height))
     width = max(1, int(template.width * scale))
     height = max(1, int(template.height * scale))

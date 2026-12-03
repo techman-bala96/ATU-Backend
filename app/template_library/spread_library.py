@@ -286,6 +286,93 @@ def _matching_still(event_key: str, subjects: tuple[str, ...], rect, shape: str,
     return fitting[0][1]
 
 
+
+def _engine_spread(event_key, look, orientation, sheet_size, index, width, height) -> SpreadTemplate | None:
+    """The album engine's page for this cell, when it filled it: one distinct, chapter-correct
+    photograph per window, placed by the head and shoulder gate. None leaves the older caster."""
+    from app.template_library import album_engine
+
+    try:
+        cell = album_engine.fill_cell(event_key, look, orientation, sheet_size)
+    except Exception:
+        return None
+    if index > len(cell.pages):
+        return None
+    page = cell.pages[index - 1]
+    spread = page.spread
+    if page.review is not None or (spread.width, spread.height) != (width, height):
+        return None
+    rows = {row["file"]: row for row in album_engine.registry()}
+    fold = width / 2 if orientation == "landscape" else None
+    slots: list[SpreadSlot] = []
+    for order, (cat, placed) in enumerate(zip(spread.slots, page.placed)):
+        row = rows.get(placed.file) or {}
+        faces = len(row.get("heads") or [])
+        role = cat.archetype.rsplit(":", 1)[-1]
+        detail = row.get("kind") != "people"
+        ritual = not detail and any(word in cat.shot_type or word in cat.chapter for word in RITUAL_TYPES)
+        kind = "detail" if detail else ("ritual" if ritual else ("hero" if role == "hero" else "portrait"))
+        scene = SceneRecipe(
+            key=cat.chapter,
+            scene_type="ritual" if ritual else cat.shot_type,
+            chapter=cat.chapter,
+            roles=tuple(cat.required_roles),
+            min_faces=0 if detail else 1,
+            max_faces=max(faces, 0 if detail else 1),
+            pose_type="detail" if detail else ("candid" if look == "candid" else "posed"),
+            objects=tuple(cat.subject_tags),
+            instruction=f"{cat.chapter.replace('_', ' ').title()} {cat.shot_type.replace('_', ' ')}",
+        )
+        requirement = "optional" if detail else cat.requirement
+        shot_type = _shot_type(kind, scene, look)
+        slot_name = cat.slot_name if cat.slot_name not in {s.slot_name for s in slots} else f"{cat.slot_name}-{order}"
+        metadata = _metadata(event_key, slot_name, scene, requirement, shot_type, _instruction(scene, requirement, shot_type))
+        crosses = bool(fold is not None and cat.x < fold < cat.x + cat.w)
+        metadata.update(
+            {
+                "category": row.get("category") or kind,
+                "preview_photo": placed.file,
+                "preview_crop": list(placed.crop),
+                "headroom_face": placed.headroom_face,
+                "role": kind,
+                "archetype": cat.archetype,
+                "chapter_label": cat.chapter.replace("_", " ").title(),
+                "content_type": "detail" if detail else "people",
+                "crosses_gutter": crosses,
+                "fold_ratio": round((fold - cat.x) / cat.w, 4) if crosses else None,
+                "mask": {"shape": "rect", "path": [[0, 0], [1, 0], [1, 1], [0, 1]]},
+                "pattern": spread.archetype,
+            }
+        )
+        slots.append(
+            SpreadSlot(
+                slot_name=slot_name,
+                layer_name=_layer_name(slot_name, scene, requirement, shot_type),
+                metadata=metadata,
+                x=int(cat.x),
+                y=int(cat.y),
+                w=int(cat.w),
+                h=int(cat.h),
+                kind=kind,
+                requirement=requirement,
+                shot_type=shot_type,
+            )
+        )
+    return SpreadTemplate(
+        template_id=spread_template_id(event_key, look, orientation, sheet_size, index),
+        event_key=event_key,
+        event_type=EVENT_PACKS[event_key].event_type,
+        look=look,
+        look_label=LOOK_LABELS[look],
+        orientation=orientation,
+        sheet_size=sheet_size,
+        width=width,
+        height=height,
+        index=index,
+        slots=tuple(slots),
+        storage_key=storage_key(event_key, look, orientation, sheet_size, index),
+    )
+
 def build_spread(
     event_key: str,
     look: str,
@@ -301,6 +388,9 @@ def build_spread(
         raise ValueError(f"index must be 1..{TEMPLATES_PER_CELL}")
     pack = EVENT_PACKS[event_key]
     width, height = canvas_pixels(sheet_size, orientation)
+    engine = _engine_spread(event_key, look, orientation, sheet_size, index, width, height)
+    if engine is not None:
+        return engine
     from app.template_library.cast import assign_cell, kind_for
 
     cast = assign_cell(event_key, look, width, height)[index - 1]
