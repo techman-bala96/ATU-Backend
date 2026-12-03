@@ -286,5 +286,23 @@
     "image_w": 1280,
     "image_h": 720,
     "method": "grabcut"
+  },
+  "gen-object-metti-whole.jpg": {
+    "x": 20,
+    "y": 244,
+    "w": 983,
+    "h": 599,
+    "image_w": 1024,
+    "image_h": 1024,
+    "method": "grabcut"
+  },
+  "gen-object-kuthuvilakku-whole.jpg": {
+    "x": 19,
+    "y": 31,
+    "w": 749,
+    "h": 1085,
+    "image_w": 864,
+    "image_h": 1152,
+    "method": "grabcut"
   }
 }

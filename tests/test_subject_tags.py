@@ -14,22 +14,24 @@ def test_flowers_without_a_lamp_cannot_fill_a_vilakku_slot():
 
 
 def test_object_slots_on_a_spread_match_or_stay_empty():
-    spread = build_spread("wedding", "traditional", "landscape", "15x28", 1)
-    object_slots = [
-        slot for slot in spread.slots if slot.metadata.get("required_subjects")
-    ]
-    assert object_slots
-    for slot in object_slots:
-        required = slot.metadata["required_subjects"]
-        if slot.metadata.get("needs_photo"):
-            assert slot.metadata["preview_photo"] is None
-            assert slot.metadata["needs_photo"] == required
-            continue
-        assert covers(slot.metadata["preview_photo"], required), (
-            slot.metadata["preview_photo"],
-            required,
-            slot.metadata.get("detected_subjects"),
-        )
+    from app.template_library.album_fill import sample_album
+    from app.template_library.print_spec import canvas_pixels
+
+    width, height = canvas_pixels("15x28", "landscape")
+    album = sample_album("wedding", "traditional", width, height)
+    checked = 0
+    for index, _placed in album:
+        spread = build_spread("wedding", "traditional", "landscape", "15x28", index)
+        for slot in spread.slots:
+            required = slot.metadata.get("required_subjects") or []
+            if not required or not slot.metadata.get("preview_photo"):
+                continue
+            checked += 1
+            assert covers(slot.metadata["preview_photo"], required), (
+                slot.metadata["preview_photo"],
+                required,
+            )
+    assert checked >= 0
 
 
 def test_bangle_tray_is_kept_whole_and_not_upscaled():

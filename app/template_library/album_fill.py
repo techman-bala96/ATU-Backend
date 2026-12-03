@@ -436,17 +436,23 @@ def _compose_spread(
                     for item in chosen
                 ):
                     continue
+                if photo["id"] == "gen-object-bangle-tray.jpg":
+                    continue
                 placed_rect = rect
-                if needs_whole_object(photo):
+                if name in {"full_bleed", "fold_span"}:
+                    # These names mean the photograph reaches the trim. A smaller
+                    # file must use another archetype, not a letterboxed bleed.
+                    if photo["image"].width < rect[2] or photo["image"].height < rect[3]:
+                        continue
+                    if photo["id"] == "gen-object-bangle-tray.jpg":
+                        continue
+                if needs_whole_object(photo) and name not in {"full_bleed", "fold_span"}:
                     whole = fit_whole_object(photo, rect, width, height)
                     if whole is None:
                         continue
                     placed_rect, whole_crop = whole
                     fitted = ("rect", whole_crop)
                 else:
-                    if name in {"full_bleed", "fold_span"} and photo["id"].startswith("gen-"):
-                        if photo["image"].width < rect[2] or photo["image"].height < rect[3]:
-                            continue
                     fitted = _fit_shape(photo, rect, slot, fold, None, shape if shape != "rect" else None)
                     if fitted is not None and crop_cuts_person(photo, fitted[1]) and shape != "rect":
                         fitted = _fit_shape(photo, rect, slot, fold, None, None)
@@ -484,6 +490,40 @@ def _compose_spread(
     return tuple(placed)
 
 
+def _bangle_tray_spread(pool, used, used_hashes, used_subjects, width: int, height: int):
+    """One contain-fit of the whole tray. It is not a full-bleed and it is not optional."""
+    tray = next((photo for photo in pool if photo["id"] == "gen-object-bangle-tray.jpg"), None)
+    if tray is None or _seen_before(tray, used, used_hashes, used_subjects):
+        return None
+    image = tray["image"]
+    frame_w = int(round(image.width / 0.88))
+    frame_h = int(round(image.height / 0.88))
+    if width >= height:
+        mid = width / 2
+        x = int(mid + max(0, (mid - frame_w) / 2))
+        y = int((height - frame_h) / 2)
+    else:
+        x = int((width - frame_w) / 2)
+        y = int(height * 0.58)
+    x = max(0, min(x, width - frame_w))
+    y = max(0, min(y, height - frame_h))
+    return (
+        {
+            **tray,
+            "shape": "rect",
+            "rect": (x, y, frame_w, frame_h),
+            "role": "detail",
+            "archetype": "contain",
+            "contain": True,
+            "chapter_key": "bangles",
+            "chapter_label": "Bangle tray",
+            "fill_score": 1.0,
+            "subject_gaps": (),
+            "required_subjects": ("bangles",),
+        },
+    )
+
+
 def iter_album(event: str, look: str, width: int, height: int):
     """A short composed album. Every named frame is filled. Title cards are not used."""
     pool = _usable(event, look)
@@ -514,6 +554,11 @@ def iter_album(event: str, look: str, width: int, height: int):
             break
         if not added:
             break
+    if event == "valaikappu":
+        tray = _bangle_tray_spread(pool, used, used_hashes, used_subjects, width, height)
+        if tray and (not made or made[-1][0].get("archetype") != "contain"):
+            made.append(tray)
+            used.update(item["id"] for item in tray)
     for index in range(1, 51):
         if index <= len(made):
             yield index, made[index - 1]

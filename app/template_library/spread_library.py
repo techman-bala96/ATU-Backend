@@ -331,6 +331,8 @@ def build_spread(
         metadata["archetype"] = photo.get("archetype")
         metadata["fill_score"] = photo.get("fill_score")
         metadata["subject_gaps"] = list(photo.get("subject_gaps") or [])
+        if photo.get("contain"):
+            metadata["contain"] = True
         if photo.get("chapter_key"):
             from app.template_library.stories import STORIES
 

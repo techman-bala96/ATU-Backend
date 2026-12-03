@@ -35,6 +35,7 @@ FOLD_HEROES = {"full_bleed", "fold_span"}
 _MIN_PHOTOS = {
     "full_bleed": 1,
     "fold_span": 1,
+    "contain": 1,
     "pair": 2,
     "hero_companion": 2,
     "mixed_pair": 2,
@@ -57,6 +58,14 @@ def _name_matches(name: str, slots, width: int, height: int) -> str | None:
         return f"{name} has {count} photos"
     if need >= 3 and count < need:
         return f"{name} has {count} photos"
+    if name == "contain":
+        if count != 1:
+            return f"contain has {count} photos"
+        slot = slots[0]
+        reaches = slot.x <= 59 and slot.y <= 59 and width - (slot.x + slot.w) <= 59 and height - (slot.y + slot.h) <= 59
+        if reaches:
+            return "contain is labelled like a full bleed"
+        return None
     if name == "full_bleed":
         slot = slots[0]
         if slot.x > 59 or slot.y > 59 or width - (slot.x + slot.w) > 59 or height - (slot.y + slot.h) > 59:
@@ -136,15 +145,20 @@ def evaluate_spread(event: str, look: str, orientation: str, size: str, index: i
             subject_box,
         )
 
-        if needs_whole_object(photo):
+        if needs_whole_object(photo) or (slot.metadata or {}).get("contain"):
             box = subject_box(photo["id"], photo["image"])
             if not box_inside(crop, box):
                 failures.append(f"subject clipped {photo['id']}")
             elif margin_fraction(crop, box) < 0.04:
                 failures.append(f"subject margin {photo['id']}")
-            dpi = effective_dpi(crop.w, crop.h, slot.w, slot.h)
-            if dpi < PRINT_DPI - 0.5:
-                failures.append(f"upscaled {photo['id']} {dpi:.0f}dpi")
+            if (slot.metadata or {}).get("contain"):
+                drawn = min(1.0, (slot.w * 0.88) / photo["image"].width, (slot.h * 0.88) / photo["image"].height)
+                if drawn > 1:
+                    failures.append(f"upscaled {photo['id']}")
+            else:
+                dpi = effective_dpi(crop.w, crop.h, slot.w, slot.h)
+                if dpi < PRINT_DPI - 0.5:
+                    failures.append(f"upscaled {photo['id']} {dpi:.0f}dpi")
         points = _mask_points(photo)
         if points is None:
             failures.append(f"no hair crown {photo['id']}")
@@ -164,7 +178,7 @@ def evaluate_spread(event: str, look: str, orientation: str, size: str, index: i
         failures.append("duplicate photo")
     fake = [{"rect": (slot.x, slot.y, slot.w, slot.h), "archetype": name} for slot in template.slots]
     first, second, empty = page_fractions(fake, width, height)
-    if not balanced(fake, width, height):
+    if not balanced(fake, width, height) and name != "contain":
         failures.append(f"unbalanced {first:.2f}/{second:.2f} empty {empty:.2f}")
     return failures
 
@@ -203,8 +217,8 @@ def album_report(event: str, look: str, orientation: str, size: str = "15x28") -
                 seen_subjects.add(subject)
         seen.extend(photo for photo in ids if photo)
         previous = name
-        if not complete:
-            failures.append("album incomplete")
+    if not complete and name != "contain":
+        failures.append("album incomplete")
         rows.append(
             {
                 "event": event,

@@ -12,8 +12,9 @@
       "wedding": "gr-bride"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-wedding-groom-portrait.jpg",
@@ -28,8 +29,9 @@
       "wedding": "gr-groom"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-wedding-couple-wide.jpg",
@@ -45,8 +47,9 @@
       "wedding": "couple-outdoor"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-wedding-venue-wide.jpg",
@@ -59,24 +62,24 @@
       "wedding": "decor-details"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-object-bangle-tray.jpg",
     "category": "ritual_item",
     "roles": [],
     "events": [
-      "valaikappu",
-      "wedding"
+      "valaikappu"
     ],
     "scenes": {
-      "valaikappu": "decor",
-      "wedding": "decor-details"
+      "valaikappu": "decor"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-object-vilakku-flowers.jpg",
@@ -95,8 +98,9 @@
       "valaikappu": "decor"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-object-kalasam.jpg",
@@ -111,8 +115,9 @@
       "housewarming": "rooms"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-object-thaali.jpg",
@@ -125,8 +130,9 @@
       "wedding": "decor-details"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-object-cake-whole.jpg",
@@ -145,8 +151,9 @@
       "retirement": "decor"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-object-rings-whole.jpg",
@@ -161,8 +168,9 @@
       "wedding": "decor-details"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-object-balloons-cake.jpg",
@@ -177,8 +185,9 @@
       "birthday": "decor"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-object-rice-bowl.jpg",
@@ -191,8 +200,9 @@
       "annaprasanam": "detail"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-object-kolam-whole.jpg",
@@ -205,8 +215,9 @@
       "housewarming": "rooms"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-object-thambalam-whole.jpg",
@@ -221,8 +232,9 @@
       "engagement": "decor"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-object-plaque-whole.jpg",
@@ -235,8 +247,9 @@
       "retirement": "decor"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-object-mandap-wide.jpg",
@@ -249,8 +262,9 @@
       "wedding": "decor-details"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-reception-couple-stage.jpg",
@@ -266,8 +280,9 @@
       "reception": "stage-couple"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-maternity-mother-portrait.jpg",
@@ -282,8 +297,9 @@
       "maternity": "mother"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-upanayanam-boy-priest.jpg",
@@ -299,8 +315,9 @@
       "upanayanam": "guru"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-corporate-stage-wide.jpg",
@@ -313,8 +330,9 @@
       "corporate": "brand"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-retirement-honoree.jpg",
@@ -329,8 +347,9 @@
       "retirement": "retiree"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-housewarming-couple-door.jpg",
@@ -346,8 +365,9 @@
       "housewarming": "entrance"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-annaprasanam-family.jpg",
@@ -364,8 +384,9 @@
       "annaprasanam": "parents"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-valaikappu-mother.jpg",
@@ -380,8 +401,9 @@
       "valaikappu": "hero-close"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-birthday-honoree.jpg",
@@ -396,8 +418,9 @@
       "birthday": "honoree"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-engagement-couple-walk.jpg",
@@ -413,8 +436,9 @@
       "engagement": "couple"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-anniversary-cake.jpg",
@@ -430,8 +454,9 @@
       "anniversary": "cake"
     },
     "hard": false,
-    "note": "",
-    "source": "synthetic"
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-hard-cut-head-groom.jpg",
@@ -447,7 +472,8 @@
     },
     "hard": true,
     "note": "deliberate cut head",
-    "source": "synthetic"
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-hard-blurry-bride.jpg",
@@ -463,7 +489,8 @@
     },
     "hard": true,
     "note": "deliberate blur",
-    "source": "synthetic"
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-hard-neardup-bride.jpg",
@@ -479,7 +506,8 @@
     },
     "hard": true,
     "note": "near-duplicate of gen-wedding-bride-portrait",
-    "source": "synthetic"
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-hard-lowres-tray.jpg",
@@ -493,7 +521,8 @@
     },
     "hard": true,
     "note": "320px downsample, below print dpi",
-    "source": "synthetic"
+    "source": "synthetic",
+    "preview_only": true
   },
   {
     "file": "gen-babyshower-mother-portrait.jpg",
@@ -509,6 +538,144 @@
     },
     "hard": false,
     "note": "copy of the maternity portrait, one event only",
-    "source": "synthetic"
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-engagement-bride-teal.jpg",
+    "category": "bride",
+    "roles": [
+      "bride"
+    ],
+    "events": [
+      "engagement"
+    ],
+    "scenes": {
+      "engagement": "bride-portrait"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-engagement-groom-suit.jpg",
+    "category": "groom",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "engagement"
+    ],
+    "scenes": {
+      "engagement": "groom-portrait"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-babyshower-friends-wide.jpg",
+    "category": "group",
+    "roles": [
+      "expectant_mother",
+      "friend_of_mother"
+    ],
+    "events": [
+      "baby_shower"
+    ],
+    "scenes": {
+      "baby_shower": "friends"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-annaprasanam-grandparents.jpg",
+    "category": "family",
+    "roles": [
+      "infant",
+      "mother",
+      "maternal_grandparents"
+    ],
+    "events": [
+      "annaprasanam"
+    ],
+    "scenes": {
+      "annaprasanam": "maternal"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-valaikappu-elder.jpg",
+    "category": "solo",
+    "roles": [
+      "grandmother"
+    ],
+    "events": [
+      "valaikappu"
+    ],
+    "scenes": {
+      "valaikappu": "women"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-object-metti-whole.jpg",
+    "category": "ritual_item",
+    "roles": [],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "decor-details"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-object-kuthuvilakku-whole.jpg",
+    "category": "ritual_item",
+    "roles": [],
+    "events": [
+      "wedding",
+      "housewarming",
+      "upanayanam"
+    ],
+    "scenes": {
+      "wedding": "decor-details",
+      "housewarming": "rooms",
+      "upanayanam": "detail"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-reception-hall-wide.jpg",
+    "category": "building",
+    "roles": [],
+    "events": [
+      "reception"
+    ],
+    "scenes": {
+      "reception": "decor"
+    },
+    "hard": false,
+    "note": "preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   }
 ]

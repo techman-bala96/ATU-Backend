@@ -205,6 +205,14 @@ def plan_spread(template: SpreadTemplate, *, used_album: set[str] | None = None)
                 f"{template.sheet_size} #{template.index}"
             )
         holes = (slot.metadata or {}).get("cutouts") or []
+        if (slot.metadata or {}).get("contain"):
+            from app.placement import Crop
+
+            crop = Crop(0, 0, photo["image"].width, photo["image"].height)
+            used.add(photo["id"])
+            hashes.append(photo["hash"])
+            placed.append({"photo": photo, "crop": crop, "slot": slot, "shape": "rect", "contain": True})
+            continue
         crop = fit_in_mask(
             photo["image"].width,
             photo["image"].height,
@@ -286,6 +294,13 @@ def render_filled_preview(template: SpreadTemplate, *, longest: int = 1400) -> b
         y = int(slot.y * scale)
         w = max(1, int(slot.w * scale))
         h = max(1, int(slot.h * scale))
+        if placed.get("contain") or (slot.metadata or {}).get("contain"):
+            fit = min(1.0, (slot.w * 0.88) / photo.width, (slot.h * 0.88) / photo.height)
+            dw = max(1, int(photo.width * fit * scale))
+            dh = max(1, int(photo.height * fit * scale))
+            tile = photo.resize((dw, dh), Image.Resampling.LANCZOS)
+            page.paste(tile, (x + (w - dw) // 2, y + (h - dh) // 2))
+            continue
         tile = photo.crop((crop.x, crop.y, crop.x + crop.w, crop.y + crop.h)).resize(
             (w, h), Image.Resampling.LANCZOS
         ).convert("RGBA")

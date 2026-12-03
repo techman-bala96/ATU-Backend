@@ -6623,6 +6623,133 @@
         "image_h": 720,
         "method": "grabcut"
       }
+    },
+    "gen-engagement-bride-teal.jpg": {
+      "source": "synthetic",
+      "preview_only": true,
+      "tags": [
+        "thaali",
+        "vilakku"
+      ],
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "negative": 0.1752
+    },
+    "gen-engagement-groom-suit.jpg": {
+      "source": "synthetic",
+      "preview_only": true,
+      "tags": [],
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "negative": 0.1792
+    },
+    "gen-babyshower-friends-wide.jpg": {
+      "source": "synthetic",
+      "preview_only": true,
+      "tags": [],
+      "pixels": [
+        1280,
+        720
+      ],
+      "print_inches_at_300dpi": [
+        4.27,
+        2.4
+      ],
+      "negative": 0.2016
+    },
+    "gen-annaprasanam-grandparents.jpg": {
+      "source": "synthetic",
+      "preview_only": true,
+      "tags": [],
+      "pixels": [
+        1152,
+        864
+      ],
+      "print_inches_at_300dpi": [
+        3.84,
+        2.88
+      ],
+      "negative": 0.2109
+    },
+    "gen-valaikappu-elder.jpg": {
+      "source": "synthetic",
+      "preview_only": true,
+      "tags": [
+        "vilakku"
+      ],
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "negative": 0.1892
+    },
+    "gen-object-metti-whole.jpg": {
+      "source": "synthetic",
+      "preview_only": true,
+      "tags": [
+        "metti",
+        "rings"
+      ],
+      "pixels": [
+        1024,
+        1024
+      ],
+      "print_inches_at_300dpi": [
+        3.41,
+        3.41
+      ],
+      "negative": 0.229
+    },
+    "gen-object-kuthuvilakku-whole.jpg": {
+      "source": "synthetic",
+      "preview_only": true,
+      "tags": [
+        "kuthuvilakku",
+        "nilavilakku",
+        "vilakku"
+      ],
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "negative": 0.2529
+    },
+    "gen-reception-hall-wide.jpg": {
+      "source": "synthetic",
+      "preview_only": true,
+      "tags": [
+        "mandap",
+        "stage"
+      ],
+      "pixels": [
+        1280,
+        720
+      ],
+      "print_inches_at_300dpi": [
+        4.27,
+        2.4
+      ],
+      "negative": 0.2168
     }
   },
   "visual_policy": "clip_tags are the model output. visual.add/remove were applied only after the file was looked at."

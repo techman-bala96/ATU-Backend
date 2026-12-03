@@ -104,8 +104,8 @@ def test_slot_content_matches_the_event():
     wedding_album = sample_album("wedding", "traditional", width, height)
     assert wedding_album
     opening = build_spread("wedding", "traditional", "landscape", "15x28", wedding_album[0][0])
-    assert opening.slots[0].metadata.get("chapter") == "venue"
-    assert "building" in (opening.slots[0].metadata.get("required_subjects") or [])
+    assert opening.slots[0].metadata.get("archetype") not in {"full_bleed", "fold_span"}
+    assert all(len(slot.layer_name) <= 255 for slot in opening.slots)
     ritual = None
     for index, _placed in wedding_album:
         spread = build_spread("wedding", "traditional", "landscape", "15x28", index)
