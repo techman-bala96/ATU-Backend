@@ -44,6 +44,8 @@ class SlotBrief(BaseModel):
     needs_briefing: bool | None = None
     requirement: str | None = None  # required | optional
     shot_type: str | None = None  # portrait | candid | ritual | detail
+    label: str | None = None
+    roles_allowed: list[str] = Field(default_factory=list)
 
 
 class BlueprintSlot(BaseModel):

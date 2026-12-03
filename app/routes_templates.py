@@ -44,6 +44,25 @@ async def upload_template(
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+@router.get("/role-registry")
+async def role_registry() -> dict:
+    """Canonical people for all 13 events, with Tamil names."""
+    from app.template_library.slot_rules import registry_export
+
+    return registry_export()
+
+
+@router.get("/role-registry.csv")
+async def role_registry_csv() -> Response:
+    from app.template_library.slot_rules import registry_csv
+
+    return Response(
+        content=registry_csv(),
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=role-registry.csv"},
+    )
+
+
 @router.get("/catalog")
 async def template_catalog() -> dict:
     """Counts for every event, look, orientation, and print size."""
@@ -80,6 +99,37 @@ async def list_templates(
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@router.get("/{template_id}/slot-rules")
+async def template_slot_rules(
+    template_id: str,
+    registered: str | None = Query(
+        default=None,
+        description="Face registry, e.g. bride:1,groom:1,priest:1. Omit to get the unbound rules.",
+    ),
+) -> dict:
+    """Slot rules for step 06. Pass registered roles to see ready / flagged status."""
+    from app.template_library.slot_rules import rules_for_template_id
+
+    counts: dict[str, int] | None
+    if registered is None:
+        counts = None
+    else:
+        counts = {}
+        for part in registered.split(","):
+            piece = part.strip()
+            if not piece:
+                continue
+            if ":" in piece:
+                key, raw_count = piece.split(":", 1)
+                counts[key.strip()] = int(raw_count)
+            else:
+                counts[piece] = counts.get(piece, 0) + 1
+    payload = rules_for_template_id(template_id, counts)
+    if payload is None:
+        raise HTTPException(status_code=404, detail="Template not found.")
+    return payload
 
 
 @router.get("/{template_id}/filled-preview")

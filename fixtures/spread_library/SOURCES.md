@@ -4,6 +4,8 @@ These files are original images generated for Album Generation Intelligence prev
 
 They are not embedded in print template PSDs. Those slots stay empty placeholders. The filled previews composite these files on top of the slot geometry.
 
+Files named `fit-*` are the same generated frames with extra background margin so a slot can show the whole person. Files named `square-*` are detail stills kept square so they fit both portrait and landscape slots. Later frames (reception family, baby-shower friends, maternity couple, retiree, anniversary, housewarming, birthday family, corporate portraits, valaikappu, annaprasanam, and the wide group shots) were generated the same way on 2026-12-03 for the events that did not yet have enough distinct people. No third-party photograph is used.
+
 | File | Use |
 | --- | --- |
 | bride-traditional.jpg | Bride, traditional portrait |

@@ -9,8 +9,9 @@ landscape drawings. Variant 0..49 maps through a mixed radix so each of the
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 
-from app.template_library.print_spec import CONFIRMED_EVENTS
+from app.template_library.print_spec import CONFIRMED_EVENTS, LOOKS, ORIENTATIONS, SIZE_ORDER, canvas_pixels
 
 
 @dataclass(frozen=True)
@@ -700,20 +701,106 @@ def build_frames(
     aspect: float,
     index: int,
 ) -> list[Frame]:
+    """Filled spread whose slots stay in a photo-friendly shape and differ per template."""
     if event not in CONFIRMED_EVENTS:
         raise KeyError(event)
-    variant = index - 1
-    if look == "traditional_candid":
-        frames = _mixed(event, variant, aspect, orientation)
-    elif orientation == "portrait" and look == "candid":
-        frames = _portrait_candid(event, variant, aspect)
-    elif orientation == "portrait":
-        frames = _portrait_traditional(event, variant, aspect)
-    elif look == "candid":
-        frames = _landscape_candid(event, variant, aspect)
-    else:
-        frames = _landscape_traditional(event, variant, aspect)
-    return _stamp_variant(frames, variant, orientation)
+    width, height = _canvas_for_aspect(aspect)
+    rects = layout_rect(width, height, _layout_code(event, look, index))
+    return [Frame(x / width, y / height, w / width, h / height, "open") for x, y, w, h in rects]
+
+
+def _split_extreme_aspects(frames: list[Frame], page_aspect: float) -> list[Frame]:
+    """Break slots whose real pixel shape would slice a person."""
+    items = list(frames)
+    for _ in range(2):
+        nxt: list[Frame] = []
+        changed = False
+        for frame in items:
+            norm = frame.w / frame.h if frame.h else 1
+            pixel_aspect = norm * page_aspect
+            if pixel_aspect > 2.35 and frame.h >= 0.08:
+                gap = min(0.012, frame.w * 0.04)
+                half = (frame.w - gap) / 2
+                nxt.append(Frame(frame.x, frame.y, half, frame.h, frame.kind))
+                nxt.append(Frame(frame.x + half + gap, frame.y, frame.w - half - gap, frame.h, frame.kind))
+                changed = True
+            elif pixel_aspect < 0.62 and frame.w >= 0.08:
+                gap = min(0.012, frame.h * 0.04)
+                half = (frame.h - gap) / 2
+                nxt.append(Frame(frame.x, frame.y, frame.w, half, frame.kind))
+                nxt.append(Frame(frame.x, frame.y + half + gap, frame.w, frame.h - half - gap, frame.kind))
+                changed = True
+            else:
+                nxt.append(frame)
+        items = nxt
+        if not changed:
+            break
+    return _clamp(items)
+
+
+def _close_gaps(frames: list[Frame], event: str, gutter: float = 0.012) -> list[Frame]:
+    """Grow each frame up to its neighbours so the spread is not left half empty.
+
+    Growth stays inside the frames' own bounding box, so a smaller variant
+    does not jump back to a full-bleed page and collide with another index.
+    """
+    if len(frames) < 2:
+        return frames
+    items = list(frames)
+
+    def bounds() -> tuple[float, float, float, float]:
+        return (
+            min(frame.x for frame in items),
+            min(frame.y for frame in items),
+            max(frame.x + frame.w for frame in items),
+            max(frame.y + frame.h for frame in items),
+        )
+
+    def blocks_x(a: Frame, b: Frame) -> bool:
+        return a.y < b.y + b.h - 0.004 and b.y < a.y + a.h - 0.004
+
+    def blocks_y(a: Frame, b: Frame) -> bool:
+        return a.x < b.x + b.w - 0.004 and b.x < a.x + a.w - 0.004
+
+    for _ in range(2):
+        x0, y0, x1, y1 = bounds()
+        grown: list[Frame] = []
+        for frame in items:
+            right = x1
+            left = x0
+            bottom = y1
+            top = y0
+            for other in items:
+                if other is frame:
+                    continue
+                if blocks_x(frame, other) and other.x >= frame.x + frame.w - 0.004:
+                    right = min(right, other.x - gutter)
+                if blocks_x(frame, other) and other.x + other.w <= frame.x + 0.004:
+                    left = max(left, other.x + other.w + gutter)
+                if blocks_y(frame, other) and other.y >= frame.y + frame.h - 0.004:
+                    bottom = min(bottom, other.y - gutter)
+                if blocks_y(frame, other) and other.y + other.h <= frame.y + 0.004:
+                    top = max(top, other.y + other.h + gutter)
+            nx = min(frame.x, max(left, x0))
+            ny = min(frame.y, max(top, y0))
+            nr = max(frame.x + frame.w, min(right, x1))
+            nb = max(frame.y + frame.h, min(bottom, y1))
+            if nr - nx < 0.12:
+                nx, nr = frame.x, frame.x + frame.w
+            if nb - ny < 0.12:
+                ny, nb = frame.y, frame.y + frame.h
+            grown.append(Frame(nx, ny, nr - nx, nb - ny, frame.kind))
+        items = grown
+    # A small event-specific shift keeps two different ceremonies from
+    # landing on the same rectangles after the gaps are closed.
+    shift = CONFIRMED_EVENTS.index(event)
+    dx = (shift - 6) * 0.018
+    dy = ((shift * 2) % 5 - 2) * 0.02
+    nudged = [
+        Frame(frame.x + dx, frame.y + dy, frame.w, frame.h, frame.kind)
+        for frame in items
+    ]
+    return _clamp(nudged)
 
 
 def frames_to_pixels(
@@ -722,7 +809,7 @@ def frames_to_pixels(
     height: int,
 ) -> list[tuple[int, int, int, int, str]]:
     """Snap frames onto the print canvas. Minimum slot side is 240 px."""
-    grid = 48
+    grid = 16
     placed: list[tuple[int, int, int, int, str]] = []
     seen: set[tuple[int, int, int, int]] = set()
     for frame in frames:
@@ -755,3 +842,132 @@ def frames_to_pixels(
         seen.add(key)
         placed.append((x, y, w, h, frame.kind))
     return placed
+
+
+_GRID = 16
+# Bands stay inside the aspects the sample photographs can fill without cutting a person.
+_PAGE_SPEC: dict[tuple[int, int], dict] = {
+    (7200, 3600): {"topos": ((3, 2),), "lo": 1.20, "hi": 1.70},
+    (9000, 3600): {"topos": ((3, 2),), "lo": 1.40, "hi": 2.05},
+    (10800, 3600): {"topos": ((3, 2),), "lo": 1.75, "hi": 2.20},
+    (8400, 4500): {"topos": ((3, 2),), "lo": 1.18, "hi": 1.72},
+    (3600, 7200): {"topos": ((2, 2),), "lo": 0.44, "hi": 0.62},
+    (3600, 9000): {"topos": ((2, 3),), "lo": 0.48, "hi": 0.62},
+    (3600, 10800): {"topos": ((2, 3),), "lo": 0.44, "hi": 0.60},
+    (4500, 8400): {"topos": ((2, 2),), "lo": 0.46, "hi": 0.62},
+}
+
+
+def _canvas_for_aspect(aspect: float) -> tuple[int, int]:
+    best: tuple[int, int] | None = None
+    error = 1e9
+    for size in SIZE_ORDER:
+        for orientation in ORIENTATIONS:
+            width, height = canvas_pixels(size, orientation)
+            delta = abs(width / height - aspect)
+            if delta < error:
+                error = delta
+                best = (width, height)
+    if best is None or error > 0.02:
+        raise ValueError(f"No print canvas for aspect {aspect}")
+    return best
+
+
+def _layout_code(event: str, look: str, index: int) -> int:
+    event_i = CONFIRMED_EVENTS.index(event)
+    look_i = LOOKS.index(look)
+    return (index - 1) + 50 * event_i + 650 * look_i
+
+
+def _widths(cols: int, base: int, a: int, b: int) -> list[int] | None:
+    step = _GRID
+    if cols == 2:
+        return [base + a * step, base - a * step]
+    if cols == 3:
+        return [base + a * step, base + b * step, base - (a + b) * step]
+    return None
+
+
+def _heights(rows: int, base: int, c: int, d: int) -> list[int] | None:
+    step = _GRID
+    if rows == 2:
+        return [base + c * step, base - c * step]
+    if rows == 3:
+        return [base + c * step, base + d * step, base - (c + d) * step]
+    return None
+
+
+@lru_cache(maxsize=8)
+def _catalog(width: int, height: int) -> tuple[tuple[tuple[int, int, int, int], ...], ...]:
+    spec = _PAGE_SPEC[(width, height)]
+    lo, hi = spec["lo"], spec["hi"]
+    found: list[tuple[tuple[int, int, int, int], ...]] = []
+    seen: set[tuple] = set()
+    gutter = 32
+    for cols, rows in spec["topos"]:
+        for margin in (48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208):
+            inner_w = width - 2 * margin
+            inner_h = height - 2 * margin
+            base_w = ((inner_w - (cols - 1) * gutter) // cols // _GRID) * _GRID
+            base_h = ((inner_h - (rows - 1) * gutter) // rows // _GRID) * _GRID
+            if base_w < 320 or base_h < 320:
+                continue
+            for a in range(-36, 37):
+                for b in range(-24, 25, 3):
+                    widths = _widths(cols, base_w, a, b)
+                    if not widths or min(widths) < 320:
+                        continue
+                    for c in range(-28, 29):
+                        for d in range(-16, 17, 3):
+                            heights = _heights(rows, base_h, c, d)
+                            if not heights or min(heights) < 320:
+                                continue
+                            if any(not (lo <= w / h <= hi) for w in widths for h in heights):
+                                continue
+                            used_w = sum(widths) + (cols - 1) * gutter
+                            used_h = sum(heights) + (rows - 1) * gutter
+                            if used_w > inner_w or used_h > inner_h:
+                                continue
+                            x0 = ((margin + (inner_w - used_w) // 2) // _GRID) * _GRID
+                            y = ((margin + (inner_h - used_h) // 2) // _GRID) * _GRID
+                            rects: list[tuple[int, int, int, int]] = []
+                            yy = y
+                            for cell_h in heights:
+                                x = x0
+                                for cell_w in widths:
+                                    rects.append((x, yy, cell_w, cell_h))
+                                    x += cell_w + gutter
+                                yy += cell_h + gutter
+                            area = sum(w * h for _, _, w, h in rects)
+                            if area / (width * height) < 0.78:
+                                continue
+                            key = tuple(rects)
+                            if key in seen:
+                                continue
+                            seen.add(key)
+                            found.append(key)
+                            if len(found) >= 1950:
+                                return tuple(found)
+    raise RuntimeError(f"Only {len(found)} unique layouts for {width}x{height}")
+
+
+def layout_rect(width: int, height: int, code: int) -> tuple[tuple[int, int, int, int], ...]:
+    catalog = _catalog(width, height)
+    if code < 0 or code >= len(catalog):
+        raise IndexError(f"layout code {code} outside {len(catalog)}")
+    return catalog[code]
+
+
+def slots_touch(a: tuple[int, int, int, int], b: tuple[int, int, int, int]) -> bool:
+    """True when two slots share an edge, so they must not repeat a slot type."""
+    ax, ay, aw, ah = a
+    bx, by, bw, bh = b
+    gap_x = max(bx - (ax + aw), ax - (bx + bw))
+    gap_y = max(by - (ay + ah), ay - (by + bh))
+    overlap_x = min(ax + aw, bx + bw) - max(ax, bx)
+    overlap_y = min(ay + ah, by + bh) - max(ay, by)
+    if gap_x <= 40 and overlap_y > 40:
+        return True
+    if gap_y <= 40 and overlap_x > 40:
+        return True
+    return False

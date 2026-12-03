@@ -14,6 +14,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from app.template_library.events import EVENT_PACKS, EventPack, SceneRecipe
+from app.template_library.role_registry import human_slot_label, roles_allowed
 from app.template_library.print_spec import (
     BIT_DEPTH,
     COLOR_MODE,
@@ -145,13 +146,32 @@ def _score(scene: SceneRecipe, kind: str, look: str) -> int:
     return 0
 
 
+def _ranked_scenes(pack: EventPack, kind: str, look: str) -> list[SceneRecipe]:
+    ranked = [scene for scene in pack.scenes if _score(scene, kind, look) > 0]
+    ranked.sort(key=lambda scene: (-_score(scene, kind, look), scene.key))
+    if not ranked:
+        ranked = [scene for scene in pack.scenes if scene.min_faces > 0] or list(pack.scenes)
+    return ranked
+
+
 def _pick_scene(pack: EventPack, kind: str, look: str, salt: int) -> SceneRecipe:
-    ranked = sorted(pack.scenes, key=lambda scene: (-_score(scene, kind, look), scene.key))
-    best = _score(ranked[0], kind, look)
-    tier = [scene for scene in ranked if _score(scene, kind, look) == best and best > 0]
-    if not tier:
-        tier = [scene for scene in pack.scenes if scene.min_faces > 0] or list(pack.scenes)
-    return tier[salt % len(tier)]
+    ranked = _ranked_scenes(pack, kind, look)
+    return ranked[salt % len(ranked)]
+
+
+def _pick_diverse_scene(
+    pack: EventPack,
+    kind: str,
+    look: str,
+    salt: int,
+    used: set[tuple],
+) -> SceneRecipe:
+    ranked = _ranked_scenes(pack, kind, look)
+    for offset in range(len(ranked)):
+        scene = ranked[(salt + offset) % len(ranked)]
+        if (scene.roles, scene.min_faces, scene.max_faces) not in used:
+            return scene
+    return ranked[salt % len(ranked)]
 
 
 def _shot_type(kind: str, scene: SceneRecipe, look: str) -> str:
@@ -215,16 +235,20 @@ def _layer_name(slot_name: str, scene: SceneRecipe, requirement: str, shot_type:
 
 
 def _metadata(
+    event_key: str,
     slot_name: str,
     scene: SceneRecipe,
     requirement: str,
     shot_type: str,
     instruction: str,
 ) -> dict:
+    role_keys = list(scene.roles)
     return {
         "v": 1,
         "slot_name": slot_name,
-        "roles": list(scene.roles),
+        "label": human_slot_label(event_key, scene.chapter, role_keys, shot_type),
+        "roles": role_keys,
+        "roles_allowed": roles_allowed(event_key, role_keys),
         "min_faces": scene.min_faces,
         "max_faces": scene.max_faces,
         "requirement": requirement,
@@ -255,10 +279,15 @@ def build_spread(
     width, height = canvas_pixels(sheet_size, orientation)
     frames = build_frames(event_key, look, orientation, width / height, index)
     pixels = frames_to_pixels(frames, width, height)
+    from app.template_library.cast import assign_cell, kind_for
+
+    cast = assign_cell(event_key, look, width, height)[index - 1]
     slots: list[SpreadSlot] = []
     used_names: set[str] = set()
-    for order, (x, y, w, h, kind) in enumerate(pixels):
-        scene = _pick_scene(pack, kind, look, index + order * 3)
+    for order, ((x, y, w, h, _kind), photo) in enumerate(zip(pixels, cast)):
+        scene_key = photo["scenes"][event_key]
+        scene = next(item for item in pack.scenes if item.key == scene_key)
+        kind = kind_for(photo["spec"].category, look)
         requirement = _requirement(kind, scene, look)
         shot_type = _shot_type(kind, scene, look)
         suffix = _SUFFIX[order] if order < len(_SUFFIX) else str(order)
@@ -267,11 +296,18 @@ def build_spread(
             slot_name = f"{slot_name}-2"
         used_names.add(slot_name)
         instruction = _instruction(scene, requirement, shot_type)
+        metadata = _metadata(event_key, slot_name, scene, requirement, shot_type, instruction)
+        metadata["category"] = photo["spec"].category
+        metadata["preview_photo"] = photo["id"]
+        from app.placement import mask_path
+
+        shape = photo.get("shape") or "rect"
+        metadata["mask"] = {"shape": shape, "path": mask_path(shape)}
         slots.append(
             SpreadSlot(
                 slot_name=slot_name,
                 layer_name=_layer_name(slot_name, scene, requirement, shot_type),
-                metadata=_metadata(slot_name, scene, requirement, shot_type, instruction),
+                metadata=metadata,
                 x=x,
                 y=y,
                 w=w,

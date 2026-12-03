@@ -49,6 +49,8 @@ def _slot_models(template: SpreadTemplate) -> list[BlueprintSlot]:
                         "source": "layer_metadata",
                         "requirement": slot.requirement,
                         "shot_type": slot.shot_type,
+                        "label": slot.metadata.get("label"),
+                        "roles_allowed": slot.metadata.get("roles_allowed") or [],
                     }
                 ),
                 mask_type="alpha",

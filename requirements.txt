@@ -8,3 +8,5 @@ python-multipart
 pydantic-settings
 Pillow
 psd-tools
+opencv-python-headless
+numpy
