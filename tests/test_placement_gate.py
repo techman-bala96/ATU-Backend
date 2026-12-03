@@ -29,7 +29,7 @@ def assert_spread(event: str, look: str, orientation: str, size: str, index: int
     template = build_spread(event, look, orientation, size, index)
     placed = plan_spread(template)
     assert len(placed) == len(template.slots)
-    ids = [item["photo"]["id"] for item in placed]
+    ids = [item["photo"]["id"] for item in placed if item.get("photo")]
     assert len(ids) == len(set(ids)), ids
     rects = [(slot.x, slot.y, slot.w, slot.h) for slot in template.slots]
     area = sum(slot.w * slot.h for slot in template.slots)
@@ -39,8 +39,19 @@ def assert_spread(event: str, look: str, orientation: str, size: str, index: int
     categories = []
     for item in placed:
         slot = item["slot"]
+        if item.get("needs_photo"):
+            assert slot.metadata.get("needs_photo")
+            assert not slot.metadata.get("preview_photo")
+            assert slot.metadata.get("required_subjects")
+            categories.append(slot.metadata.get("category"))
+            continue
         photo = item["photo"]
         crop = item["crop"]
+        required = slot.metadata.get("required_subjects") or []
+        if required:
+            from app.template_library.subject_tags import covers
+
+            assert covers(photo["id"], required), (photo["id"], required, slot.metadata.get("detected_subjects"))
         shape = item["shape"]
         categories.append(slot.metadata.get("category"))
         assert slot.metadata["mask"]["shape"] == shape
@@ -59,7 +70,8 @@ def assert_spread(event: str, look: str, orientation: str, size: str, index: int
         for face in photo["faces"]:
             assert crop.contains(face)
         assert event in photo["events"], (photo["id"], photo["events"], event)
-        assert len(photo["events"]) == 1, photo["id"]
+        if photo["faces"]:
+            assert len(photo["events"]) == 1, photo["id"]
         if photo["id"] in EVENT_LOCK:
             assert photo["events"] == (EVENT_LOCK[photo["id"]],)
         if shape in {"circle", "diamond", "oval"}:

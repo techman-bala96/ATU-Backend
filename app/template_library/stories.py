@@ -14,23 +14,28 @@ class Chapter:
     key: str
     label: str
     content_type: str  # building, decor, ritual_item, person, couple, group, ritual
+    # Every object chapter names the subjects the photograph must actually contain.
+    subjects: tuple[str, ...] = ()
 
 
-def _c(key: str, label: str, content_type: str) -> Chapter:
-    return Chapter(key, label, content_type)
+def _c(key: str, label: str, content_type: str, subjects: tuple[str, ...] = ()) -> Chapter:
+    return Chapter(key, label, content_type, tuple(subjects))
 
 
 STORIES: dict[str, tuple[Chapter, ...]] = {
     "wedding": (
-        _c("venue", "Venue entrance, the building only", "building"),
-        _c("welcome", "Welcome with thambalam and sandal paste", "ritual_item"),
+        _c("venue", "Venue entrance, the building only", "building", ("building",)),
+        _c("vilakku", "Flowers and the vilakku", "ritual_item", ("vilakku", "flowers")),
+        _c("welcome", "Welcome with thambalam and sandal paste", "ritual_item", ("thambalam", "sandalwood", "kumkum")),
+        _c("mandap", "The wedding mandap", "decor", ("mandap",)),
         _c("bride_arrival", "Bride arrival", "person"),
         _c("groom_arrival", "Groom arrival, mappillai azhaippu", "person"),
         _c("first_rituals", "First rituals", "ritual"),
         _c("kanya_vara", "Kanya and vara pooja", "ritual"),
         _c("muhurtham", "Muhurtham", "couple"),
-        _c("thaali", "Thaali kattuthal", "ritual_item"),
-        _c("metti", "Metti", "ritual_item"),
+        _c("thaali", "Thaali kattuthal", "ritual_item", ("thaali",)),
+        _c("metti", "Metti", "ritual_item", ("metti",)),
+        _c("kalasam", "Coconut and kalasam", "ritual_item", ("coconut", "kalasam")),
         _c("saptapadi", "Saptapadi and ammi midhithal", "ritual"),
         _c("blessings", "Family blessings", "group"),
         _c("portraits", "Formal portraits", "person"),
@@ -38,7 +43,7 @@ STORIES: dict[str, tuple[Chapter, ...]] = {
         _c("sendoff", "Send-off", "couple"),
     ),
     "reception": (
-        _c("hall", "Reception hall, empty stage", "decor"),
+        _c("hall", "Reception hall, empty stage", "decor", ("stage",)),
         _c("entrance", "Couple entrance", "couple"),
         _c("stage", "Stage portrait", "couple"),
         _c("bride", "Bride on the reception day", "person"),
@@ -51,7 +56,7 @@ STORIES: dict[str, tuple[Chapter, ...]] = {
         _c("sendoff", "Send-off", "couple"),
     ),
     "engagement": (
-        _c("decor", "Flowers and rings", "ritual_item"),
+        _c("decor", "Flowers and rings", "ritual_item", ("rings", "flowers")),
         _c("welcome", "Family welcome", "group"),
         _c("bride", "Bride-to-be", "person"),
         _c("groom", "Groom-to-be", "person"),
@@ -61,7 +66,7 @@ STORIES: dict[str, tuple[Chapter, ...]] = {
         _c("candids", "Candid walk", "couple"),
     ),
     "baby_shower": (
-        _c("decor", "Balloons, gifts and cake", "decor"),
+        _c("decor", "Balloons, gifts and cake", "decor", ("balloons", "cake")),
         _c("welcome", "Mother arrives", "person"),
         _c("couple", "Mother and partner", "couple"),
         _c("games", "Shower games", "group"),
@@ -71,7 +76,7 @@ STORIES: dict[str, tuple[Chapter, ...]] = {
         _c("candids", "Candid moments", "couple"),
     ),
     "valaikappu": (
-        _c("bangles", "Bangle tray", "ritual_item"),
+        _c("bangles", "Bangle tray", "ritual_item", ("bangles",)),
         _c("seating", "Mother seated for the ritual", "person"),
         _c("tying", "Bangles being tied", "ritual"),
         _c("women", "Women of the family", "group"),
@@ -81,7 +86,7 @@ STORIES: dict[str, tuple[Chapter, ...]] = {
         _c("close", "Close portrait", "person"),
     ),
     "birthday": (
-        _c("decor", "Balloons and cake table", "decor"),
+        _c("decor", "Balloons and cake table", "decor", ("balloons", "cake")),
         _c("arrival", "Birthday person arrives", "person"),
         _c("family", "Family", "group"),
         _c("cake", "Cake cutting", "ritual"),
@@ -91,7 +96,7 @@ STORIES: dict[str, tuple[Chapter, ...]] = {
         _c("close", "Closing portrait", "person"),
     ),
     "corporate": (
-        _c("stage", "Empty conference stage", "decor"),
+        _c("stage", "Empty conference stage", "decor", ("conference_room",)),
         _c("arrival", "Guests arrive", "group"),
         _c("keynote", "Keynote", "person"),
         _c("leadership", "Leadership", "person"),
@@ -101,7 +106,7 @@ STORIES: dict[str, tuple[Chapter, ...]] = {
         _c("close", "Closing remarks", "person"),
     ),
     "maternity": (
-        _c("studio", "Studio set, gown and flowers", "decor"),
+        _c("studio", "Studio set, gown and flowers", "decor", ("flowers",)),
         _c("portrait", "Mother portrait", "person"),
         _c("couple", "Mother and partner", "couple"),
         _c("detail", "Belly and hands", "person"),
@@ -110,7 +115,7 @@ STORIES: dict[str, tuple[Chapter, ...]] = {
         _c("close", "Closing portrait", "person"),
     ),
     "retirement": (
-        _c("decor", "Plaque and flowers", "decor"),
+        _c("decor", "Plaque and flowers", "decor", ("plaque", "flowers")),
         _c("arrival", "Retiree arrives", "person"),
         _c("speech", "Speech", "person"),
         _c("honour", "Felicitation", "ritual"),
@@ -120,7 +125,7 @@ STORIES: dict[str, tuple[Chapter, ...]] = {
         _c("close", "Send-off", "person"),
     ),
     "upanayanam": (
-        _c("preparations", "Thread, lamp and flowers", "ritual_item"),
+        _c("preparations", "Thread, lamp and flowers", "ritual_item", ("sacred_thread", "vilakku", "flowers")),
         _c("vatu", "The vatu", "person"),
         _c("parents", "With mother and father", "group"),
         _c("guru", "The priest and the boy", "ritual"),
@@ -130,7 +135,7 @@ STORIES: dict[str, tuple[Chapter, ...]] = {
         _c("portrait", "Closing portrait", "person"),
     ),
     "housewarming": (
-        _c("kolam", "Kolam and lamp at the door", "decor"),
+        _c("kolam", "Kolam and lamp at the door", "decor", ("kolam", "vilakku")),
         _c("entrance", "Homeowners at the entrance", "couple"),
         _c("puja", "Grihapravesam", "ritual"),
         _c("family", "Family in the new home", "group"),
@@ -140,7 +145,7 @@ STORIES: dict[str, tuple[Chapter, ...]] = {
         _c("close", "Closing at the door", "couple"),
     ),
     "anniversary": (
-        _c("decor", "Cake and flowers", "decor"),
+        _c("decor", "Cake and flowers", "decor", ("cake", "flowers")),
         _c("couple", "The couple", "couple"),
         _c("portrait_a", "First spouse", "person"),
         _c("portrait_b", "Second spouse", "person"),
@@ -150,7 +155,7 @@ STORIES: dict[str, tuple[Chapter, ...]] = {
         _c("close", "Closing portrait", "person"),
     ),
     "annaprasanam": (
-        _c("preparations", "The rice for the first feeding", "ritual_item"),
+        _c("preparations", "The rice for the first feeding", "ritual_item", ("rice_bowl",)),
         _c("baby", "The baby", "person"),
         _c("parents", "Baby with mother and father", "group"),
         _c("feeding", "First rice", "ritual"),

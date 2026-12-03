@@ -320,6 +320,23 @@ SAMPLES: tuple[Sample, ...] = (
     Sample("fit-upanayanam-thread-decor.jpg", "detail", (), ("upanayanam",), (_scene("upanayanam", "detail"),)),
     Sample("fit-wedding-venue-building.jpg", "building", (), ("wedding",), (_scene("wedding", "decor-details"),)),
     Sample("fit-wedding-thambalam-plate.jpg", "ritual_item", (), ("wedding",), (_scene("wedding", "decor-details"),)),
+    Sample("fit-vilakku-flowers.jpg", "ritual_item", (), ("wedding", "upanayanam", "housewarming", "valaikappu"), (
+        _scene("wedding", "decor-details"), _scene("upanayanam", "detail"),
+        _scene("housewarming", "rooms"), _scene("valaikappu", "decor"),
+    )),
+    Sample("fit-vilakku-flowers-wide.jpg", "ritual_item", (), ("wedding", "upanayanam", "housewarming", "valaikappu"), (
+        _scene("wedding", "decor-details"), _scene("upanayanam", "detail"),
+        _scene("housewarming", "rooms"), _scene("valaikappu", "decor"),
+    )),
+    Sample("fit-kuthuvilakku.jpg", "ritual_item", (), ("wedding", "upanayanam", "housewarming"), (
+        _scene("wedding", "decor-details"), _scene("upanayanam", "detail"), _scene("housewarming", "rooms"),
+    )),
+    Sample("fit-nilavilakku.jpg", "ritual_item", (), ("wedding", "upanayanam", "housewarming"), (
+        _scene("wedding", "decor-details"), _scene("upanayanam", "detail"), _scene("housewarming", "rooms"),
+    )),
+    Sample("fit-coconut-kalasam.jpg", "ritual_item", (), ("wedding", "housewarming"), (
+        _scene("wedding", "decor-details"), _scene("housewarming", "rooms"),
+    )),
     Sample("fit-babyshower-couple-wide.jpg", "couple", ("expectant_mother", "partner"), ("baby_shower",), (_scene("baby_shower", "couple"),)),
     Sample("fit-babyshower-friends-wide.jpg", "group", ("expectant_mother", "friend_of_mother"), ("baby_shower",), (_scene("baby_shower", "friends"),)),
     Sample("fit-valaikappu-couple-wide.jpg", "couple", ("expectant_mother", "partner"), ("valaikappu",), (_scene("valaikappu", "partner"),)),
@@ -589,6 +606,8 @@ def _fit_shape(
 ):
     _x, _y, width, height = rect
     one_person = len(primary_faces(photo["faces"])) == 1
+    # An arch is kept for a single person. Other photographs may still use the
+    # rectangle, or a spread with no single-person frame could not be filled.
     if forced in {"arch", "oval", "circle"} and not one_person:
         shapes = ["rect"]
     elif forced == "capsule" and len(photo["faces"]) > 1:
@@ -597,6 +616,7 @@ def _fit_shape(
         shapes = [forced, "rect"]
     else:
         shapes = ["rect"]
+    image_area = photo["image"].width * photo["image"].height
     for shape in shapes:
         crop = fit_in_mask(
             photo["image"].width,
@@ -608,6 +628,11 @@ def _fit_shape(
             fold_ratio=fold_ratio,
             cutouts=cutouts,
         )
+        # A building or still life must keep most of its frame. A thin slice
+        # reads as a tiled sliver, not the photograph.
+        if crop is not None and not photo["faces"] and image_area:
+            if crop.w * crop.h < 0.55 * image_area:
+                crop = None
         if crop is not None:
             return shape, crop
     return None
@@ -819,6 +844,8 @@ def _place_sequence(seq, rects, photos, neigh, salt: int = 0, page_w: int = 0, s
     ordered = photos[salt % len(photos):] + photos[: salt % len(photos)] if photos else photos
     for slot, category in enumerate(seq):
         placed = None
+        fallback = None
+        forced = shapes[slot] if shapes and slot < len(shapes) else None
         for photo in ordered:
             subject = photo.get("subject")
             if photo["spec"].category != category or photo["id"] in used:
@@ -831,7 +858,7 @@ def _place_sequence(seq, rects, photos, neigh, salt: int = 0, page_w: int = 0, s
                 salt + slot,
                 fold_ratio_of(rects[slot], page_w) if page_w else None,
                 cutouts_for(rects, slot),
-                (shapes[slot] if shapes and slot < len(shapes) else None),
+                forced,
             )
             if fitted is None:
                 continue
@@ -840,10 +867,19 @@ def _place_sequence(seq, rects, photos, neigh, salt: int = 0, page_w: int = 0, s
             if any(chosen[other] and chosen[other]["spec"].category == category for other in neigh[slot]):
                 continue
             shape, _crop = fitted
-            placed = {**photo, "shape": shape, "rect": rects[slot]}
-            if subject:
-                subjects.add(subject)
-            break
+            candidate = {**photo, "shape": shape, "rect": rects[slot]}
+            keeps_shape = forced in (None, "rect", shape)
+            if keeps_shape:
+                placed = candidate
+                if subject:
+                    subjects.add(subject)
+                break
+            if fallback is None:
+                fallback = candidate
+        if placed is None:
+            placed = fallback
+            if placed is not None and placed.get("subject"):
+                subjects.add(placed["subject"])
         if placed is None:
             return None
         chosen[slot] = placed
@@ -919,13 +955,8 @@ def assign_cell(event: str, look: str, width: int, height: int) -> tuple[tuple[d
     banned: set[tuple[str, ...]] = set()
     banned_shapes: set[tuple[tuple[str, str], ...]] = set()
     layouts = [layout_rect(width, height, _layout_code(event, look, index)) for index in range(1, 51)]
-    # Fill the spreads whose shape accepts the fewest photographs first, so a
-    # rare sequence is not spent on an easy page.
-    flexibility = []
-    for index, rects in enumerate(layouts):
-        fits = sum(any(_fits(photo, rect) for rect in rects) for photo in photos)
-        flexibility.append((fits, index))
-    order = [index for _fits_count, index in sorted(flexibility)]
+    # Template 1 is filled first so the ceremony picture is not spent on a later page.
+    order = list(range(50))
     chosen_rows: list[tuple[dict, ...] | None] = [None] * 50
     required = _must_include(event)
     for index in order:
@@ -977,7 +1008,7 @@ def assign_cell(event: str, look: str, width: int, height: int) -> tuple[tuple[d
         usable = ordered_cats
         per_slot = []
         for slot, rect in enumerate(rects):
-            fold = fold_ratio_of(rect, width)
+            fold = fold_ratio_of(rect, width) if width > height else None
             holes = cutouts_for(rects, slot)
             per_slot.append(
                 [
@@ -991,28 +1022,46 @@ def assign_cell(event: str, look: str, width: int, height: int) -> tuple[tuple[d
                 ]
             )
         sequences = list(_iter_sequences(usable, len(rects), neigh, copies, per_slot))
-        for salt in (
+        people = {
+            "bride", "groom", "solo", "mother", "honoree", "leader", "baby", "priest",
+            "couple", "family", "group", "pair", "guest",
+        }
+        # A spread of only still lifes reads as unfinished. Prefer a sequence that
+        # includes a person when one fits, and keep the story order inside that.
+        sequences.sort(
+            key=lambda seq: (
+                0 if any(category in people for category in seq) else 1,
+                len(seq) - len(set(seq)),
+            )
+        )
+        salts = (
             index + look_i * 23,
             index + 19 + look_i * 23,
             index + 47,
             index + 91,
             index + 130,
             index + 177,
-        ):
+        )
+        for salt_i, salt in enumerate(salts):
             for seq in sequences:
-                if can_require and required not in seq:
+                # Wedding keeps every sequence distinct. Other events may repeat
+                # one on the last pass, because a small photograph pool cannot
+                # make fifty different orders.
+                if seq in banned and not (event != "wedding" and salt_i == len(salts) - 1):
                     continue
-                if salt == index + look_i * 23 and seq in banned:
+                # First pass keeps the required ceremony picture. Later passes
+                # may omit it so fifty templates do not repeat one sequence.
+                if can_require and required not in seq and salt_i == 0:
                     continue
                 placed_list = _place_sequence(
-                    seq, rects, photos, neigh, salt=salt, page_w=width, shapes=sheet_shapes
+                    seq, rects, photos, neigh, salt=salt, page_w=width if width > height else 0, shapes=sheet_shapes
                 )
                 if placed_list is None or not _mix_ok(placed_list, look):
                     continue
                 signature = tuple(
                     (item["spec"].category, item["shape"], item["id"]) for item in placed_list
                 )
-                if signature in banned_shapes:
+                if signature in banned_shapes and not (event != "wedding" and salt_i == len(salts) - 1):
                     continue
                 placed = placed_list
                 banned.add(seq)
@@ -1021,86 +1070,19 @@ def assign_cell(event: str, look: str, width: int, height: int) -> tuple[tuple[d
             if placed is not None:
                 break
         if placed is None:
-            tried = 0
             for seq in sequences:
-                if can_require and required not in seq:
+                if seq in banned:
                     continue
-                if not _seq_can_fit(seq, rects, photos, width):
+                if not _seq_can_fit(seq, rects, photos, width if width > height else 0):
                     continue
                 placed_list = _place_backtrack(
-                    seq, rects, photos, page_w=width, look=look, shapes=sheet_shapes
+                    seq, rects, photos, page_w=width if width > height else 0, look=look, shapes=sheet_shapes
                 )
-                tried += 1
-                if placed_list is not None:
-                    placed = placed_list
-                    break
-                if tried >= 8:
-                    break
-        if placed is None and len(rects) >= 4:
-            working = list(rects)
-            while placed is None and len(working) >= 2:
-                per2 = []
-                for slot, rect in enumerate(working):
-                    fold = fold_ratio_of(rect, width)
-                    holes = cutouts_for(working, slot)
-                    per2.append(
-                        [
-                            category
-                            for category in usable
-                            if any(
-                                photo["spec"].category == category
-                                and _fit_shape(photo, rect, slot, fold, holes) is not None
-                                for photo in photos
-                            )
-                        ]
-                    )
-                fit_copies: dict[str, int] = {}
-                for category in usable:
-                    fit_copies[category] = sum(
-                        1
-                        for photo in photos
-                        if photo["spec"].category == category
-                        and any(
-                            photo["spec"].category in opts and _fit_shape(
-                                photo,
-                                working[slot],
-                                slot,
-                                fold_ratio_of(working[slot], width),
-                                cutouts_for(working, slot),
-                            )
-                            for slot, opts in enumerate(per2)
-                            if category in opts
-                        )
-                    )
-                distinct = sum(fit_copies.values())
-                if distinct >= len(working) and all(per2):
-                    for seq in _iter_sequences(usable, len(working), _neighbors(tuple(working)), fit_copies, per2):
-                        if can_require and required and required not in seq and required in fit_copies:
-                            continue
-                        placed_list = _place_backtrack(seq, tuple(working), photos, page_w=width, look=look)
-                        if placed_list is not None:
-                            probe = (160, 160, 3600, 2400)
-                            keepers = [item for item in placed_list if _fit_shape(item, probe, 0) is not None]
-                            placed = _as_gallery(keepers, width, height) if len(keepers) >= 2 else None
-                            if placed is None:
-                                placed = list(placed_list)
-                            break
-                if placed is not None:
-                    break
-                poorest = min(range(len(per2)), key=lambda slot: len(per2[slot]))
-                del working[poorest]
-        if placed is None and photos:
-            spec = _PAGE_SPEC.get((width, height))
-            if spec is not None:
-                lo, hi = spec["lo"], spec["hi"]
-                cell_h = min(height - 200, int((width * 0.46) / ((lo + hi) / 2))) // 16 * 16
-                cell_w = int(cell_h * ((lo + hi) / 2)) // 16 * 16
-                if cell_w >= 400 and cell_h >= 400 and lo <= cell_w / cell_h <= hi:
-                    rect = ((width - cell_w) // 2 // 16 * 16, (height - cell_h) // 2 // 16 * 16, cell_w, cell_h)
-                    for photo in photos:
-                        if _fit_shape(photo, rect, 0) is not None:
-                            placed = [{**photo, "shape": "rect", "rect": rect}]
-                            break
+                if placed_list is None or not _mix_ok(placed_list, look):
+                    continue
+                placed = placed_list
+                banned.add(seq)
+                break
         if placed is None:
             raise RuntimeError(
                 f"No face-safe varied cast for {event} {look} {width}x{height} #{index + 1} "

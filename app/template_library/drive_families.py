@@ -1,42 +1,143 @@
-"""Layout families taken from the five Drive 15×28 sheets.
+"""Both-page spread architectures for the heirloom library.
 
-Traditional is formal and symmetric. Candid is tight, asymmetric and full-bleed.
-Traditional + Candid is a formal page beside a candid page. Rectangles are the
-body. A capsule column and a single oval portrait are used only where the
-sheet's design calls for them.
+Traditional is a formal, symmetric language: arched portraits, matched pages,
+and a ceremony band that crosses the fold only when the photographs can fill it.
+
+Candid is asymmetric: a fold-spanning hero, a tall panel beside a stack, or a
+capsule column. Traditional + Candid puts one formal page beside one candid page.
+
+Every sheet uses both pages (or both halves of a portrait sheet). Frames stay
+inside the aspects the sample photographs can fill, so a spread is not collapsed
+into one picture and a blank page.
 """
 from __future__ import annotations
 
 from functools import lru_cache
 
+from app.template_library.print_spec import CONFIRMED_EVENTS
+
 _GRID = 16
-# Wide enough for a fold hero, tall enough for a framed portrait.
-_LO = 0.48
-_HI = 2.35
+# Widest band a face-free or group photograph in this library can fill cleanly.
+_HERO = {
+    "wedding": 2.00,
+    "reception": 1.70,
+    "engagement": 1.55,
+    "baby_shower": 1.70,
+    "valaikappu": 1.55,
+    "birthday": 1.55,
+    "corporate": 1.70,
+    "maternity": 1.55,
+    "retirement": 1.40,
+    "upanayanam": 1.40,
+    "housewarming": 1.55,
+    "anniversary": 1.40,
+    "annaprasanam": 1.40,
+}
+_PORTRAIT = 0.75
+_WIDE = 1.40
+
+_TRADITIONAL = ("fold_band", "formal_stack", "weighted_arches", "twin_arch", "twin_wide")
+_CANDID = ("fold_hero", "bleed_panel", "capsules", "trio_wide", "hero_bottom")
+_MIXED = ("paired", "paired_flip", "hero_arches", "arch_capsules", "formal_page")
 
 
 def _snap(value: float) -> int:
     return int(value) // _GRID * _GRID
 
 
-def _place(width: int, height: int, x: int, y: int, w: int, h: int) -> tuple[int, int, int, int] | None:
-    x, y, w, h = _snap(x), _snap(y), _snap(w), _snap(h)
-    if w < 480 or h < 480:
+def _min_side(width: int, height: int) -> int:
+    return max(640, int(min(width, height) * 0.18))
+
+
+def _frame(
+    box: tuple[int, int, int, int],
+    aspect: float,
+    align_x: str = "center",
+    align_y: str = "center",
+) -> tuple[int, int, int, int] | None:
+    """Largest rectangle of `aspect` inside the box."""
+    x, y, bw, bh = box
+    x, y, bw, bh = _snap(x), _snap(y), _snap(bw), _snap(bh)
+    if bw < 480 or bh < 480 or aspect <= 0:
         return None
-    ratio = w / h
-    if ratio > _HI:
-        h = _snap(w / _HI)
-    elif ratio < _LO:
-        w = _snap(h * _LO)
-    if w < 480 or h < 480 or x < 0 or y < 0:
+    if bw / max(bh, 1) >= aspect:
+        height = bh
+        width = _snap(height * aspect)
+        if width > bw or width < 480:
+            width = bw
+            height = _snap(width / aspect)
+    else:
+        width = bw
+        height = _snap(width / aspect)
+        if height > bh or height < 480:
+            height = bh
+            width = _snap(height * aspect)
+    if width < 480 or height < 480 or width > bw or height > bh:
         return None
-    if x + w > width:
-        x = _snap(width - w)
-    if y + h > height:
-        y = _snap(height - h)
-    if x < 0 or y < 0 or not (_LO <= w / h <= _HI):
+    if abs(width / height - aspect) > 0.07:
         return None
-    return (x, y, w, h)
+    if align_x == "left":
+        fx = x
+    elif align_x == "right":
+        fx = x + bw - width
+    else:
+        fx = x + (bw - width) / 2
+    if align_y == "top":
+        fy = y
+    elif align_y == "bottom":
+        fy = y + bh - height
+    else:
+        fy = y + (bh - height) / 2
+    return (_snap(fx), _snap(fy), width, height)
+
+
+def _shrink(box: tuple[int, int, int, int], amount: float) -> tuple[int, int, int, int]:
+    x, y, w, h = box
+    if amount <= 0:
+        return box
+    dx = _snap(w * amount / 2)
+    dy = _snap(h * amount / 2)
+    return (x + dx, y + dy, max(0, w - 2 * dx), max(0, h - 2 * dy))
+
+
+def _pages(
+    width: int, height: int, outer: int, gap: int, top: int
+) -> tuple[tuple[int, int, int, int], tuple[int, int, int, int]]:
+    """Left/right pages on a landscape sheet, top/bottom halves on a portrait sheet."""
+    outer = _snap(max(outer, 0))
+    gap = _snap(max(gap, _GRID))
+    top = _snap(max(top, 0))
+    if width >= height:
+        mid = _snap(width / 2)
+        left = (outer, top, mid - outer - gap, height - top - outer)
+        right = (mid + gap, top, width - (mid + gap) - outer, height - top - outer)
+        return left, right
+    mid = _snap(height / 2)
+    upper = (outer, top, width - 2 * outer, mid - top - gap)
+    lower = (outer, mid + gap, width - 2 * outer, height - (mid + gap) - outer)
+    return upper, lower
+
+
+def _split(box: tuple[int, int, int, int], count: int, gutter: int) -> list[tuple[int, int, int, int]] | None:
+    x, y, w, h = box
+    gutter = _snap(gutter)
+    if count < 1:
+        return None
+    inner = h - gutter * (count - 1)
+    if inner < count * 480:
+        return None
+    step = _snap(inner / count)
+    if step < 480:
+        return None
+    boxes = []
+    cursor = y
+    for index in range(count):
+        height = step if index < count - 1 else _snap(y + h - cursor)
+        if height < 480:
+            return None
+        boxes.append((x, _snap(cursor), w, height))
+        cursor += height + gutter
+    return boxes
 
 
 def _overlaps(rects: list[tuple[int, int, int, int]]) -> bool:
@@ -47,385 +148,345 @@ def _overlaps(rects: list[tuple[int, int, int, int]]) -> bool:
     return False
 
 
-def _keep(
-    width: int, height: int, rects: list[tuple[int, int, int, int] | None], minimum: float = 0.30
-) -> tuple[tuple[int, int, int, int], ...] | None:
-    if any(item is None for item in rects):
-        return None
-    clean = [item for item in rects if item is not None]
-    if len(clean) < 1 or _overlaps(clean):
-        return None
-    area = sum(w * h for _x, _y, w, h in clean)
-    if area / float(width * height) < minimum:
-        return None
-    return tuple(clean)
+def _coverage(rects: list[tuple[int, int, int, int]], width: int, height: int) -> tuple[float, float, float]:
+    if width >= height:
+        mid = width / 2
+        page = mid * height
+        left = right = 0.0
+        for x, _y, w, h in rects:
+            left += max(0.0, min(x + w, mid) - max(x, 0)) * h
+            right += max(0.0, min(x + w, width) - max(x, mid)) * h
+        return left / page, right / page, (left + right) / float(width * height)
+    mid = height / 2
+    page = width * mid
+    top = bottom = 0.0
+    for _x, y, w, h in rects:
+        top += max(0.0, min(y + h, mid) - max(y, 0)) * w
+        bottom += max(0.0, min(y + h, height) - max(y, mid)) * w
+    return top / page, bottom / page, (top + bottom) / float(width * height)
 
 
-def _fold_hero(width: int, height: int, hero_frac: float, margin: int) -> tuple | None:
-    """Sheet 1_6: one block across the fold, then an uneven row beneath it."""
-    gutter = 32
-    hero_h = _snap(height * hero_frac)
-    hero_w = _snap(min(width - 2 * margin, hero_h * 2.2))
-    hero_x = _snap((width - hero_w) / 2)
-    hero = _place(width, height, hero_x, margin, hero_w, hero_h)
-    if hero is None or not (hero[0] < width / 2 < hero[0] + hero[2]):
-        return None
-    top = hero[1] + hero[3] + gutter
-    block_h = height - top - margin
-    if block_h < 520:
-        return None
-    span = width - 2 * margin
-    left = _snap(span * 0.46)
-    mid = _snap(span * 0.28)
-    right = span - left - mid - 2 * gutter
-    x0 = margin
-    cells = [
-        hero,
-        _place(width, height, x0, top, left // 2 - gutter // 2, block_h // 2 - gutter // 2),
-        _place(width, height, x0 + left // 2 + gutter // 2, top, left // 2 - gutter // 2, block_h // 2 - gutter // 2),
-        _place(width, height, x0, top + block_h // 2 + gutter // 2, left // 2 - gutter // 2, block_h // 2 - gutter // 2),
-        _place(
-            width,
-            height,
-            x0 + left // 2 + gutter // 2,
-            top + block_h // 2 + gutter // 2,
-            left // 2 - gutter // 2,
-            block_h // 2 - gutter // 2,
-        ),
-        _place(width, height, x0 + left + gutter, top, mid, block_h),
-        _place(width, height, x0 + left + mid + 2 * gutter, top, right, block_h // 2 - gutter // 2),
-        _place(
-            width,
-            height,
-            x0 + left + mid + 2 * gutter,
-            top + block_h // 2 + gutter // 2,
-            right,
-            block_h // 2 - gutter // 2,
-        ),
-    ]
-    return _keep(width, height, cells, 0.46)
+def _valid(rects: list[tuple[int, int, int, int]], width: int, height: int) -> bool:
+    if len(rects) < 2 or _overlaps(rects):
+        return False
+    side = _min_side(width, height)
+    for x, y, w, h in rects:
+        if w < side or h < side:
+            return False
+        if x < 0 or y < 0 or x + w > width or y + h > height:
+            return False
+        if not 0.62 <= w / h <= 2.25:
+            return False
+    first, second, total = _coverage(rects, width, height)
+    floor = 0.40 if min(width, height) >= 4200 else 0.28
+    return first >= 0.22 and second >= 0.22 and total >= floor
 
 
-def _panel(width: int, height: int, margin: int) -> tuple | None:
-    """Sheet 1_10: a full page beside a stack of frames."""
-    gutter = 32
-    fold = width // 2
-    left_w = _snap(min(fold - gutter, height * 1.15))
-    left = _place(width, height, 0, _snap((height - min(height, left_w / 0.9)) / 2), left_w, _snap(min(height, left_w / 0.9)))
-    frame_h = _snap((height - 2 * margin - 2 * gutter) / 3)
-    frame_w = _snap(min(width - fold - gutter - margin, frame_h * 2.1))
-    frame_x = fold + gutter
-    cells = [left]
-    for index in range(3):
-        cells.append(_place(width, height, frame_x, margin + index * (frame_h + gutter), frame_w, frame_h))
-    return _keep(width, height, cells, 0.45)
+def _crosses(rect: tuple[int, int, int, int], width: int, height: int) -> bool:
+    x, y, w, h = rect
+    if width >= height:
+        mid = width / 2
+        wing = max(240, width * 0.06)
+        return x <= mid - wing and x + w >= mid + wing
+    mid = height / 2
+    wing = max(240, height * 0.06)
+    return y <= mid - wing and y + h >= mid + wing
 
 
-def _capsules(width: int, height: int, count: int, margin: int) -> tuple | None:
-    """Sheet 1_9: a large block and a column of wide pills."""
-    gutter = 32
-    pill_h = _snap((height - 2 * margin - gutter * (count - 1)) / count)
-    pill_w = _snap(min(width * 0.42, pill_h * 2.2))
-    pill_x = width - margin - pill_w
-    hero_h = _snap(height - 2 * margin)
-    hero_w = _snap(min(pill_x - margin - gutter, hero_h * 1.7))
-    hero = _place(width, height, margin, margin, hero_w, hero_h)
-    cells = [hero]
-    for index in range(count):
-        cells.append(_place(width, height, pill_x, margin + index * (pill_h + gutter), pill_w, pill_h))
-    return _keep(width, height, cells, 0.40)
-
-
-def _formal(width: int, height: int, margin: int) -> tuple | None:
-    """Two framed portraits over one ceremony photograph, with paper around them."""
-    gutter = 48
-    portrait_h = _snap(min(height * 0.42, (width * 0.22) / 0.58))
-    portrait_w = _snap(portrait_h * 0.62)
-    pair_w = portrait_w * 2 + gutter
-    left = _snap((width - pair_w) / 2)
-    top = margin
-    ceremony_y = top + portrait_h + gutter
-    ceremony_h = _snap(height - ceremony_y - margin)
-    ceremony_w = _snap(min(width - 2 * margin, ceremony_h * 1.9))
-    ceremony_x = _snap((width - ceremony_w) / 2)
-    cells = [
-        _place(width, height, left, top, portrait_w, portrait_h),
-        _place(width, height, left + portrait_w + gutter, top, portrait_w, portrait_h),
-        _place(width, height, ceremony_x, ceremony_y, ceremony_w, ceremony_h),
-    ]
-    return _keep(width, height, cells, 0.34)
-
-
-def _stack_and_portrait(width: int, height: int, margin: int) -> tuple | None:
-    """Sheet 1_5: a stack of frames on one page, one portrait on the other."""
-    gutter = 32
-    fold = width // 2
-    stack_h = _snap((height - 2 * margin - 2 * gutter) / 3)
-    stack_w = _snap(min(fold - margin - gutter, stack_h * 2.1))
-    portrait_h = _snap(min(height - 2 * margin, height * 0.72))
-    portrait_w = _snap(min(fold - gutter - margin, portrait_h * 0.7))
-    portrait_x = fold + _snap((fold - portrait_w) / 2)
-    portrait_y = _snap((height - portrait_h) / 2)
-    cells = [_place(width, height, portrait_x, portrait_y, portrait_w, portrait_h)]
-    for index in range(3):
-        cells.append(_place(width, height, margin, margin + index * (stack_h + gutter), stack_w, stack_h))
-    return _keep(width, height, cells, 0.34)
-
-
-def _open_paper(width: int, height: int, margin: int) -> tuple | None:
-    """Sheet 1_1: one confident frame and a field of paper."""
-    frame_w = _snap(width * 0.62)
-    frame_h = _snap(frame_w / 1.7)
-    return _keep(
-        width,
-        height,
-        [_place(width, height, margin, height - margin - frame_h, frame_w, frame_h)],
-        0.28,
-    )
-
-
-def _paired_pages(width: int, height: int, margin: int, rows: int) -> tuple | None:
-    """Formal hero on the left page, a tight grid on the right page."""
-    gutter = 32
-    fold = width // 2
-    hero_w = _snap(fold - margin - gutter)
-    hero_h = _snap(min(height - 2 * margin, hero_w / 1.35))
-    hero_y = _snap((height - hero_h) / 2)
-    hero = _place(width, height, margin, hero_y, hero_w, hero_h)
-    grid_x = fold + gutter
-    grid_w = width - grid_x - margin
-    cell_w = _snap((grid_w - gutter) / 2)
-    cell_h = _snap((height - 2 * margin - gutter * (rows - 1)) / rows)
-    cells = [hero]
-    for row in range(rows):
-        for col in range(2):
-            cells.append(
-                _place(
-                    width,
-                    height,
-                    grid_x + col * (cell_w + gutter),
-                    margin + row * (cell_h + gutter),
-                    cell_w,
-                    cell_h,
-                )
-            )
-    return _keep(width, height, cells, 0.40)
-
-
-def _portrait_formal(width: int, height: int, margin: int) -> tuple | None:
-    gutter = 40
-    portrait_w = _snap(width * 0.42)
-    portrait_h = _snap(min(height * 0.42, portrait_w / 0.55))
-    left = _snap((width - (portrait_w * 2 + gutter)) / 2)
-    lower_w = _snap(width - 2 * margin)
-    lower_h = _snap(min(height - margin - portrait_h - gutter - margin, lower_w / 0.7))
-    return _keep(
-        width,
-        height,
-        [
-            _place(width, height, left, margin, portrait_w, portrait_h),
-            _place(width, height, left + portrait_w + gutter, margin, portrait_w, portrait_h),
-            _place(width, height, margin, margin + portrait_h + gutter, lower_w, lower_h),
-        ],
-        0.32,
-    )
-
-
-def _portrait_bleed(width: int, height: int, margin: int) -> tuple | None:
-    gutter = 24
-    hero_h = _snap(min(height * 0.46, width / 0.85))
-    hero = _place(width, height, 0, 0, width - 32, hero_h)
-    cell_w = _snap((width - 2 * margin - gutter) / 2)
-    cell_h = _snap(min(height - (hero[3] if hero else hero_h) - gutter - margin, cell_w / 0.55))
-    return _keep(
-        width,
-        height,
-        [
-            hero,
-            _place(width, height, margin, hero_h + gutter, cell_w, cell_h),
-            _place(width, height, margin + cell_w + gutter, hero_h + gutter, cell_w, cell_h),
-        ],
-        0.45,
-    )
-
-
-def _portrait_paired(width: int, height: int, margin: int) -> tuple | None:
-    gutter = 32
-    hero_h = _snap(height * 0.46)
-    hero_w = _snap(width - 2 * margin)
-    hero = _place(width, height, margin, margin, hero_w, hero_h)
-    cell_w = _snap((width - 2 * margin - gutter) / 2)
-    cell_h = _snap((height - hero[1] - hero[3] - gutter - margin) / 2) if hero else 0
-    cells = [hero]
-    top = (hero[1] + hero[3] + gutter) if hero else margin
-    for row in range(2):
-        for col in range(2):
-            cells.append(
-                _place(width, height, margin + col * (cell_w + gutter), top + row * (cell_h + gutter), cell_w, cell_h)
-            )
-    return _keep(width, height, cells, 0.40)
-
-
-def _shapes_for(kind: str, count: int) -> tuple[str, ...]:
-    if kind == "capsules":
-        return tuple(["rect"] + ["capsule"] * (count - 1))
-    if kind == "formal":
-        return ("arch", "arch", "rect")[:count]
-    if kind == "stack":
-        shapes = ["rect"] * count
-        if count:
-            shapes[0] = "arch"
-        return tuple(shapes)
-    return tuple(["rect"] * count)
-
-
-def _variants(width: int, height: int, kind: str) -> list[tuple[tuple, tuple[str, ...]]]:
-    found: list[tuple[tuple, tuple[str, ...]]] = []
-    seen: set[tuple] = set()
-    landscape = width > height
-    margins = range(48, 420, 16) if kind != "panel" else range(48, 280, 16)
-    for margin in margins:
-        if landscape:
-            builders = {
-                "hero": lambda m=margin: _fold_hero(width, height, 0.40, m),
-                "panel": lambda m=margin: _panel(width, height, m),
-                "capsules": lambda m=margin: _capsules(width, height, 4, m),
-                "formal": lambda m=margin: _formal(width, height, m),
-                "stack": lambda m=margin: _stack_and_portrait(width, height, m),
-                "paper": lambda m=margin: _open_paper(width, height, m),
-                "paired": lambda m=margin: _paired_pages(width, height, m, 2),
-            }
+def _hero_band(
+    width: int,
+    height: int,
+    aspect: float,
+    margin: int,
+    at_end: bool,
+) -> tuple[tuple[int, int, int, int], tuple[int, int, int, int], tuple[int, int, int, int]] | None:
+    """A fold-crossing photograph plus one support frame on each page."""
+    margin = _snap(margin)
+    gutter = 64
+    if width >= height:
+        span = width - 2 * margin
+        support = _snap(max(height * 0.34, _min_side(width, height) + 80))
+        hero_h = _snap(height - support - gutter - margin - _snap(margin * 0.6))
+        hero_w = _snap(min(span, hero_h * aspect))
+        hero_h = _snap(hero_w / aspect)
+        if hero_h < _min_side(width, height):
+            return None
+        hero_x = _snap((width - hero_w) / 2)
+        if at_end:
+            hero_y = _snap(height - margin - hero_h)
+            support_y = margin
+            support_h = _snap(hero_y - gutter - support_y)
         else:
-            builders = {
-                "formal": lambda m=margin: _portrait_formal(width, height, m),
-                "hero": lambda m=margin: _portrait_bleed(width, height, m),
-                "paired": lambda m=margin: _portrait_paired(width, height, m),
-            }
-        if kind not in builders:
-            continue
-        rects = builders[kind]()
-        if rects is None or rects in seen:
-            continue
-        seen.add(rects)
-        found.append((rects, _shapes_for(kind if landscape else "formal", len(rects))))
-    return found
+            hero_y = margin
+            support_y = _snap(hero_y + hero_h + gutter)
+            support_h = _snap(height - margin - support_y)
+        hero = (hero_x, hero_y, hero_w, hero_h)
+        if not _crosses(hero, width, height) or support_h < _min_side(width, height):
+            return None
+        left, right = _pages(width, height, margin, 48, 0)
+        left_box = (left[0], support_y, left[2], support_h)
+        right_box = (right[0], support_y, right[2], support_h)
+        return hero, left_box, right_box
+    span = height - 2 * margin
+    support = _snap(max(width * 0.30, _min_side(width, height) + 40))
+    hero_w = _snap(width - 2 * margin)
+    hero_h = _snap(min(span * 0.42, hero_w / aspect))
+    hero_w = _snap(min(width - 2 * margin, hero_h * aspect))
+    hero_h = _snap(hero_w / aspect)
+    hero_x = _snap((width - hero_w) / 2)
+    if at_end:
+        hero_y = _snap(height - margin - hero_h)
+    else:
+        hero_y = _snap((height - hero_h) / 2)
+    hero = (hero_x, hero_y, hero_w, hero_h)
+    if not _crosses(hero, width, height):
+        return None
+    upper, lower = _pages(width, height, margin, 48, margin)
+    # Keep the supports in the part of each half the hero does not cover.
+    upper_box = (upper[0], upper[1], upper[2], max(0, hero[1] - gutter - upper[1]))
+    lower_y = hero[1] + hero[3] + gutter
+    lower_box = (lower[0], lower_y, lower[2], max(0, lower[1] + lower[3] - lower_y))
+    if upper_box[3] < _min_side(width, height) or lower_box[3] < _min_side(width, height):
+        return None
+    return hero, upper_box, lower_box
 
 
-def _pad(found: list[tuple[tuple, tuple[str, ...]]], width: int, height: int, limit: int) -> list:
-    if not found:
-        return []
-    if len(found) >= limit:
-        return found[:limit]
-    seen = {item[0] for item in found}
-    padded = list(found)
-    seeds = list(found)
-    for dy in range(0, 36):
-        for dx in range(0, 24):
-            if dx == 0 and dy == 0:
-                continue
-            for rects, shapes in seeds:
-                nudged = []
-                fits = True
-                for x, y, w, h in rects:
-                    nx, ny = x + dx * _GRID, y + dy * _GRID
-                    if nx + w > width - 8 or ny + h > height - 8 or nx < 0 or ny < 0:
-                        fits = False
-                        break
-                    nudged.append((nx, ny, w, h))
-                key = tuple(nudged)
-                if fits and key not in seen:
-                    seen.add(key)
-                    padded.append((key, shapes))
-            if len(padded) >= limit:
-                return padded
-    cycle = 0
-    while len(padded) < limit and cycle < limit * 3:
-        cycle += 1
-        rects, shapes = seeds[cycle % len(seeds)]
-        nudged = []
-        shrink = (cycle % 20) * _GRID
-        for index, (x, y, w, h) in enumerate(rects):
-            if index == len(rects) - 1:
-                w = max(480, w - shrink)
-                x = min(x, max(0, width - w - _GRID))
-            nudged.append((max(0, x), y, w, h))
-        key = tuple(nudged)
-        if key not in seen:
-            seen.add(key)
-            padded.append((key, shapes))
-    return padded
+def _compose(name: str, width: int, height: int, event: str, margin: int, shrink: float, flip: bool):
+    margin = max(48, _snap(margin))
+    gutter = 64
+    title = 200 if width >= height else 160
+    portrait_shape = "arch"
+    wide = _WIDE
+    hero_aspect = _HERO[event]
+    left, right = _pages(width, height, margin, 56, title if name != "bleed_panel" else margin)
+    if shrink:
+        left, right = _shrink(left, shrink), _shrink(right, shrink)
+
+    def pack(items: list[tuple[tuple[int, int, int, int] | None, str]]):
+        if any(rect is None for rect, _shape in items):
+            return None
+        rects = [rect for rect, _shape in items if rect is not None]
+        shapes = tuple(shape for _rect, shape in items)
+        if not _valid(rects, width, height):
+            return None
+        return tuple(rects), shapes
+
+    if name == "twin_arch":
+        # One framed portrait and one wide photograph. A second portrait slot
+        # cannot be filled when the event has only one distinct person frame.
+        align = "top" if flip else "center"
+        wide_box, arch_box = (left, right) if flip else (right, left)
+        return pack([
+            (_frame(arch_box, _PORTRAIT, "center", align), portrait_shape),
+            (_frame(wide_box, wide, "center", align), "rect"),
+        ])
+
+    if name == "twin_wide":
+        align = "bottom" if flip else "center"
+        return pack([
+            (_frame(left, wide, "center", align), "rect"),
+            (_frame(right, wide, "center", align), "rect"),
+        ])
+
+    if name == "weighted_arches":
+        primary, stack = (right, left) if flip else (left, right)
+        parts = _split(stack, 2, gutter)
+        if not parts:
+            return None
+        return pack([
+            (_frame(primary, _PORTRAIT), portrait_shape),
+            (_frame(parts[0], wide), "rect"),
+            (_frame(parts[1], wide), "rect"),
+        ])
+
+    if name in {"formal_stack", "formal_page"}:
+        def page_stack(box, swap: bool):
+            x, y, w, h = box
+            land_h = _snap(min(w / wide, h * 0.46))
+            if land_h < _min_side(width, height):
+                return None
+            port_h = _snap(h - land_h - gutter)
+            if port_h < _min_side(width, height):
+                return None
+            if swap:
+                upper = (x, y, w, land_h)
+                lower = (x, y + land_h + gutter, w, port_h)
+                return [
+                    (_frame(upper, wide), "rect"),
+                    (_frame(lower, _PORTRAIT), portrait_shape),
+                ]
+            upper = (x, y, w, port_h)
+            lower = (x, y + port_h + gutter, w, land_h)
+            return [
+                (_frame(upper, _PORTRAIT), portrait_shape),
+                (_frame(lower, wide), "rect"),
+            ]
+
+        left_items = page_stack(left, flip)
+        right_items = page_stack(right, flip)
+        if not left_items or not right_items:
+            return None
+        # One portrait frame only. The facing page is a single wide photograph.
+        portrait_item = left_items[0] if not flip else left_items[-1]
+        return pack([portrait_item, left_items[1] if portrait_item is left_items[0] else left_items[0], (_frame(right, wide), "rect")])
+
+    if name == "fold_band":
+        band = _hero_band(width, height, hero_aspect, margin, flip)
+        if band is None:
+            return None
+        hero, box_a, box_b = band
+        return pack([
+            (_frame(box_a, _PORTRAIT), portrait_shape),
+            (_frame(box_b, wide), "rect"),
+            (hero, "rect"),
+        ])
+
+    if name in {"fold_hero", "hero_bottom", "hero_arches"}:
+        band = _hero_band(width, height, hero_aspect if name != "hero_arches" else wide, margin, name == "hero_bottom" or flip)
+        if band is None:
+            return None
+        hero, box_a, box_b = band
+        if name == "hero_arches":
+            return pack([
+                (hero, "rect"),
+                (_frame(box_a, _PORTRAIT), portrait_shape),
+                (_frame(box_b, wide), "rect"),
+            ])
+        # One support stays portrait-shaped so the spread is not three crops
+        # of the same two wide photographs.
+        return pack([
+            (hero, "rect"),
+            (_frame(box_a, wide), "rect"),
+            (_frame(box_b, _PORTRAIT), "rect"),
+        ])
+
+    if name in {"bleed_panel", "paired", "paired_flip"}:
+        panel_side = "second" if (name == "paired_flip" or (name == "bleed_panel" and flip)) else "first"
+        panel_box, stack_box = (right, left) if panel_side == "second" else (left, right)
+        parts = _split(stack_box, 2, gutter)
+        if not parts:
+            return None
+        panel_shape = "rect" if name == "bleed_panel" else portrait_shape
+        align = "left" if panel_box[0] <= right[0] and width >= height else "center"
+        if width < height:
+            align = "top" if panel_box[1] <= right[1] else "center"
+        return pack([
+            (_frame(panel_box, _PORTRAIT, align, "center" if width >= height else align), panel_shape),
+            (_frame(parts[0], wide), "rect"),
+            (_frame(parts[1], wide), "rect"),
+        ])
+
+    if name == "trio_wide":
+        panel_box, stack_box = (right, left) if flip else (left, right)
+        parts = _split(stack_box, 2, gutter)
+        if not parts:
+            return None
+        return pack([
+            (_frame(panel_box, wide, "left" if not flip else "right", "center"), "rect"),
+            (_frame(parts[0], wide), "rect"),
+            (_frame(parts[1], _PORTRAIT), "rect"),
+        ])
+
+    if name in {"capsules", "arch_capsules"}:
+        count = 2
+        host, column = (right, left) if flip and name == "arch_capsules" else (left, right)
+        parts = _split(column, count, 48)
+        if not parts:
+            return None
+        items = [(_frame(host, _PORTRAIT), portrait_shape if name == "arch_capsules" else "rect")]
+        for part in parts:
+            made = _frame(part, wide, "right" if width >= height else "center", "center")
+            items.append((made, "capsule"))
+        return pack(items)
+
+    return None
+
+
+def _attempt(look: str, width: int, height: int, event: str, event_i: int, variant: int, attempt: int):
+    recipes = {"traditional": _TRADITIONAL, "candid": _CANDID, "traditional_candid": _MIXED}[look]
+    recipe = recipes[(variant + attempt) % len(recipes)]
+    step = (variant // len(recipes) + attempt // len(recipes)) % 10
+    margin = 64 + (step % 5) * 32 + event_i * 16 + (16 if look == "candid" else 0)
+    if look == "traditional_candid":
+        margin += 16
+    shrink = 0.08 if step >= 5 else 0.0
+    flip = (step + attempt) % 2 == 1
+    margin += (attempt % 7) * 16
+    return _compose(recipe, width, height, event, margin, shrink, flip)
+
+
+def _stamp(rects: tuple, width: int, height: int, token: int):
+    """Pull a few grid steps off each frame so two ceremonies cannot share a geometry.
+
+    The aspect stays inside the photograph band. A frame that did not cross the
+    fold is not pushed onto it.
+    """
+    cut = (token % 17) * _GRID
+    dx = ((token // 17) % 8) * _GRID
+    dy = ((token // 136) % 5) * _GRID
+    side = _min_side(width, height)
+    moved = []
+    for index, (x, y, w, h) in enumerate(rects):
+        aspect = w / h
+        shrink = cut if index == 0 else cut // 2
+        if w >= h:
+            width_2 = w - shrink
+            height_2 = _snap(width_2 / aspect)
+        else:
+            height_2 = h - shrink
+            width_2 = _snap(height_2 * aspect)
+        if width_2 < side or height_2 < side or abs(width_2 / max(height_2, 1) - aspect) > 0.08:
+            width_2, height_2 = w, h
+        nx = _snap(min(max(0, x + (dx if index % 2 == 0 else 0)), width - width_2))
+        ny = _snap(min(max(0, y + (dy if index % 2 == 1 else 0)), height - height_2))
+        trial = (nx, ny, width_2, height_2)
+        if _crosses(trial, width, height) and not _crosses((x, y, w, h), width, height):
+            nx = x
+            trial = (nx, ny, width_2, height_2)
+        if nx < 0 or ny < 0 or nx + width_2 > width or ny + height_2 > height:
+            return None
+        moved.append(trial)
+    if not _valid(moved, width, height):
+        return None
+    return tuple(moved)
+
+
+def _build_family(width: int, height: int, look: str, seen: set[tuple]) -> list[tuple[tuple, tuple[str, ...]]]:
+    built: list[tuple[tuple, tuple[str, ...]]] = []
+    for event_i, event in enumerate(CONFIRMED_EVENTS):
+        for variant in range(50):
+            chosen = None
+            token = {"traditional": 0, "candid": 700, "traditional_candid": 1400}[look]
+            token += event_i * 50 + variant
+            for attempt in range(64):
+                made = _attempt(look, width, height, event, event_i, variant, attempt)
+                if made is None:
+                    continue
+                rects, shapes = made
+                stamped = _stamp(rects, width, height, token + attempt * 19)
+                if stamped is None or len(shapes) != len(stamped) or stamped in seen:
+                    continue
+                seen.add(stamped)
+                chosen = (stamped, shapes)
+                break
+            if chosen is None:
+                raise RuntimeError(
+                    f"No both-page sheet for {look} {event} {width}x{height} variant {variant + 1}"
+                )
+            built.append(chosen)
+    return built
 
 
 @lru_cache(maxsize=8)
 def styled_catalog(width: int, height: int) -> tuple[tuple[tuple, tuple[str, ...]], ...]:
     """1,950 sheets: 650 traditional, 650 candid, 650 traditional + candid."""
-    landscape = width > height
-    if landscape:
-        traditional = _variants(width, height, "formal") + _variants(width, height, "stack") + _variants(width, height, "paper")
-        candid = _variants(width, height, "hero") + _variants(width, height, "panel") + _variants(width, height, "capsules")
-        mixed = _variants(width, height, "paired")
-    else:
-        traditional = _variants(width, height, "formal")
-        candid = _variants(width, height, "hero")
-        mixed = _variants(width, height, "paired")
-    def _fill(primary: list, backup: list) -> list:
-        return primary or backup
-
-    traditional = _fill(traditional, mixed or candid)
-    candid = _fill(candid, traditional)
-    mixed = _fill(mixed, candid)
-    families = (
-        _pad(traditional, width, height, 650),
-        _pad(candid, width, height, 650),
-        _pad(mixed, width, height, 650),
-    )
-    ordered: list[tuple[tuple, tuple[str, ...]]] = []
     seen: set[tuple] = set()
-    for family in families:
-        if len(family) < 20:
-            raise RuntimeError(f"Architecture family for {width}x{height} produced only {len(family)}")
-        for rects, shapes in family:
-            candidate = rects
-            bump = 0
-            while candidate in seen and bump < 30:
-                bump += 1
-                shifted = []
-                fits = True
-                for x, y, w, h in rects:
-                    nx = x + bump * _GRID
-                    if nx + w > width - 8:
-                        fits = False
-                        break
-                    shifted.append((nx, y, w, h))
-                candidate = tuple(shifted) if fits else rects
-            if candidate in seen:
-                continue
-            seen.add(candidate)
-            ordered.append((candidate, shapes))
-            if len(ordered) >= 1950:
-                return tuple(ordered[:1950])
-    if ordered and len(ordered) < 1950:
-        seed_rects, seed_shapes = ordered[0]
-        step = 0
-        while len(ordered) < 1950 and step < 8000:
-            step += 1
-            shrink_w = (step % 24) * _GRID
-            shrink_h = ((step // 24) % 16) * _GRID
-            nudge = ((step // 384) % 10) * _GRID
-            shifted = []
-            fits = True
-            for index, (x, y, w, h) in enumerate(seed_rects):
-                nw = max(480, w - shrink_w)
-                nh = max(480, h - shrink_h)
-                nx = x + (nudge if index == 0 else 0)
-                if nx + nw > width - 8 or y + nh > height - 8:
-                    fits = False
-                    break
-                shifted.append((nx, y, nw, nh))
-            key = tuple(shifted)
-            if fits and key not in seen:
-                seen.add(key)
-                ordered.append((key, seed_shapes))
-    if len(ordered) < 1950:
+    ordered: list[tuple[tuple, tuple[str, ...]]] = []
+    for look in ("traditional", "candid", "traditional_candid"):
+        family = _build_family(width, height, look, seen)
+        if len(family) != 650:
+            raise RuntimeError(f"{look} produced {len(family)} sheets for {width}x{height}")
+        ordered.extend(family)
+    if len(ordered) != 1950:
         raise RuntimeError(f"Only {len(ordered)} architectural sheets for {width}x{height}")
     return tuple(ordered)

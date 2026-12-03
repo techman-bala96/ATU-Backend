@@ -262,6 +262,30 @@ def _metadata(
     }
 
 
+def _matching_still(event_key: str, subjects: tuple[str, ...], rect, shape: str, used: set[str], fold, holes):
+    """A zero-face still whose detected tags include every required subject."""
+    from app.template_library.cast import _fit_shape, _pool
+    from app.template_library.subject_tags import covers
+
+    slot_aspect = rect[2] / max(1, rect[3])
+    fitting = []
+    for candidate in _pool():
+        if event_key not in candidate["events"] or candidate["id"] in used:
+            continue
+        if candidate["faces"] or candidate["spec"].category not in {"detail", "ritual_item", "building"}:
+            continue
+        if not covers(candidate["id"], subjects):
+            continue
+        if _fit_shape(candidate, rect, 0, fold, holes or None, shape) is None:
+            continue
+        image_aspect = candidate["image"].width / max(1, candidate["image"].height)
+        fitting.append((abs(image_aspect - slot_aspect), candidate))
+    if not fitting:
+        return None
+    fitting.sort(key=lambda item: item[0])
+    return fitting[0][1]
+
+
 def build_spread(
     event_key: str,
     look: str,
@@ -287,6 +311,7 @@ def build_spread(
         pixels = frames_to_pixels(frames, width, height)
     slots: list[SpreadSlot] = []
     used_names: set[str] = set()
+    used_photos: set[str] = set()
     for order, ((x, y, w, h, _kind), photo) in enumerate(zip(pixels, cast)):
         scene_key = photo["scenes"][event_key]
         scene = next(item for item in pack.scenes if item.key == scene_key)
@@ -321,6 +346,38 @@ def build_spread(
         metadata["content_type"] = content_for(photo["spec"].category, len(photo["faces"]))
         if chapter.content_type != metadata["content_type"]:
             metadata["chapter_label"] = chapter.label
+        subjects = tuple(chapter.subjects)
+        if subjects:
+            from app.template_library.subject_tags import covers, detected_tags
+
+            metadata["required_subjects"] = list(subjects)
+            fold_ratio = (width / 2 - x) / w if orientation == "landscape" and x < width / 2 < x + w else None
+            kept = _matching_still(
+                event_key,
+                subjects,
+                (x, y, w, h),
+                photo.get("shape") or "rect",
+                used_photos,
+                fold_ratio,
+                None,
+            )
+            if kept is None and not photo["faces"] and covers(photo["id"], subjects) and photo["id"] not in used_photos:
+                kept = photo
+            if kept is None:
+                # Do not keep a near-subject photograph. The frame stays empty.
+                metadata["needs_photo"] = list(subjects)
+                metadata["preview_photo"] = None
+                metadata["subject_match"] = "fail"
+                metadata["rejected_asset"] = photo["id"]
+                metadata["detected_subjects"] = list(detected_tags(photo["id"]))
+            else:
+                photo = kept
+                metadata["preview_photo"] = photo["id"]
+                metadata["subject_match"] = "pass"
+                metadata["detected_subjects"] = list(detected_tags(photo["id"]))
+                used_photos.add(photo["id"])
+        else:
+            used_photos.add(photo["id"])
         fold = width / 2 if orientation == "landscape" else None
         crosses = bool(fold is not None and x < fold < x + w)
         metadata["crosses_gutter"] = crosses
