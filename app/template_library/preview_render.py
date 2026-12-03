@@ -275,8 +275,6 @@ def render_filled_preview(template: SpreadTemplate, *, longest: int = 1400) -> b
     if template.look == "candid":
         paper = tuple(min(255, channel + 3) for channel in paper)
     page = Image.new("RGB", (width, height), paper)
-    draw = ImageDraw.Draw(page)
-    from PIL import ImageFont
 
     for placed in plan_spread(template):
         slot = placed["slot"]
@@ -309,33 +307,6 @@ def render_filled_preview(template: SpreadTemplate, *, longest: int = 1400) -> b
             )
         tile.putalpha(alpha)
         page.paste(tile, (x, y), tile)
-    title = template.event_type.upper()
-    running = template.look.replace("_", " ").upper()
-    try:
-        title_font = ImageFont.truetype(_SERIF, max(14, int(height * 0.028)))
-        small_font = ImageFont.truetype(_SERIF, max(10, int(height * 0.016)))
-    except OSError:
-        title_font = small_font = ImageFont.load_default()
-    top_gap = min((int(slot.y * scale) for slot in template.slots), default=0)
-    if top_gap > title_font.size + 8 and title:
-        tracking = max(1.0, width * 0.004)
-        text_w = sum(title_font.getlength(ch) + tracking for ch in title) - tracking
-        _tracked(draw, (max(8, int((width - text_w) / 2)), max(6, int(top_gap * 0.28))), title, title_font, _INK, tracking)
-        rule_w = min(width * 0.12, text_w * 0.45)
-        rule_y = max(6, int(top_gap * 0.28)) + title_font.size + 4
-        draw.line(((width - rule_w) / 2, rule_y, (width + rule_w) / 2, rule_y), fill=_GOLD, width=1)
-    bottom_gap = height - max((int((slot.y + slot.h) * scale) for slot in template.slots), default=height)
-    if bottom_gap > small_font.size + 6:
-        tracking = max(0.8, width * 0.003)
-        text_w = sum(small_font.getlength(ch) + tracking for ch in running) - tracking
-        _tracked(
-            draw,
-            (max(8, int((width - text_w) / 2)), height - bottom_gap + max(4, int(bottom_gap * 0.25))),
-            running,
-            small_font,
-            _INK,
-            tracking,
-        )
     buffer = BytesIO()
     page.save(buffer, format="JPEG", quality=86, optimize=True)
     return buffer.getvalue()

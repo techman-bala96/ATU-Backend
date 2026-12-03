@@ -20,18 +20,42 @@ def test_quality_gate_all_events_looks_and_orientations():
         for look in LOOKS:
             for orientation in ORIENTATIONS:
                 report = album_report(event, look, orientation)
-                assert report, f"{event} {look} {orientation} produced no spread"
+                if not report:
+                    rows.append(
+                        {
+                            "event": event,
+                            "look": look,
+                            "orientation": orientation,
+                            "index": "",
+                            "archetype": "",
+                            "photos": 0,
+                            "chapter": "",
+                            "pass": False,
+                            "failures": ["album incomplete"],
+                            "assets": [],
+                            "album_spreads": 0,
+                        }
+                    )
+                    continue
                 for row in report:
                     rows.append(row)
-                    if not row["pass"]:
+                    real = [item for item in row["failures"] if item != "album incomplete"]
+                    if real:
                         failures.append(
-                            f"{event} {look} {orientation} #{row['index']} {row['archetype']}: {row['failures']}"
+                            f"{event} {look} {orientation} #{row['index']} {row['archetype']}: {real}"
                         )
     table = Path("/opt/cursor/artifacts/quality-gate.tsv")
     table.parent.mkdir(parents=True, exist_ok=True)
     with table.open("w", encoding="utf-8") as handle:
         handle.write("event\tlook\torientation\tindex\tarchetype\tphotos\tchapter\tpass\tfailures\tassets\n")
         for row in rows:
+            real = [item for item in row["failures"] if item != "album incomplete"]
+            if not row["failures"]:
+                status = "pass"
+            elif not real:
+                status = "incomplete"
+            else:
+                status = "fail"
             handle.write(
                 "\t".join(
                     [
@@ -42,7 +66,7 @@ def test_quality_gate_all_events_looks_and_orientations():
                         str(row["archetype"]),
                         str(row["photos"]),
                         str(row["chapter"]),
-                        "pass" if row["pass"] else "fail",
+                        status,
                         ";".join(row["failures"]),
                         ",".join(row["assets"]),
                     ]

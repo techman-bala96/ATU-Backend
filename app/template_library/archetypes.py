@@ -151,10 +151,191 @@ def _box(box):
     return (x, y, w, h)
 
 
+def _columns(width: int, height: int, count: int, *, bleed: bool):
+    """Equal slices. Portrait sheets split into rows so the frames stay usable."""
+    margin = 0 if bleed else SAFE
+    gap = 48 if bleed else GUTTER
+    if width >= height:
+        inner = width - 2 * margin - gap * (count - 1)
+        step = int(inner / count)
+        if step < 480:
+            return None
+        y = 0 if bleed else margin
+        h = height if bleed else height - 2 * margin
+        rects = []
+        for index in range(count):
+            x = margin + index * (step + gap)
+            w = step if index < count - 1 else (width - margin) - x
+            if w < 480 or h < 480:
+                return None
+            rects.append((x, y, w, h))
+        return tuple(rects)
+    inner = height - 2 * margin - gap * (count - 1)
+    step = int(inner / count)
+    if step < 480:
+        return None
+    x = 0 if bleed else margin
+    w = width if bleed else width - 2 * margin
+    rects = []
+    for index in range(count):
+        y = margin + index * (step + gap)
+        h = step if index < count - 1 else (height - margin) - y
+        if w < 480 or h < 480:
+            return None
+        rects.append((x, y, w, h))
+    return tuple(rects)
+
+
+def _feature_frames(width: int, height: int):
+    """A wide group on the left, crossing the fold, and two companions in the remainder.
+
+    The hero is about 1.6:1. A narrower frame slices the person on the far edge
+    of a ritual group. The fold sits off center so it does not land on a face.
+    """
+    if width >= height:
+        hero_w = int(width * 0.72)
+        hero_h = min(int(hero_w / 1.60), height - 2 * SAFE)
+        if hero_w < 800 or hero_h < 640:
+            return None
+        hero = (SAFE, int((height - hero_h) / 2), hero_w - SAFE, hero_h)
+        x = hero[0] + hero[2] + GUTTER
+        comp_w = width - x - SAFE
+        comp_h = int((height - 2 * SAFE - GUTTER) / 2)
+        if comp_w < 480 or comp_h < 480:
+            return None
+        top = (x, SAFE, comp_w, comp_h)
+        bottom = (x, SAFE + comp_h + GUTTER, comp_w, height - (SAFE + comp_h + GUTTER) - SAFE)
+        return (hero, top, bottom)
+    left, right = _pages(width, height, SAFE)
+    parts = _split(right, 2)
+    if not parts:
+        return None
+    frames = (_box(left), _box(parts[0]), _box(parts[1]))
+    if any(frame is None for frame in frames):
+        return None
+    return frames
+
+
+def _hero_companion_frames(width: int, height: int):
+    """A candid hero that runs off the outer edge and crosses the fold, plus one companion."""
+    if width >= height:
+        bleed_w = int(width * 0.66) // _GRID * _GRID
+        hero = (0, 0, bleed_w, height)
+        x = bleed_w + GUTTER
+        comp = (x, SAFE, width - x - SAFE, height - 2 * SAFE)
+    else:
+        bleed_h = int(height * 0.66) // _GRID * _GRID
+        hero = (0, 0, width, bleed_h)
+        y = bleed_h + GUTTER
+        comp = (SAFE, y, width - 2 * SAFE, height - y - SAFE)
+    if comp[2] < 480 or comp[3] < 480 or not _crosses(hero, width, height):
+        return None
+    return (hero, comp)
+
+
+def spread_frames(kind: str, width: int, height: int, count: int = 0):
+    """The frames a named archetype actually draws.
+
+    full_bleed sits on the trim, inset only by the 3 mm lab margin.
+    fold_span is one photograph that runs off the sheet and crosses the fold.
+    A pair, strip, or companion always has every frame. Title cards are not a spread.
+    """
+    if kind in {"title", "hero_quiet", "panorama"}:
+        return None
+    if kind == "full_bleed":
+        rect = (BLEED, BLEED, width - 2 * BLEED, height - 2 * BLEED)
+        return "full_bleed", (rect,), ("rect",)
+    if kind == "fold_span":
+        return "fold_span", ((0, 0, width, height),), ("rect",)
+    if kind in {"pair", "mixed_pair"}:
+        pages = _page_pair(width, height)
+        if pages is None:
+            return None
+        shapes = ("arch", "rect") if kind == "mixed_pair" else ("arch", "arch")
+        return kind, pages, shapes
+    if kind == "hero_companion":
+        frames = _hero_companion_frames(width, height)
+        if frames is None:
+            return None
+        return kind, frames, ("rect", "rect")
+    if kind in {"feature", "mixed_feature"}:
+        frames = _feature_frames(width, height)
+        if frames is None:
+            return None
+        shapes = ("arch", "rect", "rect")
+        return kind, frames, shapes
+    if kind == "compound":
+        frames = _columns(width, height, 3, bleed=False)
+        if frames is None:
+            return None
+        return kind, frames, ("rect", "rect", "rect")
+    if kind == "strip":
+        frames = _columns(width, height, 3, bleed=True)
+        if frames is None:
+            return None
+        return kind, frames, ("rect", "rect", "rect")
+    if kind == "capsule":
+        frames = _columns(width, height, 3, bleed=True)
+        if frames is None:
+            return None
+        return kind, frames, ("rect", "capsule", "capsule")
+    if kind == "documentary":
+        n = 4 if count >= 4 else 3
+        if n == 4 and width >= height:
+            margin = 0
+            gap = 48
+            col = (width - gap) // 2
+            row = (height - gap) // 2
+            frames = (
+                (0, 0, col, row),
+                (col + gap, 0, width - col - gap, row),
+                (0, row + gap, col, height - row - gap),
+                (col + gap, row + gap, width - col - gap, height - row - gap),
+            )
+            return kind, frames, ("rect",) * 4
+        frames = _columns(width, height, 3, bleed=True)
+        if frames is None:
+            return None
+        return kind, frames, ("rect",) * 3
+    return None
+
+
+def _page_pair(width: int, height: int):
+    """Two equal portrait frames, one on each page, centered. Aspect 0.78 keeps a standing figure."""
+    margin = SAFE
+    aspect = 0.78
+    if width >= height:
+        mid = width / 2
+        h = height - 2 * margin
+        w = min(int(h * aspect), int(mid - margin - GUTTER))
+        if w < 640 or h < 640:
+            return None
+        y = margin
+        left_x = int((mid - w) / 2)
+        right_x = int(mid + (mid - w) / 2)
+        return ((left_x, y, w, h), (right_x, y, w, h))
+    mid = height / 2
+    w = width - 2 * margin
+    h = min(int(w / aspect), int(mid - margin - GUTTER))
+    # A half-page on a portrait sheet is wide, so the frame is a portrait centered in that half.
+    frame_w = min(w, int(h * aspect))
+    if frame_w < 640 or h < 640:
+        return None
+    x = int((width - frame_w) / 2)
+    top_y = int((mid - h) / 2)
+    bot_y = int(mid + (mid - h) / 2)
+    return ((x, top_y, frame_w, h), (x, bot_y, frame_w, h))
+
+
 def geometry(width: int, height: int, kind: str, count: int, margin: int, aspect: float):
     """Return (rects, shapes) for one archetype, or None."""
+    if kind in {"title", "hero_quiet", "panorama"}:
+        return None
+    named = spread_frames(kind, width, height, count)
+    if named is not None:
+        return named[1], named[2]
     margin = _snap(margin)
-    if count <= 1 or kind in {"full_bleed", "fold_span", "panorama", "title", "hero_quiet"}:
+    if count <= 1 or kind in {"full_bleed", "fold_span"}:
         mode = {
             "full_bleed": "even",
             "fold_span": "bleed_tb",
@@ -213,9 +394,9 @@ def geometry(width: int, height: int, kind: str, count: int, margin: int, aspect
 
 # Look palettes. The same index does not pick the same skeleton.
 _PALETTE = {
-    "traditional": ("full_bleed", "pair", "feature", "title", "compound"),
+    "traditional": ("full_bleed", "pair", "feature", "compound"),
     "candid": ("fold_span", "hero_companion", "strip", "documentary", "capsule"),
-    "traditional_candid": ("title", "mixed_pair", "mixed_feature", "capsule"),
+    "traditional_candid": ("mixed_pair", "mixed_feature", "capsule", "full_bleed"),
 }
 
 
@@ -241,21 +422,16 @@ def plan_archetype(look: str, index: int, chapter_kind: str, party: bool, capaci
     kind = palette[(index - 1) % len(palette)]
     # Quiet chapters stay at one or two. Party chapters may go denser.
     if chapter_kind in {"building", "decor", "ritual_item"}:
-        quiet = {
-            "traditional": ("full_bleed", "title"),
-            "candid": ("fold_span", "panorama"),
-            "traditional_candid": ("title", "hero_quiet"),
-        }[look]
-        kind = quiet[index % 2]
-        return kind, 1 if capacity >= 1 else 1
+        kind = {"traditional": "full_bleed", "candid": "fold_span", "traditional_candid": "mixed_pair"}[look]
+        return kind, 1 if kind != "mixed_pair" else min(2, max(1, capacity))
     count = _desired_count(kind, chapter_kind, party)
     # Alternate a quieter spread after a dense one.
     if index % 2 == 0 and count > 2 and not party:
         count = 2
         kind = {"traditional": "pair", "candid": "hero_companion", "traditional_candid": "mixed_pair"}[look]
     count = max(1, min(count, capacity))
-    if count == 1 and kind not in {"full_bleed", "fold_span", "title"}:
-        kind = {"traditional": "full_bleed", "candid": "fold_span", "traditional_candid": "title"}[look]
+    if count == 1 and kind not in {"full_bleed", "fold_span"}:
+        kind = {"traditional": "full_bleed", "candid": "fold_span", "traditional_candid": "mixed_pair"}[look]
     elif count == 2 and kind in {"feature", "strip", "documentary", "capsule", "compound", "mixed_feature"}:
         kind = {"traditional": "pair", "candid": "hero_companion", "traditional_candid": "mixed_pair"}[look]
     return kind, count

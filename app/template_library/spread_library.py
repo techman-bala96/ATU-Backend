@@ -341,9 +341,18 @@ def build_spread(
             metadata["chapter"] = photo["chapter_key"]
             metadata["chapter_label"] = photo.get("chapter_label") or photo["chapter_key"]
             metadata["content_type"] = chapter_obj.content_type if chapter_obj else photo["spec"].category
-            subjects = tuple(photo.get("required_subjects") or (chapter_obj.subjects if chapter_obj else ()))
+            from app.template_library.subject_tags import covers, detected_tags
+
+            subjects = tuple(photo.get("required_subjects") or ())
+            if (
+                not subjects
+                and chapter_obj
+                and chapter_obj.subjects
+                and not photo["faces"]
+                and covers(photo["id"], chapter_obj.subjects)
+            ):
+                subjects = chapter_obj.subjects
             if subjects:
-                from app.template_library.subject_tags import covers, detected_tags
 
                 metadata["required_subjects"] = list(subjects)
                 metadata["detected_subjects"] = list(detected_tags(photo["id"]))
