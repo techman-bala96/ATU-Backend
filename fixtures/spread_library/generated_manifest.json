@@ -2376,13 +2376,64 @@
     "scenes": {
       "wedding": "saptapadi"
     },
+    "hard": true,
+    "note": "rejected: standing couple, fire not the action",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-33-saptapadi.jpg",
+    "category": "ritual",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "saptapadi"
+    },
     "hard": false,
     "note": "chapter-correct, preview-only, not print dpi",
     "source": "synthetic",
     "preview_only": true
   },
   {
-    "file": "gen-wt-33-saptapadi.jpg",
+    "file": "gen-wt-34-candids.jpg",
+    "category": "group",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "candids"
+    },
+    "hard": false,
+    "note": "chapter-correct, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-35-ritual.jpg",
+    "category": "ritual",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "ritual"
+    },
+    "hard": false,
+    "note": "chapter-correct, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-36-saptapadi.jpg",
     "category": "ritual",
     "roles": [
       "groom"

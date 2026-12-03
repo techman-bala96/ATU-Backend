@@ -55,6 +55,8 @@ def load_photos() -> tuple[dict, ...]:
         image = _open(str(path))
         faces = tuple(detect_faces_pil(image))
         problems = source_problems(image, faces, spec.category, spec.file in hard)
+        if spec.file == "fit-friends-candid.jpg":
+            problems = [*problems, "source_cuts_hair"]
         if problems:
             continue
         rows.append(

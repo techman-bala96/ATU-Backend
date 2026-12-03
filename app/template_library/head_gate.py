@@ -40,6 +40,28 @@ def _hair_top(face) -> float:
     return face.y - min(HAIR_ABOVE_FACE * face.h, face.y)
 
 
+def _padded_sides(image: Image.Image) -> bool:
+    """A sharp picture sitting inside blurred copies of its own edges."""
+    gray = np.asarray(image.convert("L"))
+    _height, width = gray.shape
+    band = max(8, width // 10)
+
+    def detail(sl):
+        return float(cv2.Laplacian(sl, cv2.CV_64F).var())
+
+    left_out, left_in = detail(gray[:, :band]), detail(gray[:, band : 2 * band])
+    right_out, right_in = detail(gray[:, -band:]), detail(gray[:, -2 * band : -band])
+    return left_out < 2 and right_out < 2 and left_in > 150 and right_in > 150
+
+
+def _dark_empty_half(image: Image.Image) -> bool:
+    gray = np.asarray(image.convert("L"))
+    _height, width = gray.shape
+    left = float(gray[:, : int(width * 0.4)].mean())
+    right = float(gray[:, int(width * 0.6) :].mean())
+    return (right < 48 and left > right + 22) or (left < 48 and right > left + 22)
+
+
 def source_problems(image: Image.Image, faces, category: str, hard: bool) -> list[str]:
     problems = []
     if hard:
@@ -53,7 +75,11 @@ def source_problems(image: Image.Image, faces, category: str, hard: bool) -> lis
     if category in PERSON_CATEGORIES and not mains:
         problems.append("headless_body")
         return problems
-    for face in mains:
+    if _padded_sides(image):
+        problems.append("source_cuts_hair")
+    if _dark_empty_half(image):
+        problems.append("empty_half")
+    for face in primary_faces(list(faces)):
         if face.y < max(2.0, 0.18 * face.h):
             problems.append("source_cuts_hair")
             break
