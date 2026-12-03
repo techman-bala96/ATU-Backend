@@ -342,7 +342,9 @@ def build_spread(
             )
             metadata["chapter"] = photo["chapter_key"]
             metadata["chapter_label"] = photo.get("chapter_label") or photo["chapter_key"]
-            metadata["content_type"] = chapter_obj.content_type if chapter_obj else photo["spec"].category
+            metadata["content_type"] = photo.get("content_type") or (
+                chapter_obj.content_type if chapter_obj else photo["spec"].category
+            )
             from app.template_library.subject_tags import covers, detected_tags
 
             subjects = tuple(photo.get("required_subjects") or ())

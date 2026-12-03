@@ -211,7 +211,7 @@ def plan_spread(template: SpreadTemplate, *, used_album: set[str] | None = None)
             crop = Crop(0, 0, photo["image"].width, photo["image"].height)
             used.add(photo["id"])
             hashes.append(photo["hash"])
-            placed.append({"photo": photo, "crop": crop, "slot": slot, "shape": "rect", "contain": True})
+            placed.append({"photo": photo, "crop": crop, "slot": slot, "shape": shape, "contain": True})
             continue
         crop = fit_in_mask(
             photo["image"].width,
@@ -294,8 +294,10 @@ def render_filled_preview(template: SpreadTemplate, *, longest: int = 1400) -> b
         y = int(slot.y * scale)
         w = max(1, int(slot.w * scale))
         h = max(1, int(slot.h * scale))
+        shape = placed.get("shape") or "rect"
         if placed.get("contain") or (slot.metadata or {}).get("contain"):
-            fit = min(1.0, (slot.w * 0.88) / photo.width, (slot.h * 0.88) / photo.height)
+            inset = 0.92 if shape == "circle" else 0.90
+            fit = min((slot.w * inset) / max(1, photo.width), (slot.h * inset) / max(1, photo.height))
             dw = max(1, int(photo.width * fit * scale))
             dh = max(1, int(photo.height * fit * scale))
             tile = photo.resize((dw, dh), Image.Resampling.LANCZOS)
@@ -304,7 +306,6 @@ def render_filled_preview(template: SpreadTemplate, *, longest: int = 1400) -> b
         tile = photo.crop((crop.x, crop.y, crop.x + crop.w, crop.y + crop.h)).resize(
             (w, h), Image.Resampling.LANCZOS
         ).convert("RGBA")
-        shape = placed.get("shape") or "rect"
         holes = (slot.metadata or {}).get("cutouts") or []
         aspect = slot.w / max(1, slot.h)
         alpha = Image.new("L", (w, h), 0)

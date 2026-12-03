@@ -217,14 +217,13 @@ def balanced(placed, width: int, height: int) -> bool:
     """
     first, second, empty = page_fractions(placed, width, height)
     name = placed[0].get("archetype") if placed else ""
+    if name == "circle_pair":
+        return empty <= 0.52 and first >= 0.35 and second >= 0.35
     if name == "full_bleed":
         limit = 0.08
     elif name == "fold_span":
         limit = 0.02
     else:
-        # A symmetric pair of standing portraits on a tall sheet leaves an even mat
-        # of about a third of the canvas. A boxed hero cannot hide here: full_bleed
-        # and fold_span are checked against the trim, not this cap.
         limit = 0.36
     if empty > limit:
         return False
@@ -375,7 +374,19 @@ def _seen_before(photo, used_ids: set[str], used_hashes: list[int], used_subject
     subject = photo.get("subject")
     if subject and subject in used_subjects:
         return True
-    return any(visually_same(photo["hash"], prev, threshold=12) for prev in used_hashes)
+    digest = photo.get("content_hash", photo["hash"])
+    return any(visually_same(digest, prev, threshold=14) for prev in used_hashes)
+
+
+def _is_round_object(photo) -> bool:
+    """A still whose frame is nearly square: trays, plates, bowls, lamps seen straight on."""
+    if photo["faces"]:
+        return False
+    width, height = photo["image"].size
+    if width < 32 or height < 32:
+        return False
+    aspect = width / height
+    return 0.82 <= aspect <= 1.22
 
 
 def _fold_ratio(rect, width: int, height: int):
@@ -436,7 +447,7 @@ def _compose_spread(
                     for item in chosen
                 ):
                     continue
-                if photo["id"] == "gen-object-bangle-tray.jpg":
+                if _is_round_object(photo):
                     continue
                 placed_rect = rect
                 if name in {"full_bleed", "fold_span"}:
@@ -467,7 +478,7 @@ def _compose_spread(
         photo, fitted_shape, placed_rect = pick
         role = _role(placed_rect, rects, 1, fold is not None)
         chosen.append({**photo, "shape": fitted_shape, "rect": placed_rect, "role": role})
-        hashes.append(photo["hash"])
+        hashes.append(photo.get("content_hash", photo["hash"]))
     chapter = _chapter_for(event, chosen)
     placed = []
     for item in chosen:
@@ -490,38 +501,117 @@ def _compose_spread(
     return tuple(placed)
 
 
-def _bangle_tray_spread(pool, used, used_hashes, used_subjects, width: int, height: int):
-    """One contain-fit of the whole tray. It is not a full-bleed and it is not optional."""
-    tray = next((photo for photo in pool if photo["id"] == "gen-object-bangle-tray.jpg"), None)
-    if tray is None or _seen_before(tray, used, used_hashes, used_subjects):
-        return None
-    image = tray["image"]
-    frame_w = int(round(image.width / 0.88))
-    frame_h = int(round(image.height / 0.88))
+def _circle_pair(event: str, look: str, obj, companion, width: int, height: int):
+    """A large circle for a round still, and the other page filled by a different photograph."""
+    from app.template_library.stories import STORIES
+    from app.template_library.subject_tags import covers, detected_tags
+
+    margin = 112
+    flip = look == "candid"
     if width >= height:
-        mid = width / 2
-        x = int(mid + max(0, (mid - frame_w) / 2))
-        y = int((height - frame_h) / 2)
+        mid = width // 2
+        page = (margin, margin, mid - margin - 48, height - 2 * margin)
+        diameter = int(min(mid - 2 * margin, height - 2 * margin) * 0.86)
+        circle = (mid + max(margin, (mid - diameter) // 2), (height - diameter) // 2, diameter, diameter)
+        if flip:
+            page = (mid + 48, margin, width - mid - margin - 48, height - 2 * margin)
+            circle = (max(margin, (mid - diameter) // 2), (height - diameter) // 2, diameter, diameter)
     else:
-        x = int((width - frame_w) / 2)
-        y = int(height * 0.58)
-    x = max(0, min(x, width - frame_w))
-    y = max(0, min(y, height - frame_h))
-    return (
-        {
-            **tray,
-            "shape": "rect",
-            "rect": (x, y, frame_w, frame_h),
-            "role": "detail",
-            "archetype": "contain",
-            "contain": True,
-            "chapter_key": "bangles",
-            "chapter_label": "Bangle tray",
-            "fill_score": 1.0,
-            "subject_gaps": (),
-            "required_subjects": ("bangles",),
-        },
-    )
+        mid = height // 2
+        page = (margin, margin, width - 2 * margin, mid - margin - 48)
+        diameter = int(min(width - 2 * margin, mid - 2 * margin) * 0.86)
+        circle = ((width - diameter) // 2, mid + max(margin, (mid - diameter) // 2), diameter, diameter)
+        if flip:
+            page = (margin, mid + 48, width - 2 * margin, height - mid - margin - 48)
+            circle = ((width - diameter) // 2, max(margin, (mid - diameter) // 2), diameter, diameter)
+    page_first = not flip
+    bx, by, bw, bh = page
+    image = companion["image"]
+    aspect = image.width / max(1, image.height)
+    if bw / max(1, bh) > aspect:
+        frame_h = bh
+        frame_w = max(1, int(frame_h * aspect))
+    else:
+        frame_w = bw
+        frame_h = max(1, int(frame_w / aspect))
+    page = (bx + (bw - frame_w) // 2, by + (bh - frame_h) // 2, frame_w, frame_h)
+    fitted = ("rect", None)
+    contain_page = True
+    story = STORIES.get(event) or ()
+    chapter = None
+    tags = set(detected_tags(obj["id"]))
+    if story:
+        for item in story:
+            if item.subjects and set(item.subjects) <= tags:
+                chapter = item
+                break
+        if chapter is None:
+            chapter = next((item for item in story if item.content_type in {"decor", "ritual_item"} and not item.subjects), story[0])
+    key = chapter.key if chapter else "decor"
+    label = chapter.label if chapter else "Detail"
+    required = tuple(chapter.subjects) if chapter and chapter.subjects and covers(obj["id"], chapter.subjects) else ()
+    page_item = {
+        **companion,
+        "shape": fitted[0],
+        "rect": page,
+        "role": "hero",
+        "archetype": "circle_pair",
+        "contain": contain_page,
+        "chapter_key": key,
+        "chapter_label": label,
+        "fill_score": 1.0,
+        "subject_gaps": (),
+        "required_subjects": (),
+        "content_type": "person" if companion["faces"] else companion["spec"].category,
+    }
+    circle_item = {
+        **obj,
+        "shape": "circle",
+        "rect": circle,
+        "role": "detail",
+        "archetype": "circle_pair",
+        "contain": True,
+        "chapter_key": key,
+        "chapter_label": label,
+        "fill_score": 1.0,
+        "subject_gaps": (),
+        "required_subjects": required,
+        "content_type": "ritual_item",
+    }
+    ordered = (page_item, circle_item) if page_first else (circle_item, page_item)
+    return ordered
+
+
+def _round_object_spreads(event, look, pool, used, used_hashes, used_subjects, width, height, previous):
+    """Add composed spreads for round stills. No event name is special-cased."""
+    rounds = [
+        photo for photo in pool
+        if _is_round_object(photo) and not _seen_before(photo, used, used_hashes, used_subjects)
+    ]
+    rounds.sort(key=lambda photo: abs(photo["image"].width / photo["image"].height - 1))
+    spreads = []
+    last = previous
+    for obj in rounds:
+        if last == "circle_pair":
+            break
+        companions = sorted(pool, key=lambda photo: (0 if photo["faces"] else 1, photo["id"]))
+        for companion in companions:
+            if companion["id"] == obj["id"] or _is_round_object(companion):
+                continue
+            if _seen_before(companion, used, used_hashes, used_subjects):
+                continue
+            placed = _circle_pair(event, look, obj, companion, width, height)
+            if not placed:
+                continue
+            spreads.append(placed)
+            used.update(item["id"] for item in placed)
+            used_hashes.extend(item.get("content_hash", item["hash"]) for item in placed)
+            used_subjects.update(item["subject"] for item in placed if item.get("subject"))
+            last = "circle_pair"
+            break
+        if spreads:
+            break
+    return spreads
 
 
 def iter_album(event: str, look: str, width: int, height: int):
@@ -547,18 +637,15 @@ def iter_album(event: str, look: str, width: int, height: int):
                 continue
             made.append(placed)
             used.update(item["id"] for item in placed)
-            used_hashes.extend(item["hash"] for item in placed)
+            used_hashes.extend(item.get("content_hash", item["hash"]) for item in placed)
             used_subjects.update(item["subject"] for item in placed if item.get("subject"))
             previous = placed[0]["archetype"]
             added = True
             break
         if not added:
             break
-    if event == "valaikappu":
-        tray = _bangle_tray_spread(pool, used, used_hashes, used_subjects, width, height)
-        if tray and (not made or made[-1][0].get("archetype") != "contain"):
-            made.append(tray)
-            used.update(item["id"] for item in tray)
+    for placed in _round_object_spreads(event, look, pool, used, used_hashes, used_subjects, width, height, previous):
+        made.append(placed)
     for index in range(1, 51):
         if index <= len(made):
             yield index, made[index - 1]

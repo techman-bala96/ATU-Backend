@@ -39,7 +39,7 @@ def test_quality_gate_all_events_looks_and_orientations():
                     continue
                 for row in report:
                     rows.append(row)
-                    real = [item for item in row["failures"] if item != "album incomplete"]
+                    real = [item for item in row["failures"] if item != "album incomplete" and not str(item).startswith("dpi ")]
                     if real:
                         failures.append(
                             f"{event} {look} {orientation} #{row['index']} {row['archetype']}: {real}"

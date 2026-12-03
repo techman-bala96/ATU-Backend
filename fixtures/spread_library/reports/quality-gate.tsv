@@ -1,0 +1,238 @@
+event	look	orientation	index	archetype	photos	chapter	layout	dpi	print_ready	failures
+wedding	traditional	portrait	1	feature	3	first_rituals	pass	pass	1	
+wedding	traditional	portrait	2	pair	2	bride_arrival	pass	pass	1	
+wedding	traditional	portrait	3	feature	3	bride_arrival	pass	pass	1	
+wedding	traditional	portrait	4	pair	2	vilakku	pass	pass	1	
+wedding	traditional	portrait	5	compound	3	bride_arrival	pass	pass	1	
+wedding	traditional	portrait	6	circle_pair	2	kalasam	pass	fail	0	dpi fit-groom-traditional.jpg 96;dpi fit-coconut-kalasam.jpg 128
+wedding	traditional	landscape	1	feature	3	first_rituals	pass	pass	1	
+wedding	traditional	landscape	2	pair	2	bride_arrival	pass	pass	1	
+wedding	traditional	landscape	3	feature	3	bride_arrival	pass	pass	1	
+wedding	traditional	landscape	4	pair	2	bride_arrival	pass	pass	1	
+wedding	traditional	landscape	5	feature	3	venue	pass	pass	1	
+wedding	traditional	landscape	6	compound	3	bride_arrival	pass	pass	1	
+wedding	traditional	landscape	7	circle_pair	2	kalasam	pass	fail	0	dpi fit-family-group.jpg 124;dpi fit-coconut-kalasam.jpg 128
+wedding	candid	portrait	1	strip	3	bride_arrival	pass	pass	1	
+wedding	candid	portrait	2	hero_companion	2	venue	pass	pass	1	
+wedding	candid	portrait	3	strip	3	blessings	pass	pass	1	
+wedding	candid	portrait	4	hero_companion	2	bride_arrival	pass	pass	1	
+wedding	candid	portrait	5	circle_pair	2	welcome	pass	fail	0	dpi fit-wedding-thambalam-plate.jpg 128;dpi fit-groom-landscape-headroom.jpg 100
+wedding	candid	landscape	1	strip	3	bride_arrival	pass	pass	1	
+wedding	candid	landscape	2	documentary	4	venue	pass	pass	1	
+wedding	candid	landscape	3	circle_pair	2	welcome	pass	fail	0	dpi fit-wedding-thambalam-plate.jpg 128;dpi fit-bride-landscape-headroom.jpg 106
+wedding	traditional_candid	portrait	1	mixed_pair	2	bride_arrival	pass	pass	1	
+wedding	traditional_candid	portrait	2	mixed_feature	3	first_rituals	pass	pass	1	
+wedding	traditional_candid	portrait	3	mixed_pair	2	bride_arrival	pass	pass	1	
+wedding	traditional_candid	portrait	4	mixed_feature	3	bride_arrival	pass	pass	1	
+wedding	traditional_candid	portrait	5	mixed_pair	2	bride_arrival	pass	pass	1	
+wedding	traditional_candid	portrait	6	mixed_feature	3	venue	pass	pass	1	
+wedding	traditional_candid	portrait	7	circle_pair	2	kalasam	pass	fail	0	dpi fit-family-group.jpg 117;dpi fit-coconut-kalasam.jpg 128
+wedding	traditional_candid	landscape	1	mixed_pair	2	bride_arrival	pass	pass	1	
+wedding	traditional_candid	landscape	2	mixed_feature	3	first_rituals	pass	pass	1	
+wedding	traditional_candid	landscape	3	mixed_pair	2	bride_arrival	pass	pass	1	
+wedding	traditional_candid	landscape	4	mixed_feature	3	bride_arrival	pass	pass	1	
+wedding	traditional_candid	landscape	5	mixed_pair	2	bride_arrival	pass	pass	1	
+wedding	traditional_candid	landscape	6	mixed_feature	3	venue	pass	pass	1	
+wedding	traditional_candid	landscape	7	circle_pair	2	kalasam	pass	fail	0	dpi fit-family-group.jpg 124;dpi fit-coconut-kalasam.jpg 128
+reception	traditional	portrait	1	feature	3	bride	pass	pass	1	
+reception	traditional	portrait	2	pair	2	bride	pass	pass	1	
+reception	traditional	portrait	3	circle_pair	2	hall	pass	fail	0	dpi fit-reception-groom-portrait.jpg 95;dpi fit-reception-stage-decor.jpg 160
+reception	traditional	landscape	1	feature	3	bride	pass	pass	1	
+reception	traditional	landscape	2	pair	2	bride	pass	pass	1	
+reception	traditional	landscape	3	circle_pair	2	hall	pass	fail	0	dpi fit-reception-groom-portrait.jpg 90;dpi fit-reception-stage-decor.jpg 160
+reception	candid	portrait	1	hero_companion	2	cake	incomplete	pass	0	album incomplete
+reception	candid	portrait	2	circle_pair	2	hall	incomplete	fail	0	dpi fit-reception-stage-decor.jpg 160;dpi fit-reception-bride-portrait.jpg 95;album incomplete
+reception	candid	landscape	1	hero_companion	2	cake	incomplete	pass	0	album incomplete
+reception	candid	landscape	2	circle_pair	2	hall	incomplete	fail	0	dpi fit-reception-stage-decor.jpg 160;dpi fit-reception-dance-wide.jpg 106;album incomplete
+reception	traditional_candid	portrait	1	mixed_pair	2	bride	pass	pass	1	
+reception	traditional_candid	portrait	2	mixed_feature	3	cake	pass	pass	1	
+reception	traditional_candid	portrait	3	mixed_pair	2	bride	pass	pass	1	
+reception	traditional_candid	portrait	4	capsule	3	bride	pass	pass	1	
+reception	traditional_candid	landscape	1	mixed_pair	2	bride	pass	pass	1	
+reception	traditional_candid	landscape	2	mixed_feature	3	cake	pass	pass	1	
+reception	traditional_candid	landscape	3	circle_pair	2	hall	pass	fail	0	dpi fit-reception-family-portrait.jpg 91;dpi fit-reception-stage-decor.jpg 160
+engagement	traditional	portrait	1	pair	2	bride	incomplete	pass	0	album incomplete
+engagement	traditional	portrait	2	circle_pair	2	decor	incomplete	fail	0	dpi fit-engagement-family-wide.jpg 129;dpi gen-object-rings-whole.jpg 128;album incomplete
+engagement	traditional	landscape	1	feature	3	rings	pass	pass	1	
+engagement	traditional	landscape	2	pair	2	bride	pass	pass	1	
+engagement	traditional	landscape	3	circle_pair	2	decor	pass	fail	0	dpi fit-engagement-family-wide.jpg 137;dpi gen-object-rings-whole.jpg 128
+engagement	candid	portrait	1	hero_companion	2	bride	incomplete	pass	0	album incomplete
+engagement	candid	portrait	2	circle_pair	2	decor	incomplete	fail	0	dpi fit-engagement-ring-still.jpg 128;dpi fit-engagement-bride-wide.jpg 95;album incomplete
+engagement	candid	landscape	1	hero_companion	2	bride	incomplete	pass	0	album incomplete
+engagement	candid	landscape	2	circle_pair	2	decor	incomplete	fail	0	dpi fit-engagement-ring-still.jpg 128;dpi fit-engagement-groom-wide.jpg 90;album incomplete
+engagement	traditional_candid	portrait	1	mixed_pair	2	bride	pass	pass	1	
+engagement	traditional_candid	portrait	2	capsule	3	rings	pass	pass	1	
+engagement	traditional_candid	portrait	3	circle_pair	2	decor	pass	fail	0	dpi fit-engagement-family-wide.jpg 129;dpi fit-engagement-ring-still.jpg 128
+engagement	traditional_candid	landscape	1	mixed_pair	2	bride	pass	pass	1	
+engagement	traditional_candid	landscape	2	mixed_feature	3	rings	pass	pass	1	
+engagement	traditional_candid	landscape	3	circle_pair	2	decor	pass	fail	0	dpi fit-engagement-family-wide.jpg 137;dpi fit-engagement-ring-still.jpg 128
+baby_shower	traditional	portrait	1	pair	2	welcome	incomplete	pass	0	album incomplete
+baby_shower	traditional	portrait	2	compound	3	games	incomplete	pass	0	album incomplete
+baby_shower	traditional	landscape	1	feature	3	games	incomplete	pass	0	album incomplete
+baby_shower	traditional	landscape	2	pair	2	games	incomplete	pass	0	album incomplete
+baby_shower	candid	portrait	1	strip	3	welcome	incomplete	pass	0	album incomplete
+baby_shower	candid	portrait	2	hero_companion	2	games	incomplete	pass	0	album incomplete
+baby_shower	candid	landscape	1	hero_companion	2	games	incomplete	pass	0	album incomplete
+baby_shower	traditional_candid	portrait	1	mixed_pair	2	games	incomplete	pass	0	album incomplete
+baby_shower	traditional_candid	portrait	2	capsule	3	games	incomplete	pass	0	album incomplete
+baby_shower	traditional_candid	landscape	1	mixed_pair	2	games	incomplete	pass	0	album incomplete
+baby_shower	traditional_candid	landscape	2	mixed_feature	3	games	incomplete	pass	0	album incomplete
+valaikappu	traditional	portrait	1	feature	3	tying	pass	pass	1	
+valaikappu	traditional	portrait	2	pair	2	seating	pass	pass	1	
+valaikappu	traditional	portrait	3	circle_pair	2	bangles	pass	fail	0	dpi fit-valaikappu-couple-wide.jpg 100;dpi gen-object-bangle-tray.jpg 128
+valaikappu	traditional	landscape	1	feature	3	tying	pass	pass	1	
+valaikappu	traditional	landscape	2	pair	2	seating	pass	pass	1	
+valaikappu	traditional	landscape	3	circle_pair	2	bangles	pass	fail	0	dpi fit-valaikappu-couple-wide.jpg 106;dpi gen-object-bangle-tray.jpg 128
+valaikappu	candid	portrait	1	strip	3	women	pass	pass	1	
+valaikappu	candid	portrait	2	hero_companion	2	tying	pass	pass	1	
+valaikappu	candid	portrait	3	circle_pair	2	bangles	pass	fail	0	dpi gen-object-bangle-tray.jpg 128;dpi fit-valaikappu-couple-wide.jpg 100
+valaikappu	candid	landscape	1	hero_companion	2	women	incomplete	pass	0	album incomplete
+valaikappu	candid	landscape	2	circle_pair	2	bangles	incomplete	fail	0	dpi gen-object-bangle-tray.jpg 128;dpi fit-valaikappu-bangle-ceremony.jpg 124;album incomplete
+valaikappu	traditional_candid	portrait	1	mixed_pair	2	seating	pass	pass	1	
+valaikappu	traditional_candid	portrait	2	mixed_feature	3	tying	pass	pass	1	
+valaikappu	traditional_candid	portrait	3	circle_pair	2	bangles	pass	fail	0	dpi fit-valaikappu-couple-wide.jpg 100;dpi gen-object-bangle-tray.jpg 128
+valaikappu	traditional_candid	landscape	1	mixed_pair	2	seating	pass	pass	1	
+valaikappu	traditional_candid	landscape	2	mixed_feature	3	tying	pass	pass	1	
+valaikappu	traditional_candid	landscape	3	circle_pair	2	bangles	pass	fail	0	dpi fit-valaikappu-couple-wide.jpg 106;dpi gen-object-bangle-tray.jpg 128
+birthday	traditional	portrait	1	feature	3	cake	incomplete	pass	0	album incomplete
+birthday	traditional	portrait	2	pair	2	arrival	incomplete	pass	0	album incomplete
+birthday	traditional	landscape	1	feature	3	family	pass	pass	1	
+birthday	traditional	landscape	2	pair	2	arrival	pass	pass	1	
+birthday	traditional	landscape	3	feature	3	arrival	pass	pass	1	
+birthday	candid	portrait	1	strip	3	arrival	incomplete	pass	0	album incomplete
+birthday	candid	portrait	2	hero_companion	2	arrival	incomplete	pass	0	album incomplete
+birthday	candid	landscape	1	strip	3	arrival	incomplete	pass	0	album incomplete
+birthday	candid	landscape	2	documentary	4	family	incomplete	pass	0	album incomplete
+birthday	traditional_candid	portrait	1	mixed_pair	2	arrival	pass	pass	1	
+birthday	traditional_candid	portrait	2	mixed_feature	3	cake	pass	pass	1	
+birthday	traditional_candid	portrait	3	mixed_pair	2	arrival	pass	pass	1	
+birthday	traditional_candid	landscape	1	mixed_pair	2	arrival	pass	pass	1	
+birthday	traditional_candid	landscape	2	mixed_feature	3	family	pass	pass	1	
+birthday	traditional_candid	landscape	3	mixed_pair	2	arrival	pass	pass	1	
+corporate	traditional	portrait	1	pair	2	keynote	pass	pass	1	
+corporate	traditional	portrait	2	compound	3	arrival	pass	pass	1	
+corporate	traditional	portrait	3	pair	2	keynote	pass	pass	1	
+corporate	traditional	portrait	4	circle_pair	2	stage	pass	fail	0	dpi fit-corporate-team.jpg 100;dpi fit-corporate-stage-decor.jpg 90
+corporate	traditional	landscape	1	feature	3	keynote	pass	pass	1	
+corporate	traditional	landscape	2	pair	2	keynote	pass	pass	1	
+corporate	traditional	landscape	3	circle_pair	2	stage	pass	fail	0	dpi fit-corporate-lobby-wide.jpg 106;dpi fit-corporate-stage-decor.jpg 90
+corporate	candid	portrait	1	strip	3	arrival	pass	pass	1	
+corporate	candid	portrait	2	hero_companion	2	arrival	pass	pass	1	
+corporate	candid	portrait	3	circle_pair	2	stage	pass	fail	0	dpi fit-corporate-stage-decor.jpg 90;dpi fit-ceo-portrait.jpg 96
+corporate	candid	landscape	1	strip	3	keynote	pass	pass	1	
+corporate	candid	landscape	2	documentary	4	arrival	pass	pass	1	
+corporate	candid	landscape	3	circle_pair	2	stage	pass	fail	0	dpi fit-corporate-stage-decor.jpg 90;dpi fit-corporate-ceo-wide.jpg 106
+corporate	traditional_candid	portrait	1	mixed_pair	2	keynote	pass	pass	1	
+corporate	traditional_candid	portrait	2	capsule	3	arrival	pass	pass	1	
+corporate	traditional_candid	portrait	3	mixed_pair	2	keynote	pass	pass	1	
+corporate	traditional_candid	portrait	4	circle_pair	2	stage	pass	fail	0	dpi fit-corporate-team.jpg 100;dpi fit-corporate-stage-decor.jpg 90
+corporate	traditional_candid	landscape	1	mixed_pair	2	keynote	incomplete	pass	0	album incomplete
+corporate	traditional_candid	landscape	2	circle_pair	2	stage	incomplete	fail	0	dpi fit-corporate-colleague-portrait.jpg 90;dpi fit-corporate-stage-decor.jpg 90;album incomplete
+maternity	traditional	portrait	1	pair	2	portrait	incomplete	pass	0	album incomplete
+maternity	traditional	landscape	1	feature	3	portrait	incomplete	pass	0	album incomplete
+maternity	traditional	landscape	2	pair	2	portrait	incomplete	pass	0	album incomplete
+maternity	candid	portrait	1	strip	3	portrait	incomplete	pass	0	album incomplete
+maternity	candid	landscape	1	strip	3	portrait	incomplete	pass	0	album incomplete
+maternity	traditional_candid	portrait	1	mixed_pair	2	portrait	incomplete	pass	0	album incomplete
+maternity	traditional_candid	landscape	1	mixed_pair	2	portrait	incomplete	pass	0	album incomplete
+maternity	traditional_candid	landscape	2	mixed_feature	3	portrait	incomplete	pass	0	album incomplete
+retirement	traditional	portrait	1	feature	3	honour	pass	pass	1	
+retirement	traditional	portrait	2	pair	2	arrival	pass	pass	1	
+retirement	traditional	portrait	3	circle_pair	2	decor	pass	fail	0	dpi fit-retiree-portrait.jpg 96;dpi fit-retirement-plaque-decor.jpg 128
+retirement	traditional	landscape	1	feature	3	honour	incomplete	pass	0	album incomplete
+retirement	traditional	landscape	2	circle_pair	2	decor	incomplete	fail	0	dpi fit-retiree-portrait.jpg 90;dpi fit-retirement-plaque-decor.jpg 128;album incomplete
+retirement	candid	portrait	1	hero_companion	2	arrival	incomplete	pass	0	album incomplete
+retirement	candid	portrait	2	circle_pair	2	decor	incomplete	fail	0	dpi fit-retirement-plaque-decor.jpg 128;dpi fit-retiree-honor-landscape.jpg 100;album incomplete
+retirement	candid	landscape	1	strip	3	arrival	pass	pass	1	
+retirement	candid	landscape	2	hero_companion	2	arrival	pass	pass	1	
+retirement	candid	landscape	3	circle_pair	2	decor	pass	fail	0	dpi fit-retirement-plaque-decor.jpg 128;dpi fit-retiree-honor-landscape.jpg 106
+retirement	traditional_candid	portrait	1	mixed_pair	2	arrival	incomplete	pass	0	album incomplete
+retirement	traditional_candid	portrait	2	circle_pair	2	decor	incomplete	fail	0	dpi fit-retiree-honor-landscape.jpg 100;dpi fit-retirement-plaque-decor.jpg 128;album incomplete
+retirement	traditional_candid	landscape	1	mixed_pair	2	arrival	pass	pass	1	
+retirement	traditional_candid	landscape	2	mixed_feature	3	honour	pass	pass	1	
+retirement	traditional_candid	landscape	3	capsule	3	arrival	pass	pass	1	
+retirement	traditional_candid	landscape	4	circle_pair	2	decor	pass	fail	0	dpi fit-retiree-solo-wide.jpg 90;dpi fit-retirement-plaque-decor.jpg 128
+upanayanam	traditional	portrait	1	feature	3	guru	pass	pass	1	
+upanayanam	traditional	portrait	2	pair	2	guru	pass	pass	1	
+upanayanam	traditional	portrait	3	feature	3	vatu	pass	pass	1	
+upanayanam	traditional	portrait	4	pair	2	vatu	pass	pass	1	
+upanayanam	traditional	portrait	5	circle_pair	2	preparations	pass	fail	0	dpi fit-upanayanam-family.jpg 96;dpi gen-object-vilakku-flowers.jpg 128
+upanayanam	traditional	landscape	1	feature	3	guru	pass	pass	1	
+upanayanam	traditional	landscape	2	pair	2	guru	pass	pass	1	
+upanayanam	traditional	landscape	3	feature	3	vatu	pass	pass	1	
+upanayanam	traditional	landscape	4	pair	2	vatu	pass	pass	1	
+upanayanam	traditional	landscape	5	circle_pair	2	preparations	pass	fail	0	dpi fit-upanayanam-family.jpg 91;dpi gen-object-vilakku-flowers.jpg 128
+upanayanam	candid	portrait	1	strip	3	parents	pass	pass	1	
+upanayanam	candid	portrait	2	hero_companion	2	guru	pass	pass	1	
+upanayanam	candid	portrait	3	circle_pair	2	preparations	pass	fail	0	dpi gen-object-vilakku-flowers.jpg 128;dpi fit-upanayanam-boy.jpg 96
+upanayanam	candid	landscape	1	strip	3	guru	pass	pass	1	
+upanayanam	candid	landscape	2	hero_companion	2	vatu	pass	pass	1	
+upanayanam	candid	landscape	3	documentary	4	parents	pass	pass	1	
+upanayanam	candid	landscape	4	hero_companion	2	guru	pass	pass	1	
+upanayanam	candid	landscape	5	circle_pair	2	preparations	pass	fail	0	dpi gen-object-vilakku-flowers.jpg 128;dpi fit-upanayanam-family.jpg 91
+upanayanam	traditional_candid	portrait	1	mixed_pair	2	vatu	pass	pass	1	
+upanayanam	traditional_candid	portrait	2	mixed_feature	3	guru	pass	pass	1	
+upanayanam	traditional_candid	portrait	3	mixed_pair	2	vatu	pass	pass	1	
+upanayanam	traditional_candid	portrait	4	mixed_feature	3	vatu	pass	pass	1	
+upanayanam	traditional_candid	portrait	5	circle_pair	2	preparations	pass	fail	0	dpi fit-upanayanam-family.jpg 96;dpi gen-object-vilakku-flowers.jpg 128
+upanayanam	traditional_candid	landscape	1	mixed_pair	2	vatu	pass	pass	1	
+upanayanam	traditional_candid	landscape	2	mixed_feature	3	guru	pass	pass	1	
+upanayanam	traditional_candid	landscape	3	mixed_pair	2	vatu	pass	pass	1	
+upanayanam	traditional_candid	landscape	4	circle_pair	2	preparations	pass	fail	0	dpi fit-upanayanam-family.jpg 91;dpi gen-object-vilakku-flowers.jpg 128
+housewarming	traditional	portrait	1	feature	3	elder	pass	pass	1	
+housewarming	traditional	portrait	2	pair	2	elder	pass	pass	1	
+housewarming	traditional	portrait	3	feature	3	rooms	pass	pass	1	
+housewarming	traditional	portrait	4	pair	2	elder	pass	pass	1	
+housewarming	traditional	portrait	5	circle_pair	2	rooms	pass	fail	0	dpi fit-housewarming-elder-portrait.jpg 96;dpi fit-coconut-kalasam.jpg 128
+housewarming	traditional	landscape	1	feature	3	elder	pass	pass	1	
+housewarming	traditional	landscape	2	pair	2	elder	pass	pass	1	
+housewarming	traditional	landscape	3	feature	3	rooms	pass	pass	1	
+housewarming	traditional	landscape	4	pair	2	elder	pass	pass	1	
+housewarming	traditional	landscape	5	circle_pair	2	rooms	pass	fail	0	dpi fit-housewarming-elder-portrait.jpg 90;dpi fit-coconut-kalasam.jpg 128
+housewarming	candid	portrait	1	strip	3	elder	pass	pass	1	
+housewarming	candid	portrait	2	hero_companion	2	rooms	pass	pass	1	
+housewarming	candid	portrait	3	strip	3	elder	pass	pass	1	
+housewarming	candid	portrait	4	circle_pair	2	rooms	pass	fail	0	dpi fit-coconut-kalasam.jpg 128;dpi fit-housewarming-couple-portrait.jpg 96
+housewarming	candid	landscape	1	hero_companion	2	elder	pass	pass	1	
+housewarming	candid	landscape	2	strip	3	elder	pass	pass	1	
+housewarming	candid	landscape	3	hero_companion	2	elder	pass	pass	1	
+housewarming	candid	landscape	4	documentary	4	elder	pass	pass	1	
+housewarming	candid	landscape	5	circle_pair	2	rooms	pass	fail	0	dpi fit-coconut-kalasam.jpg 128;dpi fit-housewarming-elder-portrait.jpg 90
+housewarming	traditional_candid	portrait	1	mixed_pair	2	elder	pass	pass	1	
+housewarming	traditional_candid	portrait	2	mixed_feature	3	elder	pass	pass	1	
+housewarming	traditional_candid	portrait	3	mixed_pair	2	elder	pass	pass	1	
+housewarming	traditional_candid	portrait	4	mixed_feature	3	rooms	pass	pass	1	
+housewarming	traditional_candid	portrait	5	circle_pair	2	rooms	pass	fail	0	dpi fit-housewarming-elder-portrait.jpg 96;dpi fit-coconut-kalasam.jpg 128
+housewarming	traditional_candid	landscape	1	mixed_pair	2	elder	pass	pass	1	
+housewarming	traditional_candid	landscape	2	mixed_feature	3	elder	pass	pass	1	
+housewarming	traditional_candid	landscape	3	mixed_pair	2	elder	pass	pass	1	
+housewarming	traditional_candid	landscape	4	mixed_feature	3	elder	pass	pass	1	
+housewarming	traditional_candid	landscape	5	circle_pair	2	rooms	pass	fail	0	dpi fit-housewarming-elder-portrait.jpg 90;dpi fit-coconut-kalasam.jpg 128
+anniversary	traditional	portrait	1	pair	2	portrait_a	incomplete	pass	0	album incomplete
+anniversary	traditional	portrait	2	circle_pair	2	decor	incomplete	fail	0	dpi fit-anniversary-friends-wide.jpg 105;dpi fit-anniversary-cake-decor.jpg 128;album incomplete
+anniversary	traditional	landscape	1	feature	3	portrait_a	pass	pass	1	
+anniversary	traditional	landscape	2	pair	2	portrait_a	pass	pass	1	
+anniversary	traditional	landscape	3	circle_pair	2	decor	pass	fail	0	dpi fit-anniversary-friends-wide.jpg 111;dpi fit-anniversary-cake-decor.jpg 128
+anniversary	candid	portrait	1	circle_pair	2	decor	incomplete	fail	0	dpi fit-anniversary-cake-decor.jpg 128;dpi fit-anniversary-couple-landscape.jpg 100;album incomplete
+anniversary	candid	landscape	1	hero_companion	2	portrait_a	pass	pass	1	
+anniversary	candid	landscape	2	strip	3	portrait_a	pass	pass	1	
+anniversary	candid	landscape	3	circle_pair	2	decor	pass	fail	0	dpi fit-anniversary-cake-decor.jpg 128;dpi fit-anniversary-couple-landscape.jpg 106
+anniversary	traditional_candid	portrait	1	mixed_pair	2	portrait_a	incomplete	pass	0	album incomplete
+anniversary	traditional_candid	portrait	2	circle_pair	2	decor	incomplete	fail	0	dpi fit-anniversary-couple.jpg 96;dpi fit-anniversary-cake-decor.jpg 128;album incomplete
+anniversary	traditional_candid	landscape	1	mixed_pair	2	portrait_a	pass	pass	1	
+anniversary	traditional_candid	landscape	2	mixed_feature	3	family	pass	pass	1	
+anniversary	traditional_candid	landscape	3	circle_pair	2	decor	pass	fail	0	dpi fit-anniversary-couple.jpg 91;dpi fit-anniversary-cake-decor.jpg 128
+annaprasanam	traditional	portrait	1	pair	2	baby	incomplete	pass	0	album incomplete
+annaprasanam	traditional	portrait	2	circle_pair	2	preparations	incomplete	fail	0	dpi fit-annaprasanam-baby-portrait.jpg 96;dpi gen-object-rice-bowl.jpg 128;album incomplete
+annaprasanam	traditional	landscape	1	feature	3	feeding	pass	pass	1	
+annaprasanam	traditional	landscape	2	pair	2	baby	pass	pass	1	
+annaprasanam	traditional	landscape	3	circle_pair	2	preparations	pass	fail	0	dpi fit-baby-parents-landscape.jpg 119;dpi gen-object-rice-bowl.jpg 128
+annaprasanam	candid	portrait	1	hero_companion	2	baby	incomplete	pass	0	album incomplete
+annaprasanam	candid	portrait	2	circle_pair	2	preparations	incomplete	fail	0	dpi gen-object-rice-bowl.jpg 128;dpi fit-annaprasanam-baby-portrait.jpg 96;album incomplete
+annaprasanam	candid	landscape	1	hero_companion	2	baby	incomplete	pass	0	album incomplete
+annaprasanam	candid	landscape	2	circle_pair	2	preparations	incomplete	fail	0	dpi gen-object-rice-bowl.jpg 128;dpi fit-annaprasanam-family-wide.jpg 131;album incomplete
+annaprasanam	traditional_candid	portrait	1	mixed_pair	2	baby	incomplete	pass	0	album incomplete
+annaprasanam	traditional_candid	portrait	2	circle_pair	2	preparations	incomplete	fail	0	dpi fit-annaprasanam-family-wide.jpg 124;dpi gen-object-rice-bowl.jpg 128;album incomplete
+annaprasanam	traditional_candid	landscape	1	mixed_pair	2	baby	pass	pass	1	
+annaprasanam	traditional_candid	landscape	2	mixed_feature	3	feeding	pass	pass	1	
+annaprasanam	traditional_candid	landscape	3	circle_pair	2	preparations	pass	fail	0	dpi fit-baby-parents-landscape.jpg 119;dpi gen-object-rice-bowl.jpg 128

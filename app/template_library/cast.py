@@ -476,12 +476,16 @@ def _pool() -> tuple[dict, ...]:
         with Image.open(path) as handle:
             image = _sharp_crop(handle.convert("RGB"))
         faces = primary_faces(detect_faces_pil(image))
+        width, height = image.size
+        cx, cy = width // 4, height // 4
+        center = image.crop((cx, cy, cx + width // 2, cy + height // 2))
         loaded.append({
             "id": spec.file,
             "spec": spec,
             "image": image,
             "faces": faces,
             "hash": _dhash(image),
+            "content_hash": _dhash(center),
             "scenes": dict(spec.scenes),
             "events": _home_events(spec),
             "subject": SAME_SUBJECT.get(spec.file),

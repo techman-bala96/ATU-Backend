@@ -45,6 +45,7 @@ _MIN_PHOTOS = {
     "strip": 3,
     "capsule": 3,
     "documentary": 3,
+    "circle_pair": 2,
 }
 _BANNED = {"title", "hero_quiet", "panorama"}
 
@@ -58,6 +59,16 @@ def _name_matches(name: str, slots, width: int, height: int) -> str | None:
         return f"{name} has {count} photos"
     if need >= 3 and count < need:
         return f"{name} has {count} photos"
+    if name == "circle_pair":
+        if count != 2:
+            return f"circle_pair has {count} photos"
+        shapes = [((slot.metadata or {}).get("mask") or {}).get("shape") for slot in slots]
+        if "circle" not in shapes:
+            return "circle_pair has no circle"
+        circle = next(slot for slot in slots if ((slot.metadata or {}).get("mask") or {}).get("shape") == "circle")
+        if min(circle.w, circle.h) < 0.5 * min(width, height):
+            return "circle is a small stamp"
+        return None
     if name == "contain":
         if count != 1:
             return f"contain has {count} photos"
@@ -145,22 +156,30 @@ def evaluate_spread(event: str, look: str, orientation: str, size: str, index: i
             subject_box,
         )
 
-        if needs_whole_object(photo) or (slot.metadata or {}).get("contain"):
+        if not photo["faces"] and (slot.metadata or {}).get("contain"):
             box = subject_box(photo["id"], photo["image"])
             if not box_inside(crop, box):
                 failures.append(f"subject clipped {photo['id']}")
-            elif margin_fraction(crop, box) < 0.04:
-                failures.append(f"subject margin {photo['id']}")
-            if (slot.metadata or {}).get("contain"):
-                drawn = min(1.0, (slot.w * 0.88) / photo["image"].width, (slot.h * 0.88) / photo["image"].height)
-                if drawn > 1:
-                    failures.append(f"upscaled {photo['id']}")
             else:
-                dpi = effective_dpi(crop.w, crop.h, slot.w, slot.h)
-                if dpi < PRINT_DPI - 0.5:
-                    failures.append(f"upscaled {photo['id']} {dpi:.0f}dpi")
+                inset = 0.92 if item.get("shape") == "circle" else 0.90
+                edge = (1 - inset) / 2
+                image = photo["image"]
+                left = edge + inset * (box[0] / max(1, image.width))
+                top = edge + inset * (box[1] / max(1, image.height))
+                right = edge + inset * ((image.width - box[0] - box[2]) / max(1, image.width))
+                bottom = edge + inset * ((image.height - box[1] - box[3]) / max(1, image.height))
+                if min(left, top, right, bottom) < 0.04:
+                    failures.append(f"subject margin {photo['id']}")
+        if (slot.metadata or {}).get("contain"):
+            inset = 0.92 if item.get("shape") == "circle" else 0.90
+            drawn = min((slot.w * inset) / max(1, photo["image"].width), (slot.h * inset) / max(1, photo["image"].height))
+            dpi = PRINT_DPI / drawn if drawn else 0
+            if dpi < PRINT_DPI - 0.5:
+                failures.append(f"dpi {photo['id']} {dpi:.0f}")
+        if (slot.metadata or {}).get("contain"):
+            continue
         points = _mask_points(photo)
-        if points is None:
+        if photo["faces"] and points is None:
             failures.append(f"no hair crown {photo['id']}")
             continue
         aspect = slot.w / max(1, slot.h)
@@ -217,8 +236,8 @@ def album_report(event: str, look: str, orientation: str, size: str = "15x28") -
                 seen_subjects.add(subject)
         seen.extend(photo for photo in ids if photo)
         previous = name
-    if not complete and name != "contain":
-        failures.append("album incomplete")
+        if not complete:
+            failures.append("album incomplete")
         rows.append(
             {
                 "event": event,
