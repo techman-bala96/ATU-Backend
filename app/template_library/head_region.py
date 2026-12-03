@@ -24,9 +24,9 @@ MIN_HEAD_ABOVE_FACE = 0.40
 FALLBACK_HEAD_ABOVE_FACE = 0.60
 MAIN_FACE_SHARE = 0.10
 SUBJECT_FACE_SHARE = 0.30
-# Shoulders reach about half a face width past each side of the face box. A person
-# whose face is in the window keeps both shoulders' width inside it.
-SHOULDER_FACE = 0.50
+# Shoulders reach about three quarters of a face width past each side of the face box.
+# A person whose face is in the window keeps both shoulders' width inside it.
+SHOULDER_FACE = 0.75
 # A narrow window cannot carry a crowd: at most this many people per unit of aspect
 # (width / height), never fewer than two, for windows narrower than square.
 PEOPLE_PER_ASPECT = 4.0
@@ -196,8 +196,17 @@ def window_report(crop: tuple[float, float, float, float], heads: list[Head]) ->
         if not head.subject:
             outside = head.right <= cx or head.left >= cx + cw or head.chin <= cy or head.top >= cy + ch
             if STRICT_PEOPLE:
-                # A guest whose head shows at all is in the picture: the whole head must be in.
-                inside = head.left >= cx and head.right <= cx + cw and head.top >= cy and head.chin <= cy + ch
+                # A guest whose head shows at all is in the picture: the whole head and both
+                # shoulders must be in. A guest is left out only when the shoulders are out too.
+                side = side_margin() * head.fw
+                outside = (
+                    head.fx + head.fw + side <= cx or head.fx - side >= cx + cw
+                    or head.chin <= cy or head.top >= cy + ch
+                )
+                inside = (
+                    head.fx - side >= cx and head.fx + head.fw + side <= cx + cw
+                    and head.top >= cy and head.chin <= cy + ch
+                )
             else:
                 outside = head.fx + head.fw <= cx or head.fx >= cx + cw or head.chin <= cy or head.fy >= cy + ch
                 inside = head.fx >= cx and head.fx + head.fw <= cx + cw and head.top >= cy and head.chin <= cy + ch

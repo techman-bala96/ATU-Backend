@@ -37403,7 +37403,7 @@
   "note": "",
   "source": "synthetic",
   "preview_only": true,
-  "hard": false,
+  "hard": true,
   "origin": "library_v2",
   "width": 567,
   "height": 423,
@@ -37488,7 +37488,10 @@
    "blur": 652.4,
    "luma": 83.0
   },
-  "problems": []
+  "problems": [
+   "marked_unusable"
+  ],
+  "review_reason": "background guests cut by the frame top (reviewed)"
  },
  {
   "file": "v2-wedding-wt-candids-grid-2.jpg",
@@ -37739,7 +37742,7 @@
   "note": "",
   "source": "synthetic",
   "preview_only": true,
-  "hard": false,
+  "hard": true,
   "origin": "library_v2",
   "width": 568,
   "height": 428,
@@ -37824,7 +37827,10 @@
    "blur": 908.5,
    "luma": 96.2
   },
-  "problems": []
+  "problems": [
+   "marked_unusable"
+  ],
+  "review_reason": "headless background guests along the frame top (reviewed)"
  },
  {
   "file": "v2-wedding-wt-kalasam-hero2-1.jpg",
@@ -50384,6 +50390,180 @@
   "quality": {
    "blur": 3262.0,
    "luma": 159.1
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-candid-friends-bench-1.jpg",
+  "category": "friends",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "candids"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1140,
+  "height": 854,
+  "faces": [
+   [
+    527.6,
+    181.5,
+    67.9,
+    89.7
+   ],
+   [
+    720.9,
+    186.7,
+    64.6,
+    89.0
+   ],
+   [
+    373.6,
+    181.0,
+    62.8,
+    92.7
+   ]
+  ],
+  "heads": [
+   [
+    527.6,
+    181.5,
+    67.9,
+    89.7,
+    145.7,
+    1,
+    1
+   ],
+   [
+    720.9,
+    186.7,
+    64.6,
+    89.0,
+    151.1,
+    1,
+    1
+   ],
+   [
+    373.6,
+    181.0,
+    62.8,
+    92.7,
+    143.9,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   241,
+   157,
+   662,
+   657
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1140.0,
+   854.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 1181.8,
+   "luma": 167.8
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-candid-groom-father-1.jpg",
+  "category": "family",
+  "roles": [
+   "groom",
+   "groom_father"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "candids"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1140,
+  "height": 854,
+  "faces": [
+   [
+    446.6,
+    186.3,
+    54.0,
+    67.8
+   ],
+   [
+    649.3,
+    188.6,
+    48.2,
+    70.1
+   ]
+  ],
+  "heads": [
+   [
+    446.6,
+    186.3,
+    54.0,
+    67.8,
+    152.0,
+    1,
+    1
+   ],
+   [
+    649.3,
+    188.6,
+    48.2,
+    70.1,
+    160.6,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   327,
+   152,
+   506,
+   636
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1140.0,
+   854.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 748.8,
+   "luma": 108.1
   },
   "problems": []
  }

@@ -4253,7 +4253,9 @@
   "kind": "people",
   "note": "",
   "source": "synthetic",
-  "preview_only": true
+  "preview_only": true,
+  "hard": true,
+  "review_reason": "background guests cut by the frame top (reviewed)"
  },
  {
   "file": "v2-wedding-wt-candids-grid-2.jpg",
@@ -4316,7 +4318,9 @@
   "kind": "people",
   "note": "",
   "source": "synthetic",
-  "preview_only": true
+  "preview_only": true,
+  "hard": true,
+  "review_reason": "headless background guests along the frame top (reviewed)"
  },
  {
   "file": "v2-wedding-wt-kalasam-hero2-1.jpg",
@@ -7727,6 +7731,53 @@
   "looks": [
    "candid",
    "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-candid-friends-bench-1.jpg",
+  "category": "friends",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "candids"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-candid-groom-father-1.jpg",
+  "category": "family",
+  "roles": [
+   "groom",
+   "groom_father"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "candids"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
   ],
   "kind": "people",
   "note": "",
