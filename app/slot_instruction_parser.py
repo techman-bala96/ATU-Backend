@@ -198,7 +198,7 @@ INSTR_PREFIX_RE = re.compile(r"^(?:instr|instruction|note|brief)[-_]", re.IGNORE
 DEFAULT_SHAPE_FRAME_MIN_SIDE_PX = 200
 _TAG_KEYS = (
     r"scene|roles?|include|exclude|faces?|count|pose|objects?|obj|chapter|note|text|"
-    r"req|requirement|shot|shot_type"
+    r"req|requirement|shot|shot_type|optional|optional_roles|treatment"
 )
 KV_UNDERSCORE_RE = re.compile(
     rf"__({_TAG_KEYS})="
@@ -228,7 +228,9 @@ class SlotBrief:
     source: str = "layer_name"
     needs_briefing: bool | None = None
     requirement: str | None = None  # required | optional
-    shot_type: str | None = None  # portrait | candid | ritual | detail
+    shot_type: str | None = None  # portrait | candid | ritual | detail, or a taxonomy shot type
+    optional_roles: list[str] = field(default_factory=list)
+    treatment: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
@@ -291,7 +293,7 @@ def _normalize_shot(value: str | None) -> str | None:
     if not value:
         return None
     key = _norm_token(value)
-    return SHOT_ALIASES.get(key) or SHOT_ALIASES.get(key.replace("-", "_"))
+    return SHOT_ALIASES.get(key) or SHOT_ALIASES.get(key.replace("-", "_")) or key.replace("-", "_")
 
 
 def _parse_faces(value: str) -> tuple[int | None, int | None]:
@@ -465,6 +467,11 @@ def parse_slot_layer_name(
     min_faces, max_faces = _parse_faces(faces_raw) if faces_raw else (None, None)
     requirement = _normalize_requirement(pairs.get("req") or pairs.get("requirement"))
     shot_type = _normalize_shot(pairs.get("shot") or pairs.get("shot_type"))
+    optional_roles = _normalize_roles(_split_list(pairs.get("optional") or pairs.get("optional_roles") or ""))
+    treatment = [
+        _norm_token(item).replace("-", "_")
+        for item in _split_list(pairs.get("treatment") or "")
+    ]
 
     free_parts = [p for p in (free_from_name, extra_free_text) if p]
     free_text = " ".join(free_parts).strip() or None
@@ -483,6 +490,8 @@ def parse_slot_layer_name(
         source="layer_name",
         requirement=requirement,
         shot_type=shot_type,
+        optional_roles=optional_roles,
+        treatment=treatment,
     )
     instruction = compose_instruction_text(brief, fallback_slug=slot_name)
     return slot_name, instruction, brief
@@ -603,4 +612,10 @@ def brief_from_metadata(payload: dict[str, Any], raw_layer_name: str) -> SlotBri
         source="layer_metadata",
         requirement=_normalize_requirement(payload.get("requirement")),
         shot_type=_normalize_shot(payload.get("shot_type")),
+        optional_roles=_normalize_roles([str(role) for role in (payload.get("optional_roles") or [])]),
+        treatment=[
+            _norm_token(str(item)).replace("-", "_")
+            for item in (payload.get("treatment") or [])
+            if str(item).strip()
+        ],
     )

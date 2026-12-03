@@ -110,3 +110,14 @@ def test_extra_free_text_from_instruction_child():
     )
     assert brief.free_text and "CEO presenting" in brief.free_text
     assert "CEO presenting" in text
+
+
+def test_shot_optional_roles_and_treatment_are_separate_fields():
+    _name, _text, brief = parse_slot_layer_name(
+        "slot-birthday-cake__shot=cake_cutting__roles=birthday_person__optional=mother+father__objects=cake__treatment=warm"
+    )
+    assert brief.shot_type == "cake_cutting"
+    assert brief.must_include_roles == ["birthday_person"]
+    assert brief.optional_roles == ["mother", "father"]
+    assert brief.required_objects == ["cake"]
+    assert brief.treatment == ["warm"]
