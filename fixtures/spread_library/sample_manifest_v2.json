@@ -5935,5 +5935,121 @@
   "note": "",
   "source": "synthetic",
   "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-thaali-a-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-thaali-b-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali",
+    "candids"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-groom-walk-1.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits",
+    "groom_arrival"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-bride-steps-1.jpg",
+  "category": "bride",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-rituals-thread-1.jpg",
+  "category": "ritual",
+  "roles": [
+   "groom",
+   "priest"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "first_rituals"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
  }
 ]

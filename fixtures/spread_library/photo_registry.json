@@ -43484,5 +43484,431 @@
    "luma": 73.1
   },
   "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-thaali-a-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1266,
+  "height": 712,
+  "faces": [
+   [
+    707.6,
+    212.0,
+    47.9,
+    61.6
+   ],
+   [
+    1015.6,
+    201.0,
+    49.4,
+    65.6
+   ],
+   [
+    1.2,
+    292.6,
+    38.7,
+    57.0
+   ],
+   [
+    844.7,
+    188.1,
+    52.3,
+    69.9
+   ],
+   [
+    287.9,
+    72.4,
+    88.2,
+    106.0
+   ],
+   [
+    452.2,
+    264.3,
+    76.6,
+    101.7
+   ]
+  ],
+  "heads": [
+   [
+    707.6,
+    212.0,
+    47.9,
+    61.6,
+    187.3,
+    1,
+    1
+   ],
+   [
+    1015.6,
+    201.0,
+    49.4,
+    65.6,
+    174.8,
+    1,
+    1
+   ],
+   [
+    1.2,
+    292.6,
+    38.7,
+    57.0,
+    258.4,
+    0,
+    0
+   ],
+   [
+    844.7,
+    188.1,
+    52.3,
+    69.9,
+    160.2,
+    1,
+    1
+   ],
+   [
+    287.9,
+    72.4,
+    88.2,
+    106.0,
+    7.0,
+    1,
+    1
+   ],
+   [
+    452.2,
+    264.3,
+    76.6,
+    101.7,
+    223.7,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   0,
+   7,
+   1265,
+   704
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1266.0,
+   712.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 2180.7,
+   "luma": 155.8
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-thaali-b-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali",
+    "candids"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1266,
+  "height": 712,
+  "faces": [
+   [
+    749.4,
+    286.7,
+    81.6,
+    99.1
+   ],
+   [
+    948.9,
+    225.1,
+    75.7,
+    103.1
+   ]
+  ],
+  "heads": [
+   [
+    749.4,
+    286.7,
+    81.6,
+    99.1,
+    230.0,
+    1,
+    1
+   ],
+   [
+    948.9,
+    225.1,
+    75.7,
+    103.1,
+    165.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   549,
+   161,
+   661,
+   550
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1266.0,
+   712.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 1570.7,
+   "luma": 109.9
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-groom-walk-1.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits",
+    "groom_arrival"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 854,
+  "height": 1140,
+  "faces": [
+   [
+    392.8,
+    343.9,
+    62.5,
+    82.0
+   ]
+  ],
+  "heads": [
+   [
+    392.8,
+    343.9,
+    62.5,
+    82.0,
+    311.1,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   292,
+   321,
+   254,
+   757
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   854.0,
+   1140.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 412.3,
+   "luma": 178.0
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-bride-steps-1.jpg",
+  "category": "bride",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 854,
+  "height": 1140,
+  "faces": [
+   [
+    411.9,
+    445.6,
+    95.6,
+    119.5
+   ]
+  ],
+  "heads": [
+   [
+    411.9,
+    445.6,
+    95.6,
+    119.5,
+    397.9,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   177,
+   398,
+   676,
+   741
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   854.0,
+   1140.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 525.9,
+   "luma": 63.7
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-rituals-thread-1.jpg",
+  "category": "ritual",
+  "roles": [
+   "groom",
+   "priest"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "first_rituals"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1266,
+  "height": 712,
+  "faces": [
+   [
+    296.3,
+    139.8,
+    71.8,
+    92.5
+   ],
+   [
+    502.3,
+    153.0,
+    72.0,
+    100.8
+   ]
+  ],
+  "heads": [
+   [
+    296.3,
+    139.8,
+    71.8,
+    92.5,
+    92.0,
+    1,
+    1
+   ],
+   [
+    502.3,
+    153.0,
+    72.0,
+    100.8,
+    110.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   67,
+   92,
+   657,
+   498
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1266.0,
+   712.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 1148.2,
+   "luma": 190.5
+  },
+  "problems": []
  }
 ]
