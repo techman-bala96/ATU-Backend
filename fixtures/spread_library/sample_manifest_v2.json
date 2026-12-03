@@ -5105,5 +5105,648 @@
   "note": "",
   "source": "synthetic",
   "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-venue-hero2-1.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "venue",
+    "welcome"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-venue-hero3-1.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "venue",
+    "vilakku"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-mandap-hero2-1.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "mandap",
+    "kalasam"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-metti-sq-1.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "metti"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-bride-tall-1.jpg",
+  "category": "bride",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits",
+    "bride_arrival"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-groom-tall-1.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits",
+    "groom_arrival"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3a-1.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "mandap",
+    "venue"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3a-2.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "vilakku",
+    "venue"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3a-3.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "venue",
+    "welcome"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3a-4.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "welcome",
+    "venue"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3a-5.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "mandap"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3a-6.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "mandap",
+    "venue"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3a-7.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "venue",
+    "welcome"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3a-8.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "venue",
+    "mandap"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3a-9.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "welcome",
+    "candids"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3b-1.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali",
+    "muhurtham"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3b-2.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "metti"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3b-3.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "kalasam"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3b-4.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "first_rituals",
+    "saptapadi"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3b-5.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "muhurtham",
+    "sendoff"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3b-6.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "kanya_vara",
+    "welcome"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3b-7.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "saptapadi",
+    "metti"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3b-8.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "blessings",
+    "kanya_vara"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-w-details-3x3b-9.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "vilakku",
+    "first_rituals"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-saptapadi-hero-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "saptapadi"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-rituals-wide-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali",
+    "candids"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-rituals-wide-2.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "saptapadi"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-rituals-wide-3.jpg",
+  "category": "ritual",
+  "roles": [
+   "groom",
+   "priest"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "first_rituals"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-rituals-wide-4.jpg",
+  "category": "ritual",
+  "roles": [
+   "groom",
+   "priest"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "first_rituals",
+    "blessings"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
  }
 ]
