@@ -509,9 +509,22 @@ def _look_ok(row: dict, look: str) -> bool:
     return look in looks
 
 
+# Western dress is the wrong subject in a Hindu ritual album, whatever the look.
+WESTERN_DRESS = ("tuxedo", "-suit", "blazer", "gen-wt-05-groom")
+RITUAL_EVENTS = {"wedding"}
+
+
+def _wrong_dress(row: dict, event: str) -> bool:
+    return event in RITUAL_EVENTS and any(token in row["file"] for token in WESTERN_DRESS)
+
+
 @lru_cache(maxsize=64)
 def pool(event: str, look: str) -> tuple[dict, ...]:
-    return tuple(row for row in registry() if event in row.get("events", ()) and _look_ok(row, look))
+    return tuple(
+        row
+        for row in registry()
+        if event in row.get("events", ()) and _look_ok(row, look) and not _wrong_dress(row, event)
+    )
 
 
 PEOPLE_SHOTS = {"portrait", "couple_portrait", "group_photo", "candid", "ritual_shot", "cake_cutting", "thaali_tying", "ring_exchange"}

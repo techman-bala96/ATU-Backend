@@ -44612,5 +44612,149 @@
    "luma": 127.8
   },
   "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-groom-veranda-1.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits",
+    "groom_arrival"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 854,
+  "height": 1140,
+  "faces": [
+   [
+    374.1,
+    291.4,
+    95.3,
+    128.4
+   ]
+  ],
+  "heads": [
+   [
+    374.1,
+    291.4,
+    95.3,
+    128.4,
+    237.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   221,
+   237,
+   373,
+   902
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   854.0,
+   1140.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 444.6,
+   "luma": 153.2
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-couple-tree-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits",
+    "sendoff"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 854,
+  "height": 1140,
+  "faces": [
+   [
+    296.5,
+    428.8,
+    104.0,
+    137.5
+   ],
+   [
+    400.2,
+    367.5,
+    98.0,
+    163.5
+   ]
+  ],
+  "heads": [
+   [
+    296.5,
+    428.8,
+    104.0,
+    137.5,
+    373.8,
+    1,
+    1
+   ],
+   [
+    400.2,
+    367.5,
+    98.0,
+    163.5,
+    302.1,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   63,
+   304,
+   781,
+   835
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   854.0,
+   1140.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 902.5,
+   "luma": 94.8
+  },
+  "problems": []
  }
 ]
