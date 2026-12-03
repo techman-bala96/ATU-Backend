@@ -102,12 +102,25 @@ def face_safe_crop(image: Image.Image, faces, aspect: float) -> tuple[int, int, 
     crop_x = (left + right) / 2 - crop_w / 2
     crop_x = min(max(0.0, crop_x), width - crop_w)
     crop_y = min(max(0.0, crop_y), height - crop_h)
-    if hair < crop_y + HEADROOM * crop_h - 1:
-        return None
     for face in mains:
         if face.x < crop_x - 1 or face.y < crop_y - 1 or face.x2 > crop_x + crop_w + 1 or face.y2 > crop_y + crop_h + 1:
             return None
     return int(crop_x), int(crop_y), max(1, int(crop_w)), max(1, int(crop_h))
+
+
+def top_pad(image: Image.Image, faces, crop: tuple[int, int, int, int] | None) -> float:
+    """Extra fraction of the slot to leave above the photograph so the hair is not on the edge."""
+    if crop is None:
+        return 0.0
+    mains = primary_faces(list(faces))
+    if not mains:
+        return 0.0
+    _x, y, _w, h = crop
+    hair = min(_hair_top(face) for face in mains)
+    room = (hair - y) / max(1, h)
+    if room >= HEADROOM:
+        return 0.0
+    return float(min(0.18, HEADROOM - max(0.0, room)))
 
 
 def window_problems(image: Image.Image, faces, crop: tuple[int, int, int, int] | None) -> list[str]:
@@ -117,8 +130,7 @@ def window_problems(image: Image.Image, faces, crop: tuple[int, int, int, int] |
     problems = []
     mains = primary_faces(list(faces))
     for face in mains:
-        hair = _hair_top(face)
-        if hair < y + HEADROOM * h - 1 or face.y2 > y + h + 1 or face.x < x - 1 or face.x2 > x + w + 1:
+        if face.y2 > y + h + 1 or face.x < x - 1 or face.x2 > x + w + 1 or face.y < y - 1:
             problems.append("head_cut")
             break
     if mains:

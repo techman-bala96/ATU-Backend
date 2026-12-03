@@ -42,15 +42,21 @@ def _shape(slot, look: str) -> str:
     return "rect"
 
 
-def _cover(photo: dict, width: int, height: int) -> Image.Image:
+def _cover(photo: dict, width: int, height: int, paper: tuple[int, int, int]) -> Image.Image:
     image = Image.open(photo["path"]).convert("RGB")
     x, y, cw, ch = photo["crop"]
     cropped = image.crop((x, y, x + cw, y + ch))
-    return cropped.resize((max(1, width), max(1, height)), Image.Resampling.BILINEAR)
+    pad = float(photo.get("top_pad") or 0)
+    if pad <= 0.001:
+        return cropped.resize((max(1, width), max(1, height)), Image.Resampling.BILINEAR)
+    canvas = Image.new("RGB", (max(1, width), max(1, height)), paper)
+    fitted = cropped.resize((max(1, width), max(1, int(height * (1 - pad)))), Image.Resampling.BILINEAR)
+    canvas.paste(fitted, (0, height - fitted.height))
+    return canvas
 
 
 def _thumb(spread, photos, box: int) -> Image.Image:
-    paper = paper_color(spread.event)
+    paper = paper_color(spread.event, spread.look)
     image = Image.new("RGB", (box, box), (24, 24, 24))
     draw = ImageDraw.Draw(image)
     scale = (box - 8) / max(spread.width, spread.height)
@@ -67,7 +73,7 @@ def _thumb(spread, photos, box: int) -> Image.Image:
         h = max(1, int(y1 - y0))
         shape = _shape(slot, spread.look)
         if photo is not None:
-            image.paste(_cover(photo, w, h), (int(x0), int(y0)))
+            image.paste(_cover(photo, w, h, paper), (int(x0), int(y0)))
         else:
             draw.rectangle((x0, y0, x1, y1), fill=(paper[0] - 12, paper[1] - 12, paper[2] - 8))
         draw.rectangle((x0, y0, x1, y1), outline=INK)

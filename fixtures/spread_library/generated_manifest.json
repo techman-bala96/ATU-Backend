@@ -1377,5 +1377,804 @@
     "note": "full head visible, preview-only, not print dpi",
     "source": "synthetic",
     "preview_only": true
+  },
+  {
+    "file": "gen-wc-01-walk.jpg",
+    "category": "couple",
+    "roles": [
+      "bride",
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "walk"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wc-02-vilakku.jpg",
+    "category": "ritual",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "vilakku"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wc-03-thambalam.jpg",
+    "category": "detail",
+    "roles": [],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "thambalam"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wc-04-mandap.jpg",
+    "category": "detail",
+    "roles": [],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "mandap"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wc-05-groom.jpg",
+    "category": "groom",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "groom"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wc-06-bride.jpg",
+    "category": "bride",
+    "roles": [
+      "bride"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "bride"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wc-07-couple.jpg",
+    "category": "couple",
+    "roles": [
+      "bride",
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "couple"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wc-08-family.jpg",
+    "category": "family",
+    "roles": [
+      "groom",
+      "bride"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "family"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-01-venue.jpg",
+    "category": "building",
+    "roles": [],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "venue"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-02-vilakku.jpg",
+    "category": "ritual",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "vilakku"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-03-thambalam.jpg",
+    "category": "detail",
+    "roles": [],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "thambalam"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-04-mandap.jpg",
+    "category": "detail",
+    "roles": [],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "mandap"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-05-groom.jpg",
+    "category": "groom",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "groom"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-06-bride.jpg",
+    "category": "bride",
+    "roles": [
+      "bride"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "bride"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-07-couple.jpg",
+    "category": "couple",
+    "roles": [
+      "bride",
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "couple"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-08-family.jpg",
+    "category": "family",
+    "roles": [
+      "groom",
+      "bride"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "family"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-09-metti.jpg",
+    "category": "detail",
+    "roles": [],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "metti"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-10-kalasam.jpg",
+    "category": "detail",
+    "roles": [],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "kalasam"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-11-thaali.jpg",
+    "category": "ritual",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "thaali"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-12-venue.jpg",
+    "category": "building",
+    "roles": [],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "venue"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-13-vilakku.jpg",
+    "category": "ritual",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "vilakku"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-14-thambalam.jpg",
+    "category": "detail",
+    "roles": [],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "thambalam"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-15-mandap.jpg",
+    "category": "detail",
+    "roles": [],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "mandap"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-16-groom.jpg",
+    "category": "groom",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "groom"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-17-bride.jpg",
+    "category": "bride",
+    "roles": [
+      "bride"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "bride"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-18-couple.jpg",
+    "category": "couple",
+    "roles": [
+      "bride",
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "couple"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-bt-01-arrival.jpg",
+    "category": "honoree",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "arrival"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-bt-02-family.jpg",
+    "category": "family",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "family"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-bt-03-cake.jpg",
+    "category": "ritual",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "cake"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-bt-04-friends.jpg",
+    "category": "group",
+    "roles": [
+      "birthday_person",
+      "friend"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "friends"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-bt-05-portrait.jpg",
+    "category": "honoree",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "portrait"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-bt-06-games.jpg",
+    "category": "group",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "games"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wc-09-venue.jpg",
+    "category": "building",
+    "roles": [],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "venue"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wc-10-metti.jpg",
+    "category": "detail",
+    "roles": [],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "metti"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wc-11-kalasam.jpg",
+    "category": "detail",
+    "roles": [],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "kalasam"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wc-12-thaali.jpg",
+    "category": "couple",
+    "roles": [
+      "bride",
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "thaali"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wc-13-saptapadi.jpg",
+    "category": "ritual",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "saptapadi"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-19-vilakku.jpg",
+    "category": "ritual",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "vilakku"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-20-candids.jpg",
+    "category": "group",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "candids"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-bt-07-cake.jpg",
+    "category": "ritual",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "cake"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-bt-08-portrait.jpg",
+    "category": "honoree",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "portrait"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-bt-09-cake.jpg",
+    "category": "ritual",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "cake"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-bt-10-friends.jpg",
+    "category": "group",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "friends"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-bt-11-family.jpg",
+    "category": "family",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "family"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wc-14-groom.jpg",
+    "category": "groom",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "groom"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wc-15-bride.jpg",
+    "category": "bride",
+    "roles": [
+      "bride"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "bride"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wc-16-couple.jpg",
+    "category": "couple",
+    "roles": [
+      "bride",
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "couple"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wc-17-family.jpg",
+    "category": "family",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "family"
+    },
+    "hard": false,
+    "note": "full head or whole object, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   }
 ]

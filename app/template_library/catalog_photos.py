@@ -17,6 +17,7 @@ from app.template_library.head_gate import (
     face_safe_crop,
     page_coverage,
     source_problems,
+    top_pad,
     window_problems,
 )
 
@@ -132,6 +133,7 @@ def _place(photo: dict, slot) -> dict | None:
         return None
     placed = dict(photo)
     placed["crop"] = crop
+    placed["top_pad"] = top_pad(image, photo["faces"], crop)
     return placed
 
 
@@ -139,8 +141,21 @@ _PEOPLE_SHOTS = {"portrait", "couple_portrait", "group_photo", "candid", "ritual
 _PERSON_CATEGORIES = {"bride", "groom", "mother", "father", "honoree", "solo", "couple", "family", "group", "ritual"}
 
 
-def choose_photo(event: str, slot, index: int, used: set[str]) -> dict | None:
-    pool = [photo for photo in load_photos() if event in photo["events"] or not photo["events"]]
+def _looks_of(photo: dict) -> set[str]:
+    name = photo["name"]
+    if "gen-wc-" in name or "gen-bc-" in name:
+        return {"candid"}
+    if "gen-wt-" in name or "gen-bt-" in name:
+        return {"traditional"}
+    return {"traditional", "traditional_candid"}
+
+
+def choose_photo(event: str, slot, index: int, used: set[str], look: str = "traditional") -> dict | None:
+    pool = [
+        photo
+        for photo in load_photos()
+        if (event in photo["events"] or not photo["events"]) and look in _looks_of(photo)
+    ]
     matched = [
         photo
         for photo in pool
@@ -172,7 +187,7 @@ def assign_spread(spread, used: set[str] | None = None) -> tuple[dict | None, ..
     chosen = []
     local: list[str] = []
     for slot in spread.slots:
-        photo = choose_photo(spread.event, slot, spread.index + len(chosen), taken | set(local))
+        photo = choose_photo(spread.event, slot, spread.index + len(chosen), taken | set(local), spread.look)
         if photo is not None:
             local.append(photo["file"])
         chosen.append(photo)

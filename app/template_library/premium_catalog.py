@@ -102,8 +102,13 @@ _EVENT_PAPER = {
 }
 
 
-def paper_color(event: str) -> tuple[int, int, int]:
-    return _EVENT_PAPER.get(event, (236, 228, 214))
+def paper_color(event: str, look: str = "traditional") -> tuple[int, int, int]:
+    base = _EVENT_PAPER.get(event, (236, 228, 214))
+    if look == "candid":
+        return tuple(max(0, channel - 28) for channel in base)
+    if look == "traditional_candid":
+        return tuple(max(0, channel - 12) for channel in base)
+    return base
 
 
 def _clamp_box(x: int, y: int, w: int, h: int, width: int, height: int) -> tuple[int, int, int, int]:
@@ -121,7 +126,7 @@ def _frames(event: str, look: str, index: int, width: int, height: int):
     i = index - 1
     family = i % 5
     variant = i // 5
-    margin = {"traditional": 72, "candid": 36, "traditional_candid": 56}[look]
+    margin = {"traditional": int(min(width, height) * 0.055), "candid": int(min(width, height) * 0.012), "traditional_candid": int(min(width, height) * 0.03)}[look]
     margin += int(min(width, height) * event_n * 0.004)
     gap = {"traditional": 28, "candid": 16, "traditional_candid": 22}[look]
     border = (0, 10, 18)[(i + look_n) % 3]
