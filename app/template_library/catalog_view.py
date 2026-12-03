@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from app.config import settings
-from app.schemas import BlueprintSlot, SlotBBox, SlotBBoxNormalized, SlotBrief, TemplateDetail, TemplateOut
+from app.schemas import BlueprintSlot, LayoutText, SlotBBox, SlotBBoxNormalized, SlotBrief, TemplateDetail, TemplateOut
 from app.template_library.print_spec import BIT_DEPTH, COLOR_MODE, PRINT_DPI
 from app.template_library.spread_library import (
     LIBRARY_CREATED_AT,
@@ -61,7 +61,80 @@ def _slot_models(template: SpreadTemplate) -> list[BlueprintSlot]:
     return slots
 
 
+def _slots_from_engine(template: SpreadTemplate) -> list[BlueprintSlot]:
+    """Window plan from the album engine when the catalog left this spread without stored slots
+    (pages marked for manual review still have a layout)."""
+    try:
+        from app.template_library.album_engine import design_spread
+        from app.template_library.spread_library import SpreadSlot, SpreadTemplate as ST
+
+        spread = design_spread(template.event_key, template.look, template.orientation, template.sheet_size, template.index)
+    except Exception:
+        return []
+    built = []
+    for cat in spread.slots:
+        built.append(
+            SpreadSlot(
+                slot_name=cat.slot_name,
+                layer_name=cat.slot_name,
+                metadata={
+                    "instruction": f"{cat.chapter.replace('_', ' ').title()} {cat.shot_type.replace('_', ' ')}",
+                    "scene_type": cat.shot_type,
+                    "chapter": cat.chapter,
+                    "roles": list(cat.required_roles),
+                    "exclude": [],
+                    "min_faces": 0 if cat.requirement == "optional" else 1,
+                    "max_faces": None,
+                    "pose_type": "detail" if cat.shot_type in {"detail", "details_props", "venue"} else "posed",
+                    "objects": list(cat.subject_tags),
+                    "label": f"{cat.chapter.replace('_', ' ').title()} — {cat.shot_type.replace('_', ' ').title()}",
+                    "roles_allowed": list(cat.optional_roles),
+                },
+                x=cat.x, y=cat.y, w=cat.w, h=cat.h,
+                kind="photo",
+                requirement=cat.requirement,
+                shot_type=cat.shot_type,
+            )
+        )
+    proxy = ST(
+        template_id=template.template_id, event_key=template.event_key, event_type=template.event_type,
+        look=template.look, look_label=template.look_label, orientation=template.orientation,
+        sheet_size=template.sheet_size, width=template.width, height=template.height, index=template.index,
+        slots=tuple(built), storage_key=template.storage_key,
+    )
+    return _slot_models(proxy)
+
+
+def _layout_texts(template: SpreadTemplate) -> list[LayoutText]:
+    """Folio marks, plus a chapter title when the engine placed one."""
+    width, height = max(1, template.width), max(1, template.height)
+    folio_h = round(100 * 80 / height, 4)
+    texts = [
+        LayoutText(kind="folio", x_pct=3, y_pct=round(100 - folio_h - 2, 4), w_pct=12, h_pct=folio_h, text=str(template.index * 2 - 1), align="left"),
+        LayoutText(kind="folio", x_pct=85, y_pct=round(100 - folio_h - 2, 4), w_pct=12, h_pct=folio_h, text=str(template.index * 2), align="right"),
+    ]
+    chapter = ""
+    if template.slots:
+        chapter = (template.slots[0].metadata or {}).get("chapter") or ""
+    if chapter:
+        # A title band on the quieter page: left if the first window sits on the right, otherwise top-left.
+        xs = [100 * s.x / width for s in template.slots]
+        left = all(x >= 48 for x in xs)
+        texts.append(LayoutText(
+            kind="title",
+            x_pct=8 if left else 8,
+            y_pct=18 if left else 3.2,
+            w_pct=36 if left else 40,
+            h_pct=22 if left else 9,
+            text=chapter.replace("_", " ").title(),
+            sub="",
+            align="left",
+        ))
+    return texts
+
+
 def spread_to_out(template: SpreadTemplate) -> TemplateOut:
+    slots = _slot_models(template)
     return TemplateOut(
         id=template.template_id,
         event_type=template.event_type,
@@ -78,6 +151,8 @@ def spread_to_out(template: SpreadTemplate) -> TemplateOut:
         canvas_width=template.width,
         canvas_height=template.height,
         created_at=LIBRARY_CREATED_AT,
+        slots=slots,
+        texts=_layout_texts(template),
     )
 
 

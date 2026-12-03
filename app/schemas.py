@@ -98,6 +98,18 @@ class BlueprintData(BaseModel):
     bit_depth: int | None = None  # 8 | 16
 
 
+class LayoutText(BaseModel):
+    """Title or folio placeholder on the blank spread (not a photo window)."""
+    kind: str  # title | folio
+    x_pct: float
+    y_pct: float
+    w_pct: float
+    h_pct: float
+    text: str = ""
+    sub: str = ""
+    align: str = "center"
+
+
 class TemplateOut(BaseModel):
     id: str
     event_type: str
@@ -114,6 +126,9 @@ class TemplateOut(BaseModel):
     resolution_dpi: int | None = None
     color_mode: str | None = None
     bit_depth: int | None = None
+    # Window geometry for a blank layout preview (no sample photographs).
+    slots: list[BlueprintSlot] = Field(default_factory=list)
+    texts: list[LayoutText] = Field(default_factory=list)
 
     model_config = {"from_attributes": True}
 
