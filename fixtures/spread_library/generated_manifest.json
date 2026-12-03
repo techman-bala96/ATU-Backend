@@ -2176,5 +2176,158 @@
     "note": "full head or whole object, preview-only, not print dpi",
     "source": "synthetic",
     "preview_only": true
+  },
+  {
+    "file": "gen-wt-21-kanya.jpg",
+    "category": "ritual",
+    "roles": [
+      "bride"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "kanya"
+    },
+    "hard": false,
+    "note": "chapter-correct, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-22-kanya.jpg",
+    "category": "ritual",
+    "roles": [
+      "bride"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "kanya"
+    },
+    "hard": false,
+    "note": "chapter-correct, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-23-kanya.jpg",
+    "category": "ritual",
+    "roles": [
+      "bride"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "kanya"
+    },
+    "hard": false,
+    "note": "chapter-correct, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-24-ritual.jpg",
+    "category": "ritual",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "ritual"
+    },
+    "hard": false,
+    "note": "chapter-correct, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-25-ritual.jpg",
+    "category": "ritual",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "ritual"
+    },
+    "hard": false,
+    "note": "chapter-correct, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-26-thaali.jpg",
+    "category": "ritual",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "thaali"
+    },
+    "hard": false,
+    "note": "chapter-correct, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-27-thaali.jpg",
+    "category": "ritual",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "thaali"
+    },
+    "hard": false,
+    "note": "chapter-correct, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-28-saptapadi.jpg",
+    "category": "ritual",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "saptapadi"
+    },
+    "hard": false,
+    "note": "chapter-correct, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-wt-29-candids.jpg",
+    "category": "group",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "candids"
+    },
+    "hard": false,
+    "note": "chapter-correct, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   }
 ]

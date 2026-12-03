@@ -150,7 +150,56 @@ def _looks_of(photo: dict) -> set[str]:
     return {"traditional", "traditional_candid"}
 
 
-def choose_photo(event: str, slot, index: int, used: set[str], look: str = "traditional") -> dict | None:
+def _chapter_matches(photo: dict, chapter: str, shot: str, tags: tuple[str, ...]) -> bool:
+    """The photograph has to be the subject the chapter name asks for."""
+    name = photo["name"]
+    category = photo["category"]
+    if chapter == "bride_arrival":
+        return category == "bride"
+    if chapter == "groom_arrival":
+        return category == "groom"
+    if chapter == "portraits":
+        return category in {"bride", "groom"}
+    if chapter == "candids":
+        return "candid" in name
+    if chapter == "blessings":
+        return category in {"family", "group"} and "candid" not in name
+    if chapter in {"muhurtham", "sendoff"}:
+        return category == "couple"
+    if chapter == "thaali":
+        return "thaali" in name and category in {"couple", "ritual"}
+    if chapter == "saptapadi":
+        return "saptapadi" in name or "walk" in name
+    if chapter == "kanya_vara":
+        return "kanya" in name or (category == "bride" and "ritual" in name)
+    if chapter == "first_rituals":
+        return "ritual" in name and "vilakku" not in name and "thaali" not in name
+    if chapter == "vilakku":
+        return "vilakku" in name or "lamp" in name
+    if chapter == "venue":
+        return "venue" in name or category == "building"
+    if chapter == "mandap":
+        return "mandap" in name
+    if chapter == "welcome":
+        return "thambalam" in name or "kumkum" in name
+    if chapter == "metti":
+        return "metti" in name
+    if chapter == "kalasam":
+        return "kalasam" in name or "coconut" in name
+    if chapter in {"cake", "decor"}:
+        return "cake" in name
+    if chapter == "friends":
+        return "friend" in name
+    if chapter == "family":
+        return "family" in name
+    if chapter == "games":
+        return "game" in name
+    if chapter in {"arrival", "portrait", "close"}:
+        return category in {"honoree", "solo"} or "portrait" in name or "arrival" in name
+    return _shot_matches(photo, shot, tags) and _roles_match(photo, ())
+
+
+def choose_photo(event: str, slot, index: int, used: set[str], look: str = "traditional", chapter: str = "") -> dict | None:
     pool = [
         photo
         for photo in load_photos()
@@ -159,16 +208,8 @@ def choose_photo(event: str, slot, index: int, used: set[str], look: str = "trad
     matched = [
         photo
         for photo in pool
-        if photo["file"] not in used
-        and _shot_matches(photo, slot.shot_type, slot.subject_tags)
-        and _roles_match(photo, slot.required_roles)
+        if photo["file"] not in used and _chapter_matches(photo, chapter, slot.shot_type, slot.subject_tags)
     ]
-    if not matched and slot.shot_type in _PEOPLE_SHOTS:
-        matched = [
-            photo
-            for photo in pool
-            if photo["file"] not in used and photo["category"] in _PERSON_CATEGORIES and photo["faces"]
-        ]
     if not matched:
         return None
     start = (index - 1) % len(matched)
@@ -187,7 +228,7 @@ def assign_spread(spread, used: set[str] | None = None) -> tuple[dict | None, ..
     chosen = []
     local: list[str] = []
     for slot in spread.slots:
-        photo = choose_photo(spread.event, slot, spread.index + len(chosen), taken | set(local), spread.look)
+        photo = choose_photo(spread.event, slot, spread.index + len(chosen), taken | set(local), spread.look, spread.chapter)
         if photo is not None:
             local.append(photo["file"])
         chosen.append(photo)

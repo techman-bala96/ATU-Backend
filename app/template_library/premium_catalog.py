@@ -140,20 +140,23 @@ def _frames(event: str, look: str, index: int, width: int, height: int):
 
 
 def _compose(width, height, family, variant, margin, gap, event_n, look_n):
-    """One photograph fills the spread. The inset changes, and the picture always crosses the fold."""
-    inset = 28 + variant * int(min(width, height) * 0.014)
-    inset_x = inset + event_n * 23 + look_n * 31
-    inset_y = inset + event_n * 19 + look_n * 17
-    bias = family * int(width * 0.012)
+    """Five framings that read differently at thumbnail size. Each still crosses the fold."""
+    shift_x = event_n * 29 + look_n * 41 + variant * 18 + family * 7
+    shift_y = event_n * 23 + look_n * 31 + variant * 14
+    if family == 0:
+        edge = 10 + shift_x
+        return (_clamp_box(edge, 10 + shift_y, width - edge - 10, height - 20 - shift_y, width, height),)
     if family == 1:
-        return (_clamp_box(inset_x + bias, inset_y, width - inset_x - inset - bias, height - inset_y - inset, width, height),)
+        inset = int(min(width, height) * 0.055) + variant * 16
+        return (_clamp_box(inset + shift_x, inset, width - 2 * inset - shift_x, height - 2 * inset, width, height),)
     if family == 2:
-        return (_clamp_box(inset_x, inset_y, width - inset_x - inset - bias, height - inset_y - inset, width, height),)
+        panel = int(width * 0.20) + variant * 20
+        return (_clamp_box(margin + shift_x // 3, margin, width - panel - margin, height - 2 * margin, width, height),)
     if family == 3:
-        return (_clamp_box(inset_x, inset_y + bias // 2, width - inset_x - inset, height - inset_y - inset - bias // 2, width, height),)
-    if family == 4:
-        return (_clamp_box(inset_x + bias // 3, inset_y, width - inset_x - inset - bias // 3, height - int(inset_y * 1.3), width, height),)
-    return (_clamp_box(inset_x, inset_y, width - inset_x - inset, height - inset_y - inset, width, height),)
+        panel = int(width * 0.20) + variant * 20
+        return (_clamp_box(panel + shift_x // 4, margin, width - panel - margin - shift_x // 4, height - 2 * margin, width, height),)
+    band = int(height * 0.10) + variant * 14 + shift_y // 5
+    return (_clamp_box(margin + shift_x // 5, band, width - 2 * margin - shift_x // 5, height - 2 * band, width, height),)
 
 
 def geometry_signature(spread: "CatalogSpread") -> tuple:
