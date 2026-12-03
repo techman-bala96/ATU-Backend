@@ -1,0 +1,22 @@
+{
+  "templates": 15600,
+  "missing_shot_type": 0,
+  "people_slot_missing_required_role": 0,
+  "object_slot_missing_subject_tags": 0,
+  "bad_archetype": 0,
+  "fold_hero_missing": 0,
+  "adjacent_same_archetype": 0,
+  "empty_spread": 0,
+  "duplicate_geometry": 0,
+  "print_ready": 0,
+  "slots_filled": 36336,
+  "slots_unfilled": 5784,
+  "shot_mismatch_placed": 0,
+  "missing_required_person_placed": 0,
+  "reuse_inside_spread": 0,
+  "distinct_photos": 140,
+  "cells": 312,
+  "cross_event_pairs_over_0_20": 0,
+  "cross_event_pairs": 1872,
+  "cross_event_worst_overlap": 0.0
+}
