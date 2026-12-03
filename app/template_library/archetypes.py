@@ -416,6 +416,24 @@ def _desired_count(kind: str, chapter_kind: str, party: bool) -> int:
     return 2 if chapter_kind != "building" else 1
 
 
+def premium_kind(look: str, index: int) -> str:
+    """One of the look's real skeletons. A fold hero opens the cell and returns without repeating the previous spread."""
+    palette = _PALETTE.get(look, _PALETTE["traditional"])
+    hero = {"traditional": "full_bleed", "candid": "fold_span", "traditional_candid": "full_bleed"}[look]
+    kind = hero if (index - 1) % 7 == 0 else palette[(index - 1) % len(palette)]
+    if index == 1:
+        return kind
+    previous = premium_kind(look, index - 1)
+    if kind != previous:
+        return kind
+    start = palette.index(kind) if kind in palette else 0
+    for step in range(1, len(palette) + 1):
+        candidate = palette[(start + step) % len(palette)]
+        if candidate != previous:
+            return candidate
+    return kind
+
+
 def plan_archetype(look: str, index: int, chapter_kind: str, party: bool, capacity: int) -> tuple[str, int]:
     """Pick a skeleton the photograph pool can actually fill."""
     palette = _PALETTE.get(look, _PALETTE["traditional"])
