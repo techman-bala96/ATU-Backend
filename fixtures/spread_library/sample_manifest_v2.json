@@ -6051,5 +6051,143 @@
   "note": "",
   "source": "synthetic",
   "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-thaali-d-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-thaali-e-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-thaali-f-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-thaali-g-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-thaali-h-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-thaali-i-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
  }
 ]
