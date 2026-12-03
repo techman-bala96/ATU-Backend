@@ -6236,5 +6236,1029 @@
   "note": "",
   "source": "synthetic",
   "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-friends4-1.jpg",
+  "category": "friends",
+  "roles": [
+   "birthday_person",
+   "friends"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "friends"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-friends4-2.jpg",
+  "category": "friends",
+  "roles": [
+   "birthday_person",
+   "friends"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "friends"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-friends4-3.jpg",
+  "category": "friends",
+  "roles": [
+   "birthday_person",
+   "friends"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "friends"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-friends4-4.jpg",
+  "category": "friends",
+  "roles": [
+   "birthday_person",
+   "friends"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "friends"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-family5-1.jpg",
+  "category": "family",
+  "roles": [
+   "birthday_person",
+   "family"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "family"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-family5-2.jpg",
+  "category": "family",
+  "roles": [
+   "birthday_person",
+   "family"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "family"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-family5-3.jpg",
+  "category": "family",
+  "roles": [
+   "birthday_person",
+   "family"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "family"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-family5-4.jpg",
+  "category": "family",
+  "roles": [
+   "birthday_person",
+   "family"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "family"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-games4-1.jpg",
+  "category": "games",
+  "roles": [
+   "birthday_person",
+   "friends"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "games"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-games4-2.jpg",
+  "category": "games",
+  "roles": [
+   "birthday_person",
+   "friends"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "games"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-games4-3.jpg",
+  "category": "games",
+  "roles": [
+   "birthday_person",
+   "friends"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "games"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-games4-4.jpg",
+  "category": "games",
+  "roles": [
+   "birthday_person",
+   "friends"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "games"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-close4-1.jpg",
+  "category": "honoree",
+  "roles": [
+   "birthday_person"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "close"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-close4-2.jpg",
+  "category": "honoree",
+  "roles": [
+   "birthday_person"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "close"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-close4-3.jpg",
+  "category": "honoree",
+  "roles": [
+   "birthday_person"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "close"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-close4-4.jpg",
+  "category": "honoree",
+  "roles": [
+   "birthday_person"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "close"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-portrait4-1.jpg",
+  "category": "honoree",
+  "roles": [
+   "birthday_person"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "portrait"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-portrait4-2.jpg",
+  "category": "honoree",
+  "roles": [
+   "birthday_person"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "portrait"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-portrait4-3.jpg",
+  "category": "honoree",
+  "roles": [
+   "birthday_person"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "portrait"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-portrait4-4.jpg",
+  "category": "honoree",
+  "roles": [
+   "birthday_person"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "arrival"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-decorcut-l-1.jpg",
+  "category": "cake",
+  "roles": [
+   "birthday_person",
+   "family"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "decor"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-decorcut-r-1.jpg",
+  "category": "cake",
+  "roles": [
+   "birthday_person",
+   "friends"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "decor"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bx-decor3-1.jpg",
+  "category": null,
+  "roles": null,
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "decor"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bx-decor3-2.jpg",
+  "category": null,
+  "roles": null,
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "decor"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bx-decor3-3.jpg",
+  "category": null,
+  "roles": null,
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "decor"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bx-decor3-4.jpg",
+  "category": null,
+  "roles": null,
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "decor"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bx-decor3-5.jpg",
+  "category": null,
+  "roles": null,
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "decor"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bx-decor3-6.jpg",
+  "category": null,
+  "roles": null,
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "decor"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bx-decor3-7.jpg",
+  "category": null,
+  "roles": null,
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "decor"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bx-decor3-8.jpg",
+  "category": null,
+  "roles": null,
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "decor"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bx-decor3-9.jpg",
+  "category": null,
+  "roles": null,
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "decor"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-friends-wide1-1.jpg",
+  "category": "friends",
+  "roles": [
+   "birthday_person",
+   "friends"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "friends"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-friends-wide2-1.jpg",
+  "category": "friends",
+  "roles": [
+   "birthday_person",
+   "friends"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "friends"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-friends-43a-1.jpg",
+  "category": "friends",
+  "roles": [
+   "birthday_person",
+   "friends"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "friends"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-friends-43b-1.jpg",
+  "category": "friends",
+  "roles": [
+   "birthday_person",
+   "friends"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "friends"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-decor-hall-1.jpg",
+  "category": null,
+  "roles": null,
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "decor"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-decor-table-1.jpg",
+  "category": null,
+  "roles": null,
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "decor"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-decor-courtyard-1.jpg",
+  "category": null,
+  "roles": null,
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "decor"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-close-43a-1.jpg",
+  "category": "honoree",
+  "roles": [
+   "birthday_person"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "close"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-friends-left1-1.jpg",
+  "category": "friends",
+  "roles": [
+   "birthday_person",
+   "friends"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "friends"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-friends-left3-1.jpg",
+  "category": "friends",
+  "roles": [
+   "birthday_person",
+   "friends"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "friends"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-decorcut-left2-1.jpg",
+  "category": "cake",
+  "roles": [
+   "birthday_person",
+   "family"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "decor"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-decorcut-left3-1.jpg",
+  "category": "cake",
+  "roles": [
+   "birthday_person",
+   "family"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "decor"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-decor-pano1-1.jpg",
+  "category": "cake",
+  "roles": [
+   "birthday_person",
+   "family"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "decor"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-close-34a-1.jpg",
+  "category": "honoree",
+  "roles": [
+   "birthday_person"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "close"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-birthday-bt-close-43b-1.jpg",
+  "category": "honoree",
+  "roles": [
+   "birthday_person"
+  ],
+  "events": [
+   "birthday"
+  ],
+  "chapters": {
+   "birthday": [
+    "close"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
  }
 ]
