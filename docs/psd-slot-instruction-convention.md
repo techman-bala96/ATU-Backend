@@ -69,6 +69,8 @@ contribute free-text into `slot_brief.free_text` / `instruction_text`.
 | `exclude` | photographer, assistant, … | `must_exclude_roles` |
 | `faces` / `count` | `2`, `2-4`, `5+` | `min_faces` / `max_faces` |
 | `pose` | full_body, half_body, close_up | `pose_type` |
+| `req` / `requirement` | required, optional | `requirement` |
+| `shot` / `shot_type` | portrait, candid, ritual, detail | `shot_type` (`ritual` is a ritual moment) |
 | `objects` / `obj` | decor, entrance, cake, stage, … | `required_objects` |
 | `chapter` | reception, muhurtham, birthday, … | `chapter` (else from slug/group) |
 | `note` / `text` | free prose | merged into free_text |

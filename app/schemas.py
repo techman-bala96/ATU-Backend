@@ -42,6 +42,10 @@ class SlotBrief(BaseModel):
     sheet_index: int | None = None
     sheet_kind: str | None = None
     needs_briefing: bool | None = None
+    requirement: str | None = None  # required | optional
+    shot_type: str | None = None  # portrait | candid | ritual | detail
+    label: str | None = None
+    roles_allowed: list[str] = Field(default_factory=list)
 
 
 class BlueprintSlot(BaseModel):
@@ -88,10 +92,22 @@ class BlueprintData(BaseModel):
     library_key: str | None = None
     sheet_count: int | None = None
     # Catalog filters after event type: Traditional|Candid → size → dpi → bit depth.
-    style_family: str | None = None  # traditional | candid
+    style_family: str | None = None  # traditional | candid | traditional_candid
     resolution_dpi: int | None = None
     color_mode: str | None = None  # RGB | CMYK | …
     bit_depth: int | None = None  # 8 | 16
+
+
+class LayoutText(BaseModel):
+    """Title or folio placeholder on the blank spread (not a photo window)."""
+    kind: str  # title | folio
+    x_pct: float
+    y_pct: float
+    w_pct: float
+    h_pct: float
+    text: str = ""
+    sub: str = ""
+    align: str = "center"
 
 
 class TemplateOut(BaseModel):
@@ -110,6 +126,9 @@ class TemplateOut(BaseModel):
     resolution_dpi: int | None = None
     color_mode: str | None = None
     bit_depth: int | None = None
+    # Window geometry for a blank layout preview (no sample photographs).
+    slots: list[BlueprintSlot] = Field(default_factory=list)
+    texts: list[LayoutText] = Field(default_factory=list)
 
     model_config = {"from_attributes": True}
 

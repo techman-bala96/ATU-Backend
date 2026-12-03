@@ -1,5 +1,7 @@
 # Template library — ≥50 multi-sheet albums per event
 
+Gambit spreads (one PSD per page, 50 per event / look / orientation / size) are specified in [spread-print-spec.md](./spread-print-spec.md). This page is the older multi-sheet blueprint generator.
+
 **Convention:** `atu-slot-brief-v1`  
 **Generator:** `python -m scripts.generate_template_library`  
 **Seed:** `python -m scripts.seed_template_library`

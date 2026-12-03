@@ -16,13 +16,16 @@ from app.schemas import (
 )
 from app.slot_instruction_parser import (
     DEFAULT_SHAPE_FRAME_MIN_SIDE_PX,
+    brief_from_metadata,
     harvest_instruction_text_from_layer,
     is_instruction_layer_name,
     is_shape_frame_layer_name,
     is_slot_layer_name,
+    metadata_from_layer,
     parse_shape_frame_slot,
     parse_slot_layer_name,
 )
+from app.template_library.print_spec import normalize_look
 
 try:
     from psd_tools import PSDImage
@@ -231,12 +234,19 @@ def _walk_slot_groups(
             bbox = _safe_bbox(layer)
             if bbox:
                 extra = " ".join(_collect_instruction_texts(layer)).strip() or None
-                slot_name, instruction_text, brief = parse_slot_layer_name(
-                    name,
-                    parent_group_name=_parent_group_name(layer),
-                    extra_free_text=extra,
-                )
-                brief_dict = brief.to_dict()
+                meta = metadata_from_layer(layer)
+                if meta:
+                    brief = brief_from_metadata(meta, name)
+                    slot_name = str(meta.get("slot_name") or "").strip() or parse_slot_layer_name(name)[0]
+                    instruction_text = meta.get("instruction") or brief.free_text
+                    brief_dict = brief.to_dict()
+                else:
+                    slot_name, instruction_text, brief = parse_slot_layer_name(
+                        name,
+                        parent_group_name=_parent_group_name(layer),
+                        extra_free_text=extra,
+                    )
+                    brief_dict = brief.to_dict()
         elif _is_shape_frame_photo_candidate(layer, name, min_side_px=min_shape_side_px):
             bbox = _safe_bbox(layer)
             if bbox:
@@ -283,7 +293,8 @@ def _extract_document_meta(psd: Any) -> dict[str, Any]:
     color_mode = None
     bit_depth = None
     resolution_dpi = None
-    header = getattr(psd, "header", None)
+    record = getattr(psd, "_record", None)
+    header = getattr(psd, "header", None) or getattr(record, "header", None)
     if header is not None:
         raw_mode = getattr(header, "color_mode", None)
         if raw_mode is not None:
@@ -291,6 +302,12 @@ def _extract_document_meta(psd: Any) -> dict[str, Any]:
         depth = getattr(header, "depth", None)
         if depth is not None:
             bit_depth = int(depth)
+    if bit_depth is None and getattr(psd, "depth", None) is not None:
+        bit_depth = int(psd.depth)
+    if color_mode is None and getattr(psd, "color_mode", None) is not None:
+        color_mode = str(psd.color_mode).split(".")[-1]
+    if color_mode and color_mode.isdigit():
+        color_mode = {0: "BITMAP", 1: "GRAYSCALE", 3: "RGB", 4: "CMYK"}.get(int(color_mode), color_mode)
     if Resource is not None:
         try:
             resources = getattr(psd, "image_resources", None)
@@ -356,6 +373,31 @@ def _is_overlap(a: ExtractedSlot, b: ExtractedSlot) -> bool:
     return a.x < bx2 and ax2 > b.x and a.y < by2 and ay2 > b.y
 
 
+def _save_schematic_preview(psd: Any, preview_path: Path, width: int, height: int) -> None:
+    """Empty-slot preview for a print-size PSD. Photographs are not read."""
+    longest = max(width, height, 1)
+    scale = min(1.0, 1400 / longest)
+    pw, ph = max(1, int(width * scale)), max(1, int(height * scale))
+    draw_ready = Image.new("RGB", (pw, ph), (226, 214, 198))
+    for layer in psd:
+        name = str(getattr(layer, "name", "") or "")
+        if name.strip().lower() == "background":
+            continue
+        bbox = _safe_bbox(layer)
+        if not bbox:
+            continue
+        x, y, w, h = bbox
+        box = (
+            int(x * scale),
+            int(y * scale),
+            max(1, int(w * scale)),
+            max(1, int(h * scale)),
+        )
+        tile = Image.new("RGB", (box[2], box[3]), (166, 158, 150))
+        draw_ready.paste(tile, (box[0], box[1]))
+    draw_ready.save(preview_path)
+
+
 def extract_psd_blueprint(
     *,
     template_id: str,
@@ -377,33 +419,38 @@ def extract_psd_blueprint(
         raise RuntimeError("psd-tools is not available in this environment.")
 
     psd = PSDImage.open(psd_path)
-    composite = psd.composite()
-    if composite is None:
-        raise ValueError("Could not render PSD preview.")
-    # 16-bit composites → 8-bit PNG for web preview.
-    if getattr(composite, "mode", "") in {"RGB", "RGBA", "L"}:
-        composite.save(preview_path)
+    record = getattr(psd, "_record", None)
+    header = getattr(record, "header", None)
+    canvas_width = int(getattr(header, "width", 0) or getattr(psd, "width", 0) or 0)
+    canvas_height = int(getattr(header, "height", 0) or getattr(psd, "height", 0) or 0)
+    # Print canvases are tens of megapixels at 16-bit. Decode a schematic
+    # preview instead of inflating the full composite in the API process.
+    if canvas_width * canvas_height > 8_000_000:
+        _save_schematic_preview(psd, preview_path, canvas_width, canvas_height)
     else:
-        composite.convert("RGB").save(preview_path)
-    canvas_width, canvas_height = composite.size
+        composite = psd.composite()
+        if composite is None:
+            raise ValueError("Could not render PSD preview.")
+        if getattr(composite, "mode", "") in {"RGB", "RGBA", "L"}:
+            composite.save(preview_path)
+        else:
+            composite.convert("RGB").save(preview_path)
+        canvas_width, canvas_height = composite.size
 
     doc_meta = _extract_document_meta(psd)
     resolved_dpi = resolution_dpi if resolution_dpi is not None else doc_meta.get("resolution_dpi")
     resolved_color = color_mode or doc_meta.get("color_mode")
     resolved_bits = bit_depth if bit_depth is not None else doc_meta.get("bit_depth")
-    resolved_family = (style_family or "").strip().lower() or None
-    if resolved_family == "candy":
-        # Deprecated alias — product style family is Candid.
-        resolved_family = "candid"
-    if resolved_family not in {None, "traditional", "candid"}:
-        raise ValueError("style_family must be 'traditional' or 'candid' when provided.")
+    resolved_family = normalize_look(style_family) if style_family else None
 
     slots = _walk_slot_groups(
         psd,
         canvas_size=(canvas_width, canvas_height),
         min_shape_side_px=min_shape_side_px,
     )
-    slots = _save_slot_masks(slots, masks_dir, (canvas_width, canvas_height))
+    large_canvas = canvas_width * canvas_height > 8_000_000
+    if not large_canvas:
+        slots = _save_slot_masks(slots, masks_dir, (canvas_width, canvas_height))
 
     if not slots:
         raise ValueError(
@@ -414,7 +461,7 @@ def extract_psd_blueprint(
     for slot in slots:
         if slot.w <= 0 or slot.h <= 0:
             raise ValueError(f"Invalid slot dimensions for {slot.slot_name}.")
-        if not slot.mask_path:
+        if not slot.mask_path and not large_canvas:
             raise ValueError(f"Mask missing for {slot.slot_name}.")
 
     sorted_slots = sorted(slots, key=lambda item: item.z_index)

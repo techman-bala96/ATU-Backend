@@ -70,14 +70,9 @@ class TemplateService:
         if not template_file.filename or not template_file.filename.lower().endswith(".psd"):
             raise ValueError("Only PSD uploads are supported.")
 
-        family = (style_family or "").strip().lower() or None
-        if family is None:
-            # Infer from style_type labels when upload omits style_family.
-            st = style_type.strip().lower()
-            if "candid" in st or "candy" in st:  # candy = deprecated alias
-                family = "candid"
-            elif "traditional" in st:
-                family = "traditional"
+        from app.template_library.print_spec import infer_look_from_style_type, normalize_look
+
+        family = normalize_look(style_family) if style_family else infer_look_from_style_type(style_type)
 
         template_id = str(uuid.uuid4())
         folder = build_template_folder(event_type, orientation, sheet_size, style_type, template_id)
@@ -178,6 +173,25 @@ class TemplateService:
         bit_depth: int | None = None,
         color_mode: str | None = None,
     ) -> list[TemplateOut]:
+        from app.template_library.print_spec import (
+            normalize_look,
+            normalize_orientation,
+            normalize_sheet_size,
+        )
+
+        if style_family:
+            style_family = normalize_look(style_family)
+        if orientation:
+            orientation = normalize_orientation(orientation)
+        library_size = sheet_size
+        library_size_ok = True
+        if sheet_size:
+            try:
+                library_size = normalize_sheet_size(sheet_size)
+                sheet_size = library_size
+            except ValueError:
+                # Uploaded templates may use a size outside the print library.
+                library_size_ok = False
         items = await self._templates.list_filtered(
             event_type=event_type,
             orientation=orientation,
@@ -188,7 +202,35 @@ class TemplateService:
             bit_depth=bit_depth,
             color_mode=color_mode,
         )
-        return [TemplateOut.model_validate(item) for item in items]
+        records = [TemplateOut.model_validate(item) for item in items]
+        gambit_filters = any(
+            value is not None
+            for value in (
+                event_type,
+                orientation,
+                sheet_size,
+                style_family,
+                resolution_dpi,
+                bit_depth,
+                color_mode,
+            )
+        )
+        if gambit_filters and style_type is None and library_size_ok:
+            from app.template_library.catalog_view import list_gambits
+
+            library = list_gambits(
+                event_type=event_type,
+                orientation=orientation,
+                sheet_size=library_size,
+                style_family=style_family,
+                resolution_dpi=resolution_dpi,
+                bit_depth=bit_depth,
+                color_mode=color_mode,
+                limit=60,
+            )
+            seen = {item.id for item in records}
+            records.extend(item for item in library if item.id not in seen)
+        return records
 
     def _load_blueprint_extras(self, template: Template) -> tuple[list[BlueprintSheet], int | None, str | None]:
         """Read multi-sheet metadata from on-disk blueprint.json when present."""
@@ -213,9 +255,11 @@ class TemplateService:
         return sheets, raw.get("sheet_count"), raw.get("library_key")
 
     async def get_template_detail(self, template_id: str) -> TemplateDetail | None:
+        from app.template_library.catalog_view import library_detail
+
         template = await self._templates.get_with_slots(template_id)
         if not template:
-            return None
+            return library_detail(template_id)
         slots = [
             _slot_row_to_blueprint(s)
             for s in sorted(template.slots, key=lambda slot: slot.z_index)
@@ -230,9 +274,12 @@ class TemplateService:
         )
 
     async def get_template_slots(self, template_id: str) -> list[BlueprintSlot] | None:
+        from app.template_library.catalog_view import library_detail
+
         template = await self._templates.get_with_slots(template_id)
         if not template:
-            return None
+            detail = library_detail(template_id)
+            return detail.slots if detail else None
         return [
             _slot_row_to_blueprint(s)
             for s in sorted(template.slots, key=lambda slot: slot.z_index)

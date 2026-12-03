@@ -1,0 +1,7275 @@
+{
+  "model": "open_clip ViT-B-32 openai",
+  "method": "zero-shot cosine on the full frame and five crops, max over prompts, floor 0.24 and 0.035 above the negative prompt",
+  "floor": 0.24,
+  "margin": 0.035,
+  "assets": {
+    "annaprasanam-rice.jpg": {
+      "source": "library",
+      "tags": [
+        "rice_bowl"
+      ],
+      "scores": {
+        "rice_bowl": 0.2719,
+        "vilakku": 0.2531,
+        "thaali": 0.2414,
+        "kalasam": 0.2405,
+        "coconut": 0.2346,
+        "thambalam": 0.2265,
+        "sacred_thread": 0.2239,
+        "nilavilakku": 0.2222,
+        "kuthuvilakku": 0.2161,
+        "rings": 0.2145,
+        "cake": 0.2116,
+        "sandalwood": 0.2071,
+        "flowers": 0.2032,
+        "metti": 0.2024,
+        "kumkum": 0.2007,
+        "plaque": 0.1929,
+        "kolam": 0.1812,
+        "mandap": 0.1734,
+        "stage": 0.1694,
+        "bangles": 0.1659,
+        "conference_room": 0.1648,
+        "balloons": 0.1584,
+        "building": 0.1573
+      },
+      "negative": 0.2318
+    },
+    "anniversary-couple.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2545,
+        "thaali": 0.2511,
+        "rings": 0.243,
+        "coconut": 0.2382,
+        "sacred_thread": 0.2323,
+        "sandalwood": 0.2318,
+        "nilavilakku": 0.2294,
+        "metti": 0.2291,
+        "kalasam": 0.2271,
+        "mandap": 0.2244,
+        "kuthuvilakku": 0.2197,
+        "kumkum": 0.2154,
+        "bangles": 0.2091,
+        "kolam": 0.2089,
+        "flowers": 0.2049,
+        "thambalam": 0.2022,
+        "rice_bowl": 0.2007,
+        "plaque": 0.1942,
+        "building": 0.1873,
+        "cake": 0.1796,
+        "stage": 0.1795,
+        "balloons": 0.1602,
+        "conference_room": 0.1579
+      },
+      "negative": 0.2249
+    },
+    "baby-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "coconut"
+      ],
+      "scores": {
+        "coconut": 0.2534,
+        "thaali": 0.2357,
+        "vilakku": 0.2235,
+        "rings": 0.2222,
+        "sandalwood": 0.2115,
+        "rice_bowl": 0.2081,
+        "kumkum": 0.2065,
+        "kalasam": 0.2065,
+        "kolam": 0.2015,
+        "cake": 0.1987,
+        "nilavilakku": 0.1959,
+        "sacred_thread": 0.1951,
+        "metti": 0.1872,
+        "flowers": 0.1867,
+        "thambalam": 0.1781,
+        "kuthuvilakku": 0.1772,
+        "plaque": 0.1745,
+        "balloons": 0.1665,
+        "bangles": 0.1644,
+        "stage": 0.1629,
+        "building": 0.159,
+        "mandap": 0.1394,
+        "conference_room": 0.1231
+      },
+      "negative": 0.2032
+    },
+    "birthday-cake.jpg": {
+      "source": "library",
+      "tags": [
+        "cake"
+      ],
+      "scores": {
+        "cake": 0.2742,
+        "vilakku": 0.2535,
+        "kalasam": 0.2333,
+        "rings": 0.2212,
+        "nilavilakku": 0.2164,
+        "sandalwood": 0.2161,
+        "coconut": 0.2148,
+        "kuthuvilakku": 0.2147,
+        "metti": 0.2005,
+        "thaali": 0.1983,
+        "thambalam": 0.1971,
+        "flowers": 0.1964,
+        "sacred_thread": 0.1954,
+        "stage": 0.1897,
+        "kumkum": 0.1867,
+        "balloons": 0.1842,
+        "rice_bowl": 0.1825,
+        "plaque": 0.1754,
+        "bangles": 0.1726,
+        "kolam": 0.1588,
+        "building": 0.1563,
+        "mandap": 0.1418,
+        "conference_room": 0.1402
+      },
+      "negative": 0.227
+    },
+    "birthday-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "coconut",
+        "sacred_thread",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.2962,
+        "vilakku": 0.2565,
+        "sacred_thread": 0.2504,
+        "coconut": 0.2433,
+        "rings": 0.2421,
+        "metti": 0.2277,
+        "sandalwood": 0.227,
+        "nilavilakku": 0.2203,
+        "kalasam": 0.2194,
+        "kuthuvilakku": 0.2193,
+        "mandap": 0.2152,
+        "thambalam": 0.2115,
+        "flowers": 0.2093,
+        "kumkum": 0.2093,
+        "bangles": 0.2071,
+        "stage": 0.2025,
+        "kolam": 0.2019,
+        "plaque": 0.201,
+        "balloons": 0.1998,
+        "cake": 0.197,
+        "building": 0.1804,
+        "rice_bowl": 0.1789,
+        "conference_room": 0.1341
+      },
+      "negative": 0.2082
+    },
+    "bride-traditional.jpg": {
+      "source": "library",
+      "tags": [
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.3064,
+        "rings": 0.2657,
+        "vilakku": 0.2603,
+        "metti": 0.2434,
+        "kumkum": 0.2388,
+        "coconut": 0.2372,
+        "mandap": 0.2353,
+        "sacred_thread": 0.2323,
+        "bangles": 0.2291,
+        "kuthuvilakku": 0.2279,
+        "thambalam": 0.2254,
+        "sandalwood": 0.2242,
+        "kalasam": 0.2195,
+        "nilavilakku": 0.2171,
+        "kolam": 0.1999,
+        "rice_bowl": 0.1959,
+        "stage": 0.1917,
+        "flowers": 0.1889,
+        "plaque": 0.1834,
+        "cake": 0.1796,
+        "balloons": 0.1787,
+        "building": 0.1752,
+        "conference_room": 0.129
+      },
+      "negative": 0.2212
+    },
+    "corporate-stage.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2439,
+        "conference_room": 0.2371,
+        "thaali": 0.2261,
+        "nilavilakku": 0.221,
+        "kuthuvilakku": 0.2137,
+        "stage": 0.212,
+        "sacred_thread": 0.209,
+        "rings": 0.2062,
+        "bangles": 0.2034,
+        "coconut": 0.1988,
+        "kalasam": 0.1978,
+        "rice_bowl": 0.1974,
+        "thambalam": 0.1969,
+        "metti": 0.1966,
+        "sandalwood": 0.1926,
+        "plaque": 0.1883,
+        "kumkum": 0.1858,
+        "building": 0.1828,
+        "flowers": 0.1784,
+        "kolam": 0.1752,
+        "balloons": 0.168,
+        "cake": 0.1658,
+        "mandap": 0.1648
+      },
+      "negative": 0.2014
+    },
+    "corporate-team.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2567,
+        "nilavilakku": 0.2461,
+        "thaali": 0.2422,
+        "kuthuvilakku": 0.2281,
+        "coconut": 0.226,
+        "sacred_thread": 0.2243,
+        "sandalwood": 0.2198,
+        "rings": 0.2162,
+        "kalasam": 0.2162,
+        "metti": 0.2159,
+        "rice_bowl": 0.2147,
+        "kolam": 0.2125,
+        "conference_room": 0.2116,
+        "plaque": 0.2036,
+        "thambalam": 0.2015,
+        "cake": 0.2008,
+        "kumkum": 0.2002,
+        "building": 0.1923,
+        "bangles": 0.1915,
+        "stage": 0.1912,
+        "mandap": 0.19,
+        "flowers": 0.1894,
+        "balloons": 0.1726
+      },
+      "negative": 0.2129
+    },
+    "couple-candid.jpg": {
+      "source": "library",
+      "tags": [
+        "mandap",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2766,
+        "thaali": 0.2728,
+        "mandap": 0.254,
+        "metti": 0.2485,
+        "sacred_thread": 0.246,
+        "rings": 0.2408,
+        "kalasam": 0.2316,
+        "nilavilakku": 0.2292,
+        "coconut": 0.2292,
+        "kumkum": 0.2277,
+        "thambalam": 0.2271,
+        "kuthuvilakku": 0.2211,
+        "flowers": 0.2147,
+        "sandalwood": 0.2101,
+        "kolam": 0.2096,
+        "bangles": 0.1964,
+        "stage": 0.1953,
+        "rice_bowl": 0.1859,
+        "cake": 0.1831,
+        "building": 0.1747,
+        "plaque": 0.1739,
+        "balloons": 0.1642,
+        "conference_room": 0.1443
+      },
+      "negative": 0.2187
+    },
+    "couple-muhurtham.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.27,
+        "thaali": 0.2541,
+        "metti": 0.2526,
+        "thambalam": 0.2502,
+        "rings": 0.2487,
+        "mandap": 0.2477,
+        "sacred_thread": 0.246,
+        "kalasam": 0.2433,
+        "kumkum": 0.2335,
+        "kuthuvilakku": 0.2287,
+        "nilavilakku": 0.2203,
+        "sandalwood": 0.2171,
+        "coconut": 0.205,
+        "stage": 0.2004,
+        "flowers": 0.2,
+        "bangles": 0.1953,
+        "kolam": 0.1952,
+        "rice_bowl": 0.1887,
+        "plaque": 0.1825,
+        "building": 0.1649,
+        "cake": 0.1638,
+        "balloons": 0.1447,
+        "conference_room": 0.1336
+      },
+      "negative": 0.2352
+    },
+    "engagement-rings.jpg": {
+      "source": "library",
+      "tags": [
+        "metti",
+        "rings"
+      ],
+      "scores": {
+        "rings": 0.2776,
+        "metti": 0.2564,
+        "flowers": 0.2417,
+        "thambalam": 0.2399,
+        "vilakku": 0.2395,
+        "thaali": 0.2377,
+        "mandap": 0.2375,
+        "sacred_thread": 0.2269,
+        "kumkum": 0.2261,
+        "kalasam": 0.2228,
+        "bangles": 0.2148,
+        "sandalwood": 0.2045,
+        "nilavilakku": 0.2041,
+        "kolam": 0.2039,
+        "coconut": 0.2018,
+        "kuthuvilakku": 0.2012,
+        "rice_bowl": 0.2009,
+        "stage": 0.1913,
+        "plaque": 0.1886,
+        "cake": 0.1828,
+        "building": 0.1602,
+        "balloons": 0.16,
+        "conference_room": 0.1412
+      },
+      "negative": 0.2202
+    },
+    "family-group.jpg": {
+      "source": "library",
+      "tags": [
+        "thaali"
+      ],
+      "scores": {
+        "thaali": 0.2491,
+        "sandalwood": 0.2445,
+        "rings": 0.2427,
+        "vilakku": 0.2363,
+        "mandap": 0.2329,
+        "metti": 0.2237,
+        "coconut": 0.2142,
+        "sacred_thread": 0.2127,
+        "kalasam": 0.2069,
+        "thambalam": 0.2045,
+        "kumkum": 0.2037,
+        "nilavilakku": 0.1989,
+        "stage": 0.1976,
+        "plaque": 0.1951,
+        "bangles": 0.195,
+        "kuthuvilakku": 0.1948,
+        "flowers": 0.1837,
+        "rice_bowl": 0.183,
+        "kolam": 0.1799,
+        "building": 0.1691,
+        "cake": 0.1652,
+        "balloons": 0.1605,
+        "conference_room": 0.1547
+      },
+      "negative": 0.2118
+    },
+    "fit-annaprasanam-baby-portrait.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "coconut": 0.2402,
+        "vilakku": 0.2367,
+        "thaali": 0.2192,
+        "rice_bowl": 0.2144,
+        "rings": 0.2073,
+        "sandalwood": 0.2024,
+        "kalasam": 0.2003,
+        "sacred_thread": 0.1946,
+        "metti": 0.1928,
+        "nilavilakku": 0.1918,
+        "plaque": 0.1906,
+        "kuthuvilakku": 0.1861,
+        "kolam": 0.1831,
+        "kumkum": 0.1802,
+        "thambalam": 0.1761,
+        "cake": 0.176,
+        "flowers": 0.1735,
+        "stage": 0.16,
+        "balloons": 0.1546,
+        "bangles": 0.1516,
+        "building": 0.151,
+        "mandap": 0.1386,
+        "conference_room": 0.1285
+      },
+      "negative": 0.207
+    },
+    "fit-annaprasanam-baby-wide.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2348,
+        "rings": 0.2176,
+        "coconut": 0.2167,
+        "thaali": 0.2128,
+        "metti": 0.2116,
+        "kalasam": 0.2076,
+        "rice_bowl": 0.2057,
+        "nilavilakku": 0.2033,
+        "sacred_thread": 0.1958,
+        "sandalwood": 0.1948,
+        "plaque": 0.1899,
+        "kuthuvilakku": 0.1865,
+        "kumkum": 0.1768,
+        "flowers": 0.1755,
+        "thambalam": 0.1742,
+        "cake": 0.1723,
+        "balloons": 0.1683,
+        "kolam": 0.1668,
+        "stage": 0.1637,
+        "bangles": 0.1529,
+        "building": 0.1506,
+        "mandap": 0.1463,
+        "conference_room": 0.1377
+      },
+      "negative": 0.2197
+    },
+    "fit-annaprasanam-family-wide.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2479,
+        "coconut": 0.2396,
+        "thaali": 0.2342,
+        "nilavilakku": 0.2312,
+        "rice_bowl": 0.2191,
+        "sacred_thread": 0.2103,
+        "rings": 0.2091,
+        "sandalwood": 0.2086,
+        "kuthuvilakku": 0.2084,
+        "thambalam": 0.2062,
+        "kalasam": 0.2058,
+        "metti": 0.1948,
+        "plaque": 0.1909,
+        "cake": 0.1868,
+        "flowers": 0.186,
+        "kumkum": 0.1826,
+        "kolam": 0.1741,
+        "stage": 0.1592,
+        "balloons": 0.1569,
+        "mandap": 0.1566,
+        "building": 0.1562,
+        "conference_room": 0.1552,
+        "bangles": 0.1474
+      },
+      "negative": 0.2103
+    },
+    "fit-annaprasanam-grandparents-portrait.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "rings": 0.237,
+        "vilakku": 0.2347,
+        "coconut": 0.23,
+        "kalasam": 0.2275,
+        "nilavilakku": 0.2261,
+        "metti": 0.216,
+        "flowers": 0.2139,
+        "sacred_thread": 0.2114,
+        "thaali": 0.211,
+        "sandalwood": 0.2099,
+        "kuthuvilakku": 0.2065,
+        "thambalam": 0.2057,
+        "stage": 0.2016,
+        "rice_bowl": 0.2008,
+        "plaque": 0.2002,
+        "cake": 0.1949,
+        "balloons": 0.1942,
+        "kolam": 0.1924,
+        "building": 0.1877,
+        "kumkum": 0.1865,
+        "conference_room": 0.1862,
+        "mandap": 0.1852,
+        "bangles": 0.1801
+      },
+      "negative": 0.2457
+    },
+    "fit-annaprasanam-parents-portrait2.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.241,
+        "sacred_thread": 0.2308,
+        "sandalwood": 0.2305,
+        "rings": 0.2247,
+        "thaali": 0.2225,
+        "metti": 0.2192,
+        "coconut": 0.2179,
+        "rice_bowl": 0.2165,
+        "stage": 0.2124,
+        "nilavilakku": 0.2098,
+        "flowers": 0.2036,
+        "mandap": 0.1999,
+        "kalasam": 0.1979,
+        "building": 0.1963,
+        "bangles": 0.195,
+        "plaque": 0.1947,
+        "cake": 0.1926,
+        "kumkum": 0.1869,
+        "kuthuvilakku": 0.1866,
+        "thambalam": 0.1848,
+        "kolam": 0.1833,
+        "balloons": 0.1784,
+        "conference_room": 0.1695
+      },
+      "negative": 0.2435
+    },
+    "fit-annaprasanam-rice.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "rice_bowl": 0.2529,
+        "vilakku": 0.2426,
+        "thaali": 0.2407,
+        "coconut": 0.2383,
+        "kalasam": 0.2279,
+        "cake": 0.2197,
+        "thambalam": 0.2143,
+        "sacred_thread": 0.2123,
+        "rings": 0.2104,
+        "sandalwood": 0.2101,
+        "nilavilakku": 0.2083,
+        "metti": 0.1952,
+        "kumkum": 0.1928,
+        "kuthuvilakku": 0.1923,
+        "flowers": 0.1886,
+        "plaque": 0.1834,
+        "kolam": 0.1812,
+        "mandap": 0.1791,
+        "stage": 0.1689,
+        "bangles": 0.1648,
+        "balloons": 0.1553,
+        "building": 0.1398,
+        "conference_room": 0.1362
+      },
+      "negative": 0.2211
+    },
+    "fit-anniversary-cake-decor.jpg": {
+      "source": "library",
+      "tags": [
+        "cake",
+        "flowers"
+      ],
+      "scores": {
+        "cake": 0.2991,
+        "flowers": 0.2543,
+        "nilavilakku": 0.2337,
+        "metti": 0.2313,
+        "kuthuvilakku": 0.2304,
+        "sacred_thread": 0.227,
+        "kalasam": 0.2197,
+        "rings": 0.2194,
+        "sandalwood": 0.2185,
+        "vilakku": 0.2141,
+        "mandap": 0.214,
+        "bangles": 0.2118,
+        "rice_bowl": 0.2011,
+        "stage": 0.1963,
+        "balloons": 0.1952,
+        "plaque": 0.1949,
+        "coconut": 0.1949,
+        "building": 0.1818,
+        "kumkum": 0.174,
+        "thaali": 0.1737,
+        "thambalam": 0.1697,
+        "kolam": 0.1522,
+        "conference_room": 0.1433
+      },
+      "negative": 0.2229,
+      "clip_tags": [
+        "cake"
+      ],
+      "visual": {
+        "remove": [],
+        "add": [
+          "flowers"
+        ],
+        "note": "white cake with white roses"
+      }
+    },
+    "fit-anniversary-couple-landscape.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2424,
+        "thaali": 0.2248,
+        "rings": 0.2196,
+        "nilavilakku": 0.2162,
+        "coconut": 0.2155,
+        "sacred_thread": 0.215,
+        "flowers": 0.2052,
+        "metti": 0.2026,
+        "kuthuvilakku": 0.2024,
+        "sandalwood": 0.2024,
+        "kalasam": 0.2022,
+        "plaque": 0.1995,
+        "bangles": 0.1929,
+        "mandap": 0.192,
+        "thambalam": 0.1916,
+        "kumkum": 0.1904,
+        "rice_bowl": 0.1851,
+        "stage": 0.1846,
+        "kolam": 0.1817,
+        "building": 0.1814,
+        "cake": 0.1771,
+        "conference_room": 0.1716,
+        "balloons": 0.1637
+      },
+      "negative": 0.2182
+    },
+    "fit-anniversary-couple.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2443,
+        "thaali": 0.2351,
+        "rings": 0.2336,
+        "sandalwood": 0.2269,
+        "coconut": 0.2235,
+        "kalasam": 0.2187,
+        "nilavilakku": 0.218,
+        "metti": 0.2109,
+        "mandap": 0.2107,
+        "sacred_thread": 0.2078,
+        "flowers": 0.2021,
+        "kuthuvilakku": 0.1992,
+        "kolam": 0.1989,
+        "kumkum": 0.1937,
+        "rice_bowl": 0.1921,
+        "plaque": 0.1909,
+        "thambalam": 0.1832,
+        "cake": 0.1807,
+        "bangles": 0.1761,
+        "stage": 0.1739,
+        "building": 0.1704,
+        "balloons": 0.1619,
+        "conference_room": 0.1548
+      },
+      "negative": 0.2144
+    },
+    "fit-anniversary-friends-portrait.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2518,
+        "nilavilakku": 0.2414,
+        "mandap": 0.2278,
+        "sacred_thread": 0.2247,
+        "thaali": 0.2246,
+        "coconut": 0.2208,
+        "rings": 0.2195,
+        "sandalwood": 0.2188,
+        "kuthuvilakku": 0.2154,
+        "kalasam": 0.2147,
+        "metti": 0.2082,
+        "thambalam": 0.2045,
+        "flowers": 0.1996,
+        "stage": 0.1974,
+        "kumkum": 0.1956,
+        "plaque": 0.1932,
+        "balloons": 0.1923,
+        "rice_bowl": 0.1915,
+        "cake": 0.191,
+        "kolam": 0.1898,
+        "bangles": 0.1898,
+        "building": 0.1832,
+        "conference_room": 0.1605
+      },
+      "negative": 0.2268
+    },
+    "fit-anniversary-friends-wide.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2587,
+        "nilavilakku": 0.2407,
+        "kalasam": 0.226,
+        "coconut": 0.2254,
+        "thaali": 0.2251,
+        "rings": 0.221,
+        "sacred_thread": 0.2209,
+        "kuthuvilakku": 0.2155,
+        "metti": 0.2098,
+        "thambalam": 0.206,
+        "sandalwood": 0.2056,
+        "mandap": 0.1985,
+        "flowers": 0.1965,
+        "kumkum": 0.1947,
+        "rice_bowl": 0.1943,
+        "kolam": 0.1939,
+        "plaque": 0.1871,
+        "cake": 0.1853,
+        "bangles": 0.1832,
+        "stage": 0.179,
+        "building": 0.1743,
+        "balloons": 0.1655,
+        "conference_room": 0.1431
+      },
+      "negative": 0.21
+    },
+    "fit-anniversary-husband-portrait.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "rings": 0.2244,
+        "coconut": 0.2186,
+        "vilakku": 0.2149,
+        "metti": 0.2089,
+        "flowers": 0.2068,
+        "sacred_thread": 0.2062,
+        "sandalwood": 0.2046,
+        "nilavilakku": 0.2,
+        "thaali": 0.1992,
+        "rice_bowl": 0.197,
+        "plaque": 0.1953,
+        "bangles": 0.1895,
+        "thambalam": 0.1869,
+        "kalasam": 0.1865,
+        "kumkum": 0.1847,
+        "kuthuvilakku": 0.1835,
+        "building": 0.1802,
+        "stage": 0.1767,
+        "mandap": 0.1732,
+        "conference_room": 0.1719,
+        "kolam": 0.1698,
+        "cake": 0.1678,
+        "balloons": 0.154
+      },
+      "negative": 0.2133
+    },
+    "fit-anniversary-husband-wide.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "coconut": 0.2179,
+        "sandalwood": 0.2051,
+        "rings": 0.2002,
+        "vilakku": 0.1961,
+        "flowers": 0.1944,
+        "metti": 0.1917,
+        "rice_bowl": 0.1916,
+        "sacred_thread": 0.1872,
+        "building": 0.185,
+        "plaque": 0.1832,
+        "kumkum": 0.1831,
+        "nilavilakku": 0.1821,
+        "thaali": 0.1791,
+        "bangles": 0.1752,
+        "stage": 0.1717,
+        "kuthuvilakku": 0.1711,
+        "cake": 0.1701,
+        "kalasam": 0.1701,
+        "conference_room": 0.1579,
+        "kolam": 0.1556,
+        "thambalam": 0.1553,
+        "balloons": 0.153,
+        "mandap": 0.1521
+      },
+      "negative": 0.2081
+    },
+    "fit-anniversary-solo-wide.jpg": {
+      "source": "library",
+      "tags": [
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2514,
+        "thaali": 0.2487,
+        "rings": 0.2391,
+        "coconut": 0.2294,
+        "sacred_thread": 0.2259,
+        "nilavilakku": 0.2204,
+        "kalasam": 0.2193,
+        "flowers": 0.2165,
+        "kuthuvilakku": 0.2151,
+        "metti": 0.2144,
+        "mandap": 0.2106,
+        "thambalam": 0.2078,
+        "kolam": 0.2048,
+        "sandalwood": 0.2028,
+        "bangles": 0.1943,
+        "plaque": 0.1929,
+        "kumkum": 0.1907,
+        "building": 0.1833,
+        "rice_bowl": 0.1803,
+        "stage": 0.1765,
+        "balloons": 0.1741,
+        "cake": 0.1673,
+        "conference_room": 0.1626
+      },
+      "negative": 0.2134
+    },
+    "fit-anniversary-wife-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.2769,
+        "vilakku": 0.2584,
+        "sacred_thread": 0.2435,
+        "rings": 0.2407,
+        "nilavilakku": 0.2246,
+        "coconut": 0.2237,
+        "metti": 0.2233,
+        "kuthuvilakku": 0.2219,
+        "kalasam": 0.2218,
+        "flowers": 0.2178,
+        "thambalam": 0.2107,
+        "sandalwood": 0.208,
+        "bangles": 0.2076,
+        "kolam": 0.1963,
+        "plaque": 0.1941,
+        "kumkum": 0.1933,
+        "mandap": 0.1928,
+        "building": 0.1859,
+        "rice_bowl": 0.1808,
+        "stage": 0.1698,
+        "cake": 0.167,
+        "conference_room": 0.1649,
+        "balloons": 0.1586
+      },
+      "negative": 0.2124
+    },
+    "fit-baby-parents-landscape.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2417,
+        "coconut": 0.2412,
+        "thaali": 0.2282,
+        "rice_bowl": 0.2145,
+        "sandalwood": 0.2047,
+        "kalasam": 0.2046,
+        "rings": 0.2037,
+        "nilavilakku": 0.2007,
+        "kumkum": 0.1985,
+        "metti": 0.1978,
+        "sacred_thread": 0.1891,
+        "cake": 0.1879,
+        "plaque": 0.1857,
+        "flowers": 0.1833,
+        "thambalam": 0.1809,
+        "kolam": 0.1793,
+        "kuthuvilakku": 0.1784,
+        "stage": 0.166,
+        "balloons": 0.1646,
+        "mandap": 0.1619,
+        "bangles": 0.158,
+        "building": 0.1503,
+        "conference_room": 0.1347
+      },
+      "negative": 0.207
+    },
+    "fit-baby-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "coconut"
+      ],
+      "scores": {
+        "coconut": 0.2451,
+        "thaali": 0.2315,
+        "vilakku": 0.2286,
+        "kalasam": 0.2145,
+        "rings": 0.2121,
+        "sandalwood": 0.2111,
+        "rice_bowl": 0.2087,
+        "kolam": 0.2086,
+        "nilavilakku": 0.2045,
+        "kumkum": 0.2016,
+        "cake": 0.1908,
+        "flowers": 0.1898,
+        "sacred_thread": 0.1881,
+        "metti": 0.1881,
+        "kuthuvilakku": 0.1842,
+        "thambalam": 0.1778,
+        "plaque": 0.1762,
+        "balloons": 0.1699,
+        "stage": 0.1626,
+        "building": 0.162,
+        "mandap": 0.1515,
+        "bangles": 0.1504,
+        "conference_room": 0.12
+      },
+      "negative": 0.2033
+    },
+    "fit-babyshower-balloon-decor.jpg": {
+      "source": "library",
+      "tags": [
+        "balloons",
+        "cake"
+      ],
+      "scores": {
+        "cake": 0.303,
+        "balloons": 0.3013,
+        "stage": 0.2111,
+        "metti": 0.2109,
+        "sandalwood": 0.2027,
+        "flowers": 0.2019,
+        "bangles": 0.1966,
+        "rings": 0.1914,
+        "mandap": 0.1891,
+        "sacred_thread": 0.1864,
+        "vilakku": 0.1856,
+        "plaque": 0.1839,
+        "rice_bowl": 0.1818,
+        "coconut": 0.1816,
+        "kumkum": 0.1767,
+        "building": 0.1735,
+        "nilavilakku": 0.172,
+        "kalasam": 0.1662,
+        "kuthuvilakku": 0.1586,
+        "thaali": 0.1572,
+        "conference_room": 0.1408,
+        "thambalam": 0.1398,
+        "kolam": 0.1389
+      },
+      "negative": 0.2082
+    },
+    "fit-babyshower-couple-wide.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2487,
+        "balloons": 0.2307,
+        "rings": 0.2229,
+        "thaali": 0.2122,
+        "coconut": 0.2071,
+        "metti": 0.2055,
+        "nilavilakku": 0.2044,
+        "kalasam": 0.2038,
+        "rice_bowl": 0.2007,
+        "kuthuvilakku": 0.1998,
+        "thambalam": 0.194,
+        "plaque": 0.1918,
+        "sandalwood": 0.1912,
+        "sacred_thread": 0.1908,
+        "cake": 0.184,
+        "stage": 0.1821,
+        "flowers": 0.1806,
+        "kumkum": 0.1786,
+        "bangles": 0.1777,
+        "mandap": 0.1752,
+        "building": 0.1719,
+        "kolam": 0.1605,
+        "conference_room": 0.1483
+      },
+      "negative": 0.2118
+    },
+    "fit-babyshower-family-landscape.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2667,
+        "thaali": 0.2323,
+        "nilavilakku": 0.2266,
+        "coconut": 0.224,
+        "rings": 0.2185,
+        "sandalwood": 0.2138,
+        "metti": 0.211,
+        "kuthuvilakku": 0.2105,
+        "kalasam": 0.206,
+        "sacred_thread": 0.2039,
+        "rice_bowl": 0.2031,
+        "cake": 0.1986,
+        "kumkum": 0.1973,
+        "plaque": 0.1966,
+        "mandap": 0.1935,
+        "thambalam": 0.1927,
+        "building": 0.1808,
+        "stage": 0.1803,
+        "flowers": 0.1802,
+        "kolam": 0.1799,
+        "balloons": 0.1715,
+        "conference_room": 0.1625,
+        "bangles": 0.1593
+      },
+      "negative": 0.2086
+    },
+    "fit-babyshower-friends-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2647,
+        "metti": 0.2366,
+        "sacred_thread": 0.23,
+        "thaali": 0.2268,
+        "nilavilakku": 0.2266,
+        "kuthuvilakku": 0.221,
+        "kalasam": 0.2173,
+        "coconut": 0.2149,
+        "rings": 0.2147,
+        "sandalwood": 0.2111,
+        "thambalam": 0.2093,
+        "plaque": 0.2027,
+        "kumkum": 0.2017,
+        "mandap": 0.1955,
+        "kolam": 0.1942,
+        "balloons": 0.1904,
+        "flowers": 0.1898,
+        "rice_bowl": 0.1891,
+        "stage": 0.1843,
+        "cake": 0.1783,
+        "bangles": 0.1764,
+        "building": 0.1656,
+        "conference_room": 0.1653
+      },
+      "negative": 0.2264
+    },
+    "fit-babyshower-friends-wide.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2542,
+        "sacred_thread": 0.2247,
+        "metti": 0.2235,
+        "thaali": 0.2192,
+        "flowers": 0.2155,
+        "rings": 0.2154,
+        "nilavilakku": 0.2144,
+        "cake": 0.2125,
+        "coconut": 0.2067,
+        "balloons": 0.2034,
+        "kalasam": 0.2025,
+        "mandap": 0.196,
+        "thambalam": 0.1955,
+        "plaque": 0.1909,
+        "kuthuvilakku": 0.1908,
+        "rice_bowl": 0.1873,
+        "kumkum": 0.1845,
+        "stage": 0.183,
+        "sandalwood": 0.1829,
+        "kolam": 0.179,
+        "bangles": 0.1771,
+        "building": 0.1619,
+        "conference_room": 0.1436
+      },
+      "negative": 0.2147
+    },
+    "fit-babyshower-mother-landscape.jpg": {
+      "source": "library",
+      "tags": [
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2589,
+        "thaali": 0.2491,
+        "nilavilakku": 0.2346,
+        "kalasam": 0.2246,
+        "kuthuvilakku": 0.2227,
+        "coconut": 0.2223,
+        "metti": 0.2221,
+        "rings": 0.2194,
+        "sacred_thread": 0.214,
+        "sandalwood": 0.2062,
+        "thambalam": 0.2043,
+        "kumkum": 0.2014,
+        "flowers": 0.2013,
+        "plaque": 0.1981,
+        "kolam": 0.1967,
+        "cake": 0.1904,
+        "rice_bowl": 0.1894,
+        "mandap": 0.1874,
+        "stage": 0.1831,
+        "bangles": 0.1828,
+        "conference_room": 0.1791,
+        "building": 0.1725,
+        "balloons": 0.1723
+      },
+      "negative": 0.1982
+    },
+    "fit-birthday-cake.jpg": {
+      "source": "library",
+      "tags": [
+        "cake"
+      ],
+      "scores": {
+        "cake": 0.2704,
+        "vilakku": 0.2364,
+        "sandalwood": 0.2148,
+        "kalasam": 0.2138,
+        "rings": 0.2134,
+        "coconut": 0.2119,
+        "nilavilakku": 0.2051,
+        "metti": 0.2044,
+        "balloons": 0.2008,
+        "flowers": 0.1994,
+        "kuthuvilakku": 0.1986,
+        "thaali": 0.196,
+        "stage": 0.1928,
+        "sacred_thread": 0.19,
+        "thambalam": 0.19,
+        "kumkum": 0.189,
+        "bangles": 0.1851,
+        "plaque": 0.1844,
+        "rice_bowl": 0.1806,
+        "kolam": 0.1683,
+        "building": 0.155,
+        "conference_room": 0.1356,
+        "mandap": 0.126
+      },
+      "negative": 0.2253
+    },
+    "fit-birthday-family-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2629,
+        "thaali": 0.2458,
+        "sandalwood": 0.2334,
+        "nilavilakku": 0.2304,
+        "rings": 0.2299,
+        "kuthuvilakku": 0.2264,
+        "cake": 0.2252,
+        "metti": 0.2235,
+        "mandap": 0.2206,
+        "coconut": 0.2195,
+        "kumkum": 0.2148,
+        "sacred_thread": 0.2132,
+        "kolam": 0.211,
+        "stage": 0.2087,
+        "kalasam": 0.2082,
+        "bangles": 0.2031,
+        "plaque": 0.2012,
+        "flowers": 0.2008,
+        "balloons": 0.1988,
+        "thambalam": 0.1951,
+        "rice_bowl": 0.1799,
+        "building": 0.1708,
+        "conference_room": 0.1461
+      },
+      "negative": 0.2164
+    },
+    "fit-birthday-friends-wide.jpg": {
+      "source": "library",
+      "tags": [
+        "cake"
+      ],
+      "scores": {
+        "cake": 0.2727,
+        "vilakku": 0.2513,
+        "nilavilakku": 0.2384,
+        "coconut": 0.2363,
+        "sandalwood": 0.2238,
+        "rice_bowl": 0.2208,
+        "kuthuvilakku": 0.2194,
+        "kalasam": 0.2148,
+        "rings": 0.2085,
+        "metti": 0.2059,
+        "thaali": 0.2035,
+        "balloons": 0.194,
+        "sacred_thread": 0.1901,
+        "thambalam": 0.19,
+        "kumkum": 0.1893,
+        "stage": 0.1891,
+        "plaque": 0.1874,
+        "flowers": 0.1867,
+        "bangles": 0.1725,
+        "building": 0.1712,
+        "kolam": 0.1626,
+        "mandap": 0.152,
+        "conference_room": 0.1452
+      },
+      "negative": 0.2186
+    },
+    "fit-birthday-friends.jpg": {
+      "source": "library",
+      "tags": [
+        "cake"
+      ],
+      "scores": {
+        "cake": 0.2805,
+        "vilakku": 0.237,
+        "rings": 0.2285,
+        "sandalwood": 0.2237,
+        "kuthuvilakku": 0.2233,
+        "nilavilakku": 0.2219,
+        "kalasam": 0.214,
+        "coconut": 0.2131,
+        "metti": 0.2075,
+        "thaali": 0.2062,
+        "thambalam": 0.2055,
+        "balloons": 0.2039,
+        "bangles": 0.2027,
+        "sacred_thread": 0.2021,
+        "kumkum": 0.1949,
+        "plaque": 0.1936,
+        "stage": 0.1879,
+        "rice_bowl": 0.1876,
+        "flowers": 0.1872,
+        "kolam": 0.1851,
+        "building": 0.159,
+        "conference_room": 0.1439,
+        "mandap": 0.1407
+      },
+      "negative": 0.2334
+    },
+    "fit-birthday-one-landscape.jpg": {
+      "source": "library",
+      "tags": [
+        "cake"
+      ],
+      "scores": {
+        "cake": 0.2795,
+        "flowers": 0.2399,
+        "kalasam": 0.2324,
+        "vilakku": 0.2323,
+        "coconut": 0.231,
+        "rings": 0.221,
+        "thaali": 0.2192,
+        "rice_bowl": 0.2178,
+        "sandalwood": 0.2156,
+        "nilavilakku": 0.2147,
+        "kuthuvilakku": 0.2086,
+        "metti": 0.2056,
+        "sacred_thread": 0.1982,
+        "stage": 0.1928,
+        "balloons": 0.1924,
+        "thambalam": 0.1905,
+        "kolam": 0.1891,
+        "plaque": 0.1856,
+        "bangles": 0.1818,
+        "kumkum": 0.1788,
+        "building": 0.1752,
+        "conference_room": 0.155,
+        "mandap": 0.1494
+      },
+      "negative": 0.2212
+    },
+    "fit-birthday-party-decor.jpg": {
+      "source": "library",
+      "tags": [
+        "balloons",
+        "cake"
+      ],
+      "scores": {
+        "cake": 0.3049,
+        "balloons": 0.2943,
+        "stage": 0.2289,
+        "metti": 0.2219,
+        "sandalwood": 0.2195,
+        "flowers": 0.2187,
+        "rings": 0.2118,
+        "mandap": 0.2023,
+        "vilakku": 0.1994,
+        "rice_bowl": 0.1983,
+        "coconut": 0.1936,
+        "sacred_thread": 0.1891,
+        "kumkum": 0.1874,
+        "plaque": 0.1865,
+        "thaali": 0.1841,
+        "bangles": 0.1805,
+        "building": 0.1802,
+        "kalasam": 0.1781,
+        "nilavilakku": 0.1768,
+        "kuthuvilakku": 0.1693,
+        "kolam": 0.1601,
+        "conference_room": 0.1563,
+        "thambalam": 0.1547
+      },
+      "negative": 0.213
+    },
+    "fit-birthday-person-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "cake"
+      ],
+      "scores": {
+        "cake": 0.2645,
+        "coconut": 0.2303,
+        "vilakku": 0.2276,
+        "kalasam": 0.2196,
+        "thaali": 0.2138,
+        "sandalwood": 0.2131,
+        "rings": 0.2114,
+        "nilavilakku": 0.2054,
+        "metti": 0.202,
+        "rice_bowl": 0.198,
+        "sacred_thread": 0.1973,
+        "balloons": 0.1939,
+        "flowers": 0.1897,
+        "kuthuvilakku": 0.1882,
+        "kolam": 0.1842,
+        "thambalam": 0.1834,
+        "plaque": 0.1824,
+        "kumkum": 0.1803,
+        "bangles": 0.1801,
+        "stage": 0.1739,
+        "building": 0.1678,
+        "conference_room": 0.1574,
+        "mandap": 0.1394
+      },
+      "negative": 0.2093
+    },
+    "fit-birthday-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.2715,
+        "vilakku": 0.2533,
+        "sacred_thread": 0.2336,
+        "rings": 0.2306,
+        "coconut": 0.2283,
+        "metti": 0.2259,
+        "sandalwood": 0.2254,
+        "kuthuvilakku": 0.2167,
+        "nilavilakku": 0.2157,
+        "kalasam": 0.2144,
+        "mandap": 0.2131,
+        "flowers": 0.2073,
+        "kumkum": 0.2055,
+        "balloons": 0.2039,
+        "thambalam": 0.2023,
+        "bangles": 0.1989,
+        "cake": 0.1984,
+        "stage": 0.1981,
+        "kolam": 0.1966,
+        "plaque": 0.1901,
+        "rice_bowl": 0.1766,
+        "building": 0.1737,
+        "conference_room": 0.1299
+      },
+      "negative": 0.2021
+    },
+    "fit-birthday-stage-landscape.jpg": {
+      "source": "library",
+      "tags": [
+        "metti",
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2668,
+        "thaali": 0.2566,
+        "metti": 0.2443,
+        "rings": 0.2426,
+        "nilavilakku": 0.2272,
+        "sandalwood": 0.2264,
+        "coconut": 0.2232,
+        "mandap": 0.2231,
+        "kumkum": 0.2214,
+        "cake": 0.2203,
+        "kuthuvilakku": 0.2202,
+        "sacred_thread": 0.2171,
+        "kolam": 0.2129,
+        "flowers": 0.2108,
+        "kalasam": 0.2097,
+        "thambalam": 0.2041,
+        "stage": 0.2024,
+        "plaque": 0.1985,
+        "bangles": 0.198,
+        "building": 0.1886,
+        "balloons": 0.1865,
+        "rice_bowl": 0.1848,
+        "conference_room": 0.1511
+      },
+      "negative": 0.2074
+    },
+    "fit-bride-full-length.jpg": {
+      "source": "library",
+      "tags": [
+        "mandap",
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.2664,
+        "mandap": 0.2625,
+        "vilakku": 0.2528,
+        "rings": 0.2465,
+        "metti": 0.2372,
+        "kumkum": 0.235,
+        "nilavilakku": 0.2328,
+        "sandalwood": 0.2322,
+        "sacred_thread": 0.2282,
+        "kuthuvilakku": 0.2281,
+        "coconut": 0.2221,
+        "flowers": 0.2081,
+        "stage": 0.2065,
+        "thambalam": 0.2018,
+        "bangles": 0.2008,
+        "kalasam": 0.1986,
+        "kolam": 0.1983,
+        "plaque": 0.1966,
+        "cake": 0.194,
+        "building": 0.1831,
+        "balloons": 0.1789,
+        "rice_bowl": 0.1733,
+        "conference_room": 0.1491
+      },
+      "negative": 0.2078
+    },
+    "fit-bride-landscape-headroom.jpg": {
+      "source": "library",
+      "tags": [
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.3091,
+        "rings": 0.2792,
+        "vilakku": 0.2611,
+        "metti": 0.25,
+        "thambalam": 0.2379,
+        "sandalwood": 0.2357,
+        "kuthuvilakku": 0.2325,
+        "sacred_thread": 0.2323,
+        "mandap": 0.23,
+        "kalasam": 0.228,
+        "kumkum": 0.2276,
+        "coconut": 0.2271,
+        "nilavilakku": 0.2255,
+        "bangles": 0.224,
+        "kolam": 0.2161,
+        "flowers": 0.2154,
+        "plaque": 0.2077,
+        "stage": 0.1971,
+        "rice_bowl": 0.1948,
+        "cake": 0.1891,
+        "building": 0.1817,
+        "balloons": 0.1648,
+        "conference_room": 0.1506
+      },
+      "negative": 0.2254
+    },
+    "fit-bride-parents-three.jpg": {
+      "source": "library",
+      "tags": [
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.271,
+        "vilakku": 0.257,
+        "rings": 0.253,
+        "mandap": 0.2447,
+        "metti": 0.2421,
+        "coconut": 0.2255,
+        "kumkum": 0.2233,
+        "sandalwood": 0.2202,
+        "sacred_thread": 0.2198,
+        "kuthuvilakku": 0.2192,
+        "nilavilakku": 0.2192,
+        "kalasam": 0.2148,
+        "thambalam": 0.2145,
+        "kolam": 0.2088,
+        "flowers": 0.205,
+        "plaque": 0.2027,
+        "bangles": 0.1993,
+        "stage": 0.1978,
+        "rice_bowl": 0.193,
+        "cake": 0.1926,
+        "building": 0.1844,
+        "balloons": 0.1726,
+        "conference_room": 0.1603
+      },
+      "negative": 0.2147
+    },
+    "fit-bride-traditional.jpg": {
+      "source": "library",
+      "tags": [
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.292,
+        "rings": 0.2746,
+        "vilakku": 0.2618,
+        "mandap": 0.2526,
+        "metti": 0.2525,
+        "kumkum": 0.2403,
+        "coconut": 0.2391,
+        "kalasam": 0.233,
+        "sacred_thread": 0.2297,
+        "thambalam": 0.2295,
+        "kuthuvilakku": 0.2257,
+        "sandalwood": 0.225,
+        "nilavilakku": 0.2213,
+        "bangles": 0.2172,
+        "flowers": 0.2072,
+        "kolam": 0.2051,
+        "plaque": 0.2019,
+        "cake": 0.1981,
+        "stage": 0.1967,
+        "building": 0.1912,
+        "rice_bowl": 0.1887,
+        "balloons": 0.1823,
+        "conference_room": 0.1466
+      },
+      "negative": 0.2264
+    },
+    "fit-bride-with-parents.jpg": {
+      "source": "library",
+      "tags": [
+        "rings",
+        "thaali"
+      ],
+      "scores": {
+        "thaali": 0.276,
+        "rings": 0.2655,
+        "vilakku": 0.2491,
+        "mandap": 0.2393,
+        "metti": 0.2373,
+        "coconut": 0.2254,
+        "kuthuvilakku": 0.2237,
+        "sacred_thread": 0.2232,
+        "sandalwood": 0.2226,
+        "nilavilakku": 0.2219,
+        "bangles": 0.2207,
+        "thambalam": 0.2189,
+        "kumkum": 0.2181,
+        "flowers": 0.2143,
+        "kalasam": 0.2123,
+        "kolam": 0.21,
+        "plaque": 0.2008,
+        "stage": 0.198,
+        "building": 0.1925,
+        "cake": 0.1864,
+        "rice_bowl": 0.1851,
+        "balloons": 0.181,
+        "conference_room": 0.1497
+      },
+      "negative": 0.2275
+    },
+    "fit-ceo-portrait.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2392,
+        "thaali": 0.2265,
+        "nilavilakku": 0.2197,
+        "rings": 0.2133,
+        "kuthuvilakku": 0.2098,
+        "coconut": 0.2046,
+        "plaque": 0.2025,
+        "stage": 0.2001,
+        "kalasam": 0.199,
+        "sandalwood": 0.1975,
+        "conference_room": 0.197,
+        "sacred_thread": 0.1949,
+        "rice_bowl": 0.1926,
+        "kumkum": 0.1923,
+        "metti": 0.1916,
+        "bangles": 0.1875,
+        "thambalam": 0.1875,
+        "flowers": 0.1815,
+        "kolam": 0.1787,
+        "cake": 0.1781,
+        "building": 0.177,
+        "mandap": 0.1504,
+        "balloons": 0.1422
+      },
+      "negative": 0.2043
+    },
+    "fit-coconut-kalasam.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "coconut",
+        "flowers",
+        "kalasam"
+      ],
+      "scores": {
+        "kalasam": 0.3493,
+        "coconut": 0.2993,
+        "flowers": 0.2917,
+        "nilavilakku": 0.2806,
+        "kuthuvilakku": 0.277,
+        "vilakku": 0.2744,
+        "thambalam": 0.2535,
+        "rings": 0.2456,
+        "sacred_thread": 0.2443,
+        "sandalwood": 0.243,
+        "thaali": 0.2355,
+        "metti": 0.228,
+        "kumkum": 0.2235,
+        "rice_bowl": 0.211,
+        "plaque": 0.198,
+        "kolam": 0.1962,
+        "mandap": 0.1961,
+        "cake": 0.1956,
+        "bangles": 0.1932,
+        "balloons": 0.1846,
+        "stage": 0.178,
+        "building": 0.175,
+        "conference_room": 0.1389
+      },
+      "negative": 0.2361,
+      "clip_tags": [
+        "coconut",
+        "flowers",
+        "kalasam",
+        "kuthuvilakku",
+        "nilavilakku",
+        "vilakku"
+      ],
+      "visual": {
+        "remove": [
+          "vilakku",
+          "kuthuvilakku",
+          "nilavilakku"
+        ],
+        "add": [],
+        "note": "coconut on a kalasam with marigolds, no lamp"
+      }
+    },
+    "fit-corporate-ceo-wide.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2372,
+        "stage": 0.2269,
+        "thaali": 0.2208,
+        "rings": 0.215,
+        "sandalwood": 0.2145,
+        "plaque": 0.2123,
+        "coconut": 0.2106,
+        "kalasam": 0.2098,
+        "conference_room": 0.2087,
+        "metti": 0.2084,
+        "building": 0.205,
+        "rice_bowl": 0.2014,
+        "kuthuvilakku": 0.1992,
+        "kumkum": 0.1936,
+        "nilavilakku": 0.193,
+        "flowers": 0.1923,
+        "bangles": 0.1901,
+        "thambalam": 0.1893,
+        "sacred_thread": 0.1883,
+        "cake": 0.1844,
+        "kolam": 0.1843,
+        "mandap": 0.1788,
+        "balloons": 0.1587
+      },
+      "negative": 0.2025
+    },
+    "fit-corporate-colleague-portrait.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2291,
+        "metti": 0.2132,
+        "sandalwood": 0.2112,
+        "nilavilakku": 0.21,
+        "thaali": 0.206,
+        "sacred_thread": 0.2053,
+        "coconut": 0.2036,
+        "kuthuvilakku": 0.1999,
+        "conference_room": 0.1959,
+        "flowers": 0.1944,
+        "rings": 0.1942,
+        "rice_bowl": 0.1904,
+        "kalasam": 0.1871,
+        "plaque": 0.1854,
+        "building": 0.1819,
+        "thambalam": 0.1801,
+        "cake": 0.1799,
+        "kumkum": 0.1789,
+        "kolam": 0.1706,
+        "stage": 0.1698,
+        "mandap": 0.1618,
+        "bangles": 0.1613,
+        "balloons": 0.1609
+      },
+      "negative": 0.1955
+    },
+    "fit-corporate-lobby-wide.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "metti": 0.2202,
+        "coconut": 0.2124,
+        "vilakku": 0.203,
+        "sandalwood": 0.2015,
+        "rings": 0.1988,
+        "rice_bowl": 0.191,
+        "sacred_thread": 0.1866,
+        "building": 0.1848,
+        "thaali": 0.1837,
+        "kumkum": 0.1825,
+        "plaque": 0.1811,
+        "conference_room": 0.1782,
+        "bangles": 0.177,
+        "flowers": 0.1759,
+        "nilavilakku": 0.1731,
+        "cake": 0.1676,
+        "stage": 0.1643,
+        "kalasam": 0.1634,
+        "kuthuvilakku": 0.161,
+        "balloons": 0.1561,
+        "thambalam": 0.1542,
+        "kolam": 0.1469,
+        "mandap": 0.1312
+      },
+      "negative": 0.2152
+    },
+    "fit-corporate-pair-portrait.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "rings": 0.2127,
+        "vilakku": 0.2045,
+        "metti": 0.2029,
+        "coconut": 0.1965,
+        "rice_bowl": 0.1962,
+        "thaali": 0.196,
+        "sandalwood": 0.1911,
+        "flowers": 0.1852,
+        "plaque": 0.1829,
+        "building": 0.1823,
+        "cake": 0.1814,
+        "sacred_thread": 0.1777,
+        "nilavilakku": 0.1776,
+        "conference_room": 0.1767,
+        "bangles": 0.1763,
+        "kalasam": 0.1721,
+        "kumkum": 0.1709,
+        "kuthuvilakku": 0.1669,
+        "stage": 0.1659,
+        "balloons": 0.157,
+        "mandap": 0.1569,
+        "thambalam": 0.152,
+        "kolam": 0.1352
+      },
+      "negative": 0.2063
+    },
+    "fit-corporate-speaker-landscape.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2274,
+        "rings": 0.2249,
+        "plaque": 0.2163,
+        "nilavilakku": 0.2162,
+        "conference_room": 0.2137,
+        "bangles": 0.2108,
+        "metti": 0.2098,
+        "rice_bowl": 0.209,
+        "kuthuvilakku": 0.2087,
+        "coconut": 0.2085,
+        "sandalwood": 0.208,
+        "stage": 0.2054,
+        "kalasam": 0.2019,
+        "thaali": 0.2018,
+        "building": 0.1978,
+        "flowers": 0.1914,
+        "cake": 0.1831,
+        "sacred_thread": 0.1822,
+        "thambalam": 0.182,
+        "kumkum": 0.1802,
+        "kolam": 0.1711,
+        "mandap": 0.1595,
+        "balloons": 0.1456
+      },
+      "negative": 0.2139
+    },
+    "fit-corporate-stage-decor.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "conference_room",
+        "stage"
+      ],
+      "scores": {
+        "conference_room": 0.3057,
+        "stage": 0.2586,
+        "building": 0.2322,
+        "sacred_thread": 0.2234,
+        "flowers": 0.2225,
+        "nilavilakku": 0.2162,
+        "plaque": 0.2158,
+        "mandap": 0.2155,
+        "kuthuvilakku": 0.2098,
+        "bangles": 0.2003,
+        "metti": 0.1967,
+        "vilakku": 0.1964,
+        "rings": 0.1964,
+        "sandalwood": 0.1906,
+        "rice_bowl": 0.1793,
+        "balloons": 0.1783,
+        "coconut": 0.1765,
+        "cake": 0.1668,
+        "thaali": 0.1659,
+        "kalasam": 0.1653,
+        "thambalam": 0.1506,
+        "kumkum": 0.1476,
+        "kolam": 0.1469
+      },
+      "negative": 0.2064
+    },
+    "fit-corporate-stage.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2407,
+        "conference_room": 0.2306,
+        "nilavilakku": 0.2289,
+        "kuthuvilakku": 0.2201,
+        "sacred_thread": 0.2147,
+        "thaali": 0.2142,
+        "stage": 0.2139,
+        "rings": 0.2033,
+        "coconut": 0.2031,
+        "plaque": 0.2006,
+        "bangles": 0.1993,
+        "metti": 0.199,
+        "kalasam": 0.197,
+        "rice_bowl": 0.197,
+        "sandalwood": 0.194,
+        "building": 0.1863,
+        "thambalam": 0.1788,
+        "kumkum": 0.1772,
+        "flowers": 0.1767,
+        "cake": 0.1681,
+        "mandap": 0.1677,
+        "balloons": 0.1653,
+        "kolam": 0.1572
+      },
+      "negative": 0.2115
+    },
+    "fit-corporate-team.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2548,
+        "thaali": 0.2359,
+        "coconut": 0.2279,
+        "nilavilakku": 0.2181,
+        "metti": 0.2143,
+        "sandalwood": 0.2139,
+        "sacred_thread": 0.2134,
+        "rings": 0.2122,
+        "kuthuvilakku": 0.209,
+        "rice_bowl": 0.2061,
+        "kalasam": 0.2039,
+        "plaque": 0.2018,
+        "kumkum": 0.2005,
+        "conference_room": 0.2,
+        "kolam": 0.1979,
+        "thambalam": 0.1968,
+        "mandap": 0.193,
+        "bangles": 0.193,
+        "flowers": 0.1819,
+        "cake": 0.1816,
+        "building": 0.1813,
+        "stage": 0.1801,
+        "balloons": 0.1733
+      },
+      "negative": 0.2165
+    },
+    "fit-couple-candid.jpg": {
+      "source": "library",
+      "tags": [
+        "rings",
+        "vilakku"
+      ],
+      "scores": {
+        "rings": 0.2545,
+        "vilakku": 0.2538,
+        "mandap": 0.2519,
+        "thaali": 0.2517,
+        "metti": 0.2439,
+        "kalasam": 0.2265,
+        "sacred_thread": 0.2194,
+        "kolam": 0.2139,
+        "flowers": 0.2125,
+        "kumkum": 0.2112,
+        "coconut": 0.21,
+        "nilavilakku": 0.209,
+        "sandalwood": 0.2066,
+        "thambalam": 0.205,
+        "stage": 0.2013,
+        "kuthuvilakku": 0.2012,
+        "bangles": 0.2002,
+        "plaque": 0.1918,
+        "rice_bowl": 0.1857,
+        "cake": 0.184,
+        "building": 0.1758,
+        "balloons": 0.1635,
+        "conference_room": 0.1418
+      },
+      "negative": 0.2169
+    },
+    "fit-couple-garland.jpg": {
+      "source": "library",
+      "tags": [
+        "mandap",
+        "metti",
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2663,
+        "mandap": 0.2645,
+        "metti": 0.2607,
+        "rings": 0.2574,
+        "thaali": 0.2508,
+        "thambalam": 0.2308,
+        "kalasam": 0.2267,
+        "kuthuvilakku": 0.2232,
+        "flowers": 0.2225,
+        "sacred_thread": 0.2198,
+        "nilavilakku": 0.2124,
+        "kumkum": 0.2083,
+        "coconut": 0.2082,
+        "stage": 0.2011,
+        "sandalwood": 0.1997,
+        "bangles": 0.1955,
+        "plaque": 0.1953,
+        "rice_bowl": 0.1943,
+        "kolam": 0.1877,
+        "cake": 0.1876,
+        "building": 0.1685,
+        "balloons": 0.1483,
+        "conference_room": 0.1328
+      },
+      "negative": 0.2101
+    },
+    "fit-couple-muhurtham.jpg": {
+      "source": "library",
+      "tags": [
+        "mandap"
+      ],
+      "scores": {
+        "mandap": 0.2691,
+        "vilakku": 0.2633,
+        "rings": 0.2556,
+        "thaali": 0.2512,
+        "metti": 0.2502,
+        "thambalam": 0.248,
+        "sacred_thread": 0.2325,
+        "nilavilakku": 0.2289,
+        "kalasam": 0.2277,
+        "kuthuvilakku": 0.2253,
+        "kumkum": 0.2195,
+        "sandalwood": 0.216,
+        "stage": 0.2062,
+        "flowers": 0.2032,
+        "bangles": 0.2028,
+        "coconut": 0.1937,
+        "kolam": 0.1937,
+        "plaque": 0.1886,
+        "rice_bowl": 0.1828,
+        "cake": 0.1642,
+        "building": 0.1606,
+        "balloons": 0.1474,
+        "conference_room": 0.1474
+      },
+      "negative": 0.2301
+    },
+    "fit-couple-portrait-headroom.jpg": {
+      "source": "library",
+      "tags": [
+        "mandap",
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.2644,
+        "mandap": 0.2636,
+        "rings": 0.2515,
+        "vilakku": 0.249,
+        "metti": 0.2455,
+        "kumkum": 0.226,
+        "flowers": 0.223,
+        "coconut": 0.222,
+        "kolam": 0.2213,
+        "kalasam": 0.2209,
+        "sacred_thread": 0.2209,
+        "sandalwood": 0.2111,
+        "stage": 0.2106,
+        "kuthuvilakku": 0.2084,
+        "nilavilakku": 0.2073,
+        "plaque": 0.2048,
+        "thambalam": 0.2048,
+        "cake": 0.1999,
+        "rice_bowl": 0.1893,
+        "bangles": 0.1863,
+        "building": 0.1716,
+        "balloons": 0.1689,
+        "conference_room": 0.1344
+      },
+      "negative": 0.2114
+    },
+    "fit-couple-walking.jpg": {
+      "source": "library",
+      "tags": [
+        "mandap",
+        "rings",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2623,
+        "mandap": 0.262,
+        "rings": 0.251,
+        "metti": 0.2459,
+        "thaali": 0.2436,
+        "nilavilakku": 0.2249,
+        "kalasam": 0.2246,
+        "coconut": 0.2245,
+        "kuthuvilakku": 0.2215,
+        "thambalam": 0.2163,
+        "flowers": 0.2142,
+        "sandalwood": 0.2128,
+        "sacred_thread": 0.2127,
+        "kolam": 0.2108,
+        "kumkum": 0.2088,
+        "stage": 0.2041,
+        "bangles": 0.1998,
+        "plaque": 0.1971,
+        "rice_bowl": 0.1939,
+        "cake": 0.1908,
+        "building": 0.18,
+        "balloons": 0.1642,
+        "conference_room": 0.1438
+      },
+      "negative": 0.2131
+    },
+    "fit-emcee-one.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "stage": 0.2156,
+        "coconut": 0.2073,
+        "rings": 0.2056,
+        "metti": 0.2056,
+        "sandalwood": 0.2048,
+        "vilakku": 0.2045,
+        "nilavilakku": 0.2013,
+        "conference_room": 0.1995,
+        "kuthuvilakku": 0.1969,
+        "flowers": 0.1958,
+        "sacred_thread": 0.1953,
+        "rice_bowl": 0.1926,
+        "thaali": 0.1885,
+        "balloons": 0.1871,
+        "building": 0.1868,
+        "cake": 0.1856,
+        "plaque": 0.1846,
+        "bangles": 0.1813,
+        "kumkum": 0.1796,
+        "kalasam": 0.1677,
+        "thambalam": 0.1672,
+        "mandap": 0.1647,
+        "kolam": 0.161
+      },
+      "negative": 0.2134
+    },
+    "fit-engagement-bride-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.278,
+        "vilakku": 0.2673,
+        "nilavilakku": 0.2529,
+        "kuthuvilakku": 0.2434,
+        "sacred_thread": 0.2428,
+        "kalasam": 0.2367,
+        "rings": 0.233,
+        "sandalwood": 0.2323,
+        "metti": 0.2251,
+        "thambalam": 0.2176,
+        "kumkum": 0.2169,
+        "coconut": 0.2155,
+        "plaque": 0.207,
+        "bangles": 0.1993,
+        "kolam": 0.196,
+        "mandap": 0.1932,
+        "flowers": 0.1929,
+        "cake": 0.1926,
+        "rice_bowl": 0.1912,
+        "stage": 0.1849,
+        "balloons": 0.1783,
+        "building": 0.1737,
+        "conference_room": 0.1484
+      },
+      "negative": 0.2204
+    },
+    "fit-engagement-bride-wide.jpg": {
+      "source": "library",
+      "tags": [
+        "kuthuvilakku",
+        "nilavilakku",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2697,
+        "thaali": 0.267,
+        "nilavilakku": 0.2461,
+        "kuthuvilakku": 0.2461,
+        "kalasam": 0.2399,
+        "sacred_thread": 0.234,
+        "sandalwood": 0.2287,
+        "metti": 0.2284,
+        "rings": 0.2262,
+        "coconut": 0.2249,
+        "thambalam": 0.2165,
+        "kumkum": 0.2156,
+        "bangles": 0.2,
+        "flowers": 0.1989,
+        "kolam": 0.1973,
+        "plaque": 0.1951,
+        "mandap": 0.1911,
+        "cake": 0.1842,
+        "balloons": 0.1828,
+        "rice_bowl": 0.1798,
+        "stage": 0.1785,
+        "building": 0.1772,
+        "conference_room": 0.1614
+      },
+      "negative": 0.2077
+    },
+    "fit-engagement-family-wide.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2503,
+        "mandap": 0.243,
+        "rings": 0.2346,
+        "thaali": 0.2341,
+        "coconut": 0.2314,
+        "sandalwood": 0.2295,
+        "metti": 0.2294,
+        "sacred_thread": 0.2161,
+        "nilavilakku": 0.2142,
+        "kalasam": 0.2114,
+        "kumkum": 0.2082,
+        "plaque": 0.2046,
+        "kuthuvilakku": 0.2031,
+        "kolam": 0.2,
+        "stage": 0.1992,
+        "flowers": 0.1986,
+        "rice_bowl": 0.197,
+        "bangles": 0.1915,
+        "thambalam": 0.1876,
+        "cake": 0.1867,
+        "building": 0.1775,
+        "balloons": 0.1743,
+        "conference_room": 0.1556
+      },
+      "negative": 0.212
+    },
+    "fit-engagement-groom-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2463,
+        "coconut": 0.2426,
+        "sacred_thread": 0.2387,
+        "thaali": 0.2249,
+        "sandalwood": 0.2246,
+        "rings": 0.2204,
+        "metti": 0.2172,
+        "kalasam": 0.211,
+        "rice_bowl": 0.2094,
+        "nilavilakku": 0.2072,
+        "kumkum": 0.1984,
+        "kolam": 0.1965,
+        "kuthuvilakku": 0.1956,
+        "thambalam": 0.1923,
+        "mandap": 0.1919,
+        "bangles": 0.1899,
+        "flowers": 0.1866,
+        "cake": 0.1802,
+        "building": 0.1787,
+        "plaque": 0.1715,
+        "stage": 0.171,
+        "balloons": 0.1526,
+        "conference_room": 0.1375
+      },
+      "negative": 0.2083
+    },
+    "fit-engagement-groom-wide.jpg": {
+      "source": "library",
+      "tags": [
+        "coconut",
+        "sacred_thread",
+        "vilakku"
+      ],
+      "scores": {
+        "sacred_thread": 0.2433,
+        "coconut": 0.2418,
+        "vilakku": 0.2412,
+        "sandalwood": 0.2246,
+        "metti": 0.224,
+        "kalasam": 0.219,
+        "nilavilakku": 0.2169,
+        "thaali": 0.2163,
+        "rice_bowl": 0.202,
+        "rings": 0.1974,
+        "kumkum": 0.1934,
+        "kolam": 0.1907,
+        "kuthuvilakku": 0.1895,
+        "thambalam": 0.1817,
+        "flowers": 0.179,
+        "mandap": 0.178,
+        "building": 0.1767,
+        "cake": 0.1754,
+        "stage": 0.1706,
+        "bangles": 0.17,
+        "plaque": 0.1611,
+        "balloons": 0.1605,
+        "conference_room": 0.1432
+      },
+      "negative": 0.1931
+    },
+    "fit-engagement-ring-ceremony.jpg": {
+      "source": "library",
+      "tags": [
+        "flowers",
+        "metti",
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "rings": 0.2752,
+        "thaali": 0.2675,
+        "vilakku": 0.2624,
+        "flowers": 0.2573,
+        "metti": 0.2546,
+        "sacred_thread": 0.2394,
+        "kalasam": 0.2388,
+        "mandap": 0.2312,
+        "cake": 0.2169,
+        "thambalam": 0.2145,
+        "nilavilakku": 0.2133,
+        "coconut": 0.212,
+        "sandalwood": 0.2114,
+        "kuthuvilakku": 0.2055,
+        "bangles": 0.2053,
+        "plaque": 0.2047,
+        "stage": 0.1995,
+        "rice_bowl": 0.1969,
+        "kumkum": 0.1938,
+        "kolam": 0.1873,
+        "balloons": 0.1748,
+        "building": 0.1729,
+        "conference_room": 0.1543
+      },
+      "negative": 0.2188
+    },
+    "fit-engagement-ring-still.jpg": {
+      "source": "library",
+      "tags": [
+        "flowers",
+        "rings"
+      ],
+      "scores": {
+        "rings": 0.3046,
+        "flowers": 0.2596,
+        "metti": 0.2563,
+        "sacred_thread": 0.2383,
+        "cake": 0.226,
+        "bangles": 0.2191,
+        "thaali": 0.2179,
+        "sandalwood": 0.2126,
+        "plaque": 0.204,
+        "mandap": 0.2032,
+        "stage": 0.2001,
+        "thambalam": 0.1996,
+        "vilakku": 0.1983,
+        "rice_bowl": 0.1975,
+        "kumkum": 0.1963,
+        "kalasam": 0.1783,
+        "kolam": 0.1767,
+        "coconut": 0.1764,
+        "nilavilakku": 0.175,
+        "kuthuvilakku": 0.1743,
+        "building": 0.1697,
+        "balloons": 0.1672,
+        "conference_room": 0.1278
+      },
+      "negative": 0.2265,
+      "clip_tags": [
+        "rings"
+      ],
+      "visual": {
+        "remove": [],
+        "add": [
+          "flowers"
+        ],
+        "note": "two gold rings on white roses"
+      }
+    },
+    "fit-engagement-rings.jpg": {
+      "source": "library",
+      "tags": [
+        "mandap",
+        "metti",
+        "rings",
+        "thaali",
+        "thambalam"
+      ],
+      "scores": {
+        "rings": 0.2791,
+        "thaali": 0.2701,
+        "thambalam": 0.2657,
+        "metti": 0.2598,
+        "mandap": 0.256,
+        "flowers": 0.254,
+        "vilakku": 0.2474,
+        "kalasam": 0.2446,
+        "kumkum": 0.2316,
+        "bangles": 0.2286,
+        "sacred_thread": 0.2283,
+        "kuthuvilakku": 0.2257,
+        "nilavilakku": 0.2162,
+        "stage": 0.2084,
+        "sandalwood": 0.204,
+        "rice_bowl": 0.203,
+        "kolam": 0.202,
+        "coconut": 0.2005,
+        "plaque": 0.1971,
+        "cake": 0.1888,
+        "building": 0.1637,
+        "balloons": 0.1558,
+        "conference_room": 0.1421
+      },
+      "negative": 0.2198
+    },
+    "fit-engagement-walk-wide.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2449,
+        "metti": 0.2373,
+        "mandap": 0.2341,
+        "thaali": 0.2198,
+        "nilavilakku": 0.2197,
+        "rings": 0.2185,
+        "sacred_thread": 0.2159,
+        "sandalwood": 0.2151,
+        "coconut": 0.2125,
+        "kalasam": 0.2084,
+        "kolam": 0.1995,
+        "flowers": 0.1993,
+        "kuthuvilakku": 0.1987,
+        "kumkum": 0.1977,
+        "plaque": 0.1956,
+        "bangles": 0.1919,
+        "thambalam": 0.1905,
+        "rice_bowl": 0.188,
+        "stage": 0.1757,
+        "building": 0.1753,
+        "balloons": 0.1737,
+        "cake": 0.1728,
+        "conference_room": 0.1338
+      },
+      "negative": 0.2085
+    },
+    "fit-family-group.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "thaali": 0.2444,
+        "vilakku": 0.2432,
+        "rings": 0.2421,
+        "sandalwood": 0.2371,
+        "metti": 0.2256,
+        "mandap": 0.2247,
+        "coconut": 0.2213,
+        "kalasam": 0.209,
+        "kumkum": 0.2042,
+        "nilavilakku": 0.2033,
+        "sacred_thread": 0.2028,
+        "plaque": 0.1985,
+        "flowers": 0.198,
+        "stage": 0.198,
+        "kolam": 0.1972,
+        "kuthuvilakku": 0.1958,
+        "rice_bowl": 0.194,
+        "thambalam": 0.1928,
+        "bangles": 0.1865,
+        "building": 0.1754,
+        "cake": 0.1743,
+        "balloons": 0.1562,
+        "conference_room": 0.1483
+      },
+      "negative": 0.2143
+    },
+    "fit-friends-candid.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2325,
+        "metti": 0.2179,
+        "mandap": 0.2172,
+        "rings": 0.2146,
+        "thaali": 0.2125,
+        "coconut": 0.2086,
+        "sandalwood": 0.2064,
+        "kumkum": 0.1986,
+        "sacred_thread": 0.1972,
+        "kalasam": 0.1952,
+        "rice_bowl": 0.1916,
+        "flowers": 0.1882,
+        "plaque": 0.1881,
+        "stage": 0.1813,
+        "nilavilakku": 0.181,
+        "kolam": 0.1806,
+        "bangles": 0.1755,
+        "balloons": 0.1752,
+        "thambalam": 0.1749,
+        "building": 0.1736,
+        "cake": 0.1709,
+        "kuthuvilakku": 0.1595,
+        "conference_room": 0.1472
+      },
+      "negative": 0.2038
+    },
+    "fit-grandparents-with-baby.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2226,
+        "rings": 0.214,
+        "thaali": 0.2121,
+        "sandalwood": 0.211,
+        "kalasam": 0.2106,
+        "nilavilakku": 0.2083,
+        "coconut": 0.2069,
+        "sacred_thread": 0.2035,
+        "metti": 0.1904,
+        "rice_bowl": 0.19,
+        "flowers": 0.1893,
+        "plaque": 0.1889,
+        "kumkum": 0.188,
+        "kolam": 0.1842,
+        "kuthuvilakku": 0.1817,
+        "thambalam": 0.1715,
+        "cake": 0.1712,
+        "stage": 0.1698,
+        "bangles": 0.1661,
+        "mandap": 0.1654,
+        "balloons": 0.1653,
+        "conference_room": 0.1516,
+        "building": 0.1506
+      },
+      "negative": 0.2065
+    },
+    "fit-groom-full-length.jpg": {
+      "source": "library",
+      "tags": [
+        "mandap",
+        "metti",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "mandap": 0.2764,
+        "metti": 0.2577,
+        "vilakku": 0.2549,
+        "thaali": 0.2537,
+        "coconut": 0.2379,
+        "rings": 0.2349,
+        "sacred_thread": 0.2347,
+        "nilavilakku": 0.232,
+        "sandalwood": 0.2255,
+        "kuthuvilakku": 0.2221,
+        "flowers": 0.2209,
+        "stage": 0.2189,
+        "kalasam": 0.2185,
+        "kolam": 0.2152,
+        "kumkum": 0.2065,
+        "rice_bowl": 0.1999,
+        "cake": 0.1996,
+        "thambalam": 0.1962,
+        "plaque": 0.1858,
+        "bangles": 0.18,
+        "building": 0.1781,
+        "balloons": 0.1728,
+        "conference_room": 0.157
+      },
+      "negative": 0.2176
+    },
+    "fit-groom-landscape-headroom.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2469,
+        "coconut": 0.2375,
+        "thaali": 0.2353,
+        "kalasam": 0.223,
+        "sandalwood": 0.2208,
+        "rings": 0.219,
+        "nilavilakku": 0.2162,
+        "metti": 0.2077,
+        "building": 0.2056,
+        "kuthuvilakku": 0.1997,
+        "kumkum": 0.1969,
+        "sacred_thread": 0.1967,
+        "rice_bowl": 0.1929,
+        "stage": 0.1923,
+        "mandap": 0.1901,
+        "plaque": 0.19,
+        "kolam": 0.1885,
+        "thambalam": 0.1884,
+        "flowers": 0.1883,
+        "cake": 0.1856,
+        "bangles": 0.168,
+        "balloons": 0.1679,
+        "conference_room": 0.1659
+      },
+      "negative": 0.2118
+    },
+    "fit-groom-traditional.jpg": {
+      "source": "library",
+      "tags": [
+        "mandap",
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.2889,
+        "vilakku": 0.2692,
+        "mandap": 0.2589,
+        "rings": 0.255,
+        "kuthuvilakku": 0.237,
+        "metti": 0.2355,
+        "sacred_thread": 0.2333,
+        "thambalam": 0.2301,
+        "nilavilakku": 0.2259,
+        "kalasam": 0.2239,
+        "flowers": 0.2163,
+        "coconut": 0.2155,
+        "sandalwood": 0.2145,
+        "kumkum": 0.213,
+        "kolam": 0.2049,
+        "stage": 0.2014,
+        "plaque": 0.1985,
+        "bangles": 0.1922,
+        "rice_bowl": 0.1855,
+        "cake": 0.1807,
+        "building": 0.1715,
+        "balloons": 0.151,
+        "conference_room": 0.1337
+      },
+      "negative": 0.2041
+    },
+    "fit-groom-with-parents.jpg": {
+      "source": "library",
+      "tags": [
+        "mandap",
+        "metti",
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.277,
+        "vilakku": 0.2691,
+        "metti": 0.266,
+        "rings": 0.2594,
+        "mandap": 0.2504,
+        "thambalam": 0.2417,
+        "flowers": 0.2395,
+        "kuthuvilakku": 0.2322,
+        "sacred_thread": 0.2311,
+        "kalasam": 0.2215,
+        "nilavilakku": 0.2213,
+        "kolam": 0.2201,
+        "kumkum": 0.2198,
+        "sandalwood": 0.2161,
+        "coconut": 0.2159,
+        "stage": 0.2145,
+        "plaque": 0.2105,
+        "bangles": 0.2093,
+        "rice_bowl": 0.2022,
+        "cake": 0.1992,
+        "building": 0.1745,
+        "balloons": 0.1604,
+        "conference_room": 0.1532
+      },
+      "negative": 0.2145
+    },
+    "fit-housewarming-couple-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "kalasam",
+        "kuthuvilakku",
+        "nilavilakku",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "kuthuvilakku": 0.2789,
+        "vilakku": 0.2787,
+        "kalasam": 0.2633,
+        "thaali": 0.2631,
+        "nilavilakku": 0.2602,
+        "thambalam": 0.2416,
+        "rings": 0.2392,
+        "sacred_thread": 0.2338,
+        "sandalwood": 0.2296,
+        "coconut": 0.2269,
+        "metti": 0.2253,
+        "plaque": 0.2154,
+        "mandap": 0.2108,
+        "kumkum": 0.2001,
+        "bangles": 0.1991,
+        "rice_bowl": 0.1985,
+        "flowers": 0.1858,
+        "stage": 0.1809,
+        "kolam": 0.1793,
+        "cake": 0.1772,
+        "building": 0.1754,
+        "balloons": 0.1501,
+        "conference_room": 0.1382
+      },
+      "negative": 0.2106
+    },
+    "fit-housewarming-door.jpg": {
+      "source": "library",
+      "tags": [
+        "kuthuvilakku",
+        "nilavilakku",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2986,
+        "kuthuvilakku": 0.2929,
+        "nilavilakku": 0.2821,
+        "mandap": 0.2583,
+        "thambalam": 0.2533,
+        "kalasam": 0.2502,
+        "sacred_thread": 0.245,
+        "flowers": 0.2429,
+        "metti": 0.2413,
+        "rings": 0.2383,
+        "thaali": 0.2348,
+        "sandalwood": 0.2228,
+        "coconut": 0.2145,
+        "stage": 0.213,
+        "kolam": 0.2092,
+        "kumkum": 0.209,
+        "bangles": 0.2022,
+        "plaque": 0.2005,
+        "rice_bowl": 0.1927,
+        "cake": 0.1866,
+        "building": 0.1835,
+        "balloons": 0.1673,
+        "conference_room": 0.1436
+      },
+      "negative": 0.2271
+    },
+    "fit-housewarming-elder-portrait.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2393,
+        "coconut": 0.2344,
+        "nilavilakku": 0.2192,
+        "kalasam": 0.2191,
+        "thaali": 0.2158,
+        "sacred_thread": 0.2156,
+        "sandalwood": 0.208,
+        "rice_bowl": 0.2074,
+        "rings": 0.2061,
+        "thambalam": 0.2061,
+        "kuthuvilakku": 0.2036,
+        "metti": 0.2015,
+        "plaque": 0.1997,
+        "kolam": 0.1981,
+        "building": 0.1894,
+        "flowers": 0.1814,
+        "kumkum": 0.1809,
+        "bangles": 0.1801,
+        "cake": 0.1774,
+        "stage": 0.1675,
+        "conference_room": 0.1666,
+        "mandap": 0.1649,
+        "balloons": 0.1639
+      },
+      "negative": 0.2076
+    },
+    "fit-housewarming-family-wide.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2562,
+        "thaali": 0.2492,
+        "nilavilakku": 0.2321,
+        "metti": 0.2295,
+        "coconut": 0.2291,
+        "sandalwood": 0.222,
+        "kuthuvilakku": 0.2216,
+        "sacred_thread": 0.2189,
+        "mandap": 0.2187,
+        "rings": 0.2131,
+        "kumkum": 0.2127,
+        "kolam": 0.2121,
+        "thambalam": 0.2038,
+        "kalasam": 0.1988,
+        "rice_bowl": 0.1973,
+        "flowers": 0.1957,
+        "stage": 0.1909,
+        "plaque": 0.1896,
+        "building": 0.1798,
+        "cake": 0.1782,
+        "bangles": 0.1756,
+        "balloons": 0.1581,
+        "conference_room": 0.1466
+      },
+      "negative": 0.2194
+    },
+    "fit-housewarming-guests-wide.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.242,
+        "sacred_thread": 0.2278,
+        "thaali": 0.2255,
+        "metti": 0.2255,
+        "rings": 0.2247,
+        "nilavilakku": 0.2221,
+        "mandap": 0.2218,
+        "flowers": 0.2217,
+        "coconut": 0.2159,
+        "kolam": 0.2107,
+        "rice_bowl": 0.2099,
+        "kalasam": 0.2089,
+        "sandalwood": 0.208,
+        "kuthuvilakku": 0.204,
+        "thambalam": 0.2036,
+        "plaque": 0.1981,
+        "bangles": 0.1885,
+        "cake": 0.187,
+        "building": 0.1858,
+        "stage": 0.185,
+        "kumkum": 0.1825,
+        "balloons": 0.1612,
+        "conference_room": 0.1512
+      },
+      "negative": 0.2155
+    },
+    "fit-housewarming-kolam-decor.jpg": {
+      "source": "library",
+      "tags": [
+        "kolam",
+        "kuthuvilakku",
+        "vilakku"
+      ],
+      "scores": {
+        "kolam": 0.3502,
+        "vilakku": 0.2793,
+        "kuthuvilakku": 0.2682,
+        "thambalam": 0.259,
+        "nilavilakku": 0.2512,
+        "kalasam": 0.2504,
+        "flowers": 0.2406,
+        "metti": 0.2404,
+        "sacred_thread": 0.2319,
+        "building": 0.2312,
+        "rings": 0.2258,
+        "thaali": 0.225,
+        "plaque": 0.2204,
+        "stage": 0.2193,
+        "mandap": 0.2156,
+        "sandalwood": 0.2117,
+        "coconut": 0.2068,
+        "kumkum": 0.1995,
+        "bangles": 0.1981,
+        "cake": 0.1961,
+        "rice_bowl": 0.1897,
+        "balloons": 0.181,
+        "conference_room": 0.1801
+      },
+      "negative": 0.2315
+    },
+    "fit-housewarming-solo-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "kalasam",
+        "kuthuvilakku",
+        "nilavilakku",
+        "thaali",
+        "thambalam",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.293,
+        "kuthuvilakku": 0.2873,
+        "vilakku": 0.2793,
+        "kalasam": 0.2708,
+        "nilavilakku": 0.2652,
+        "thambalam": 0.2636,
+        "rings": 0.2437,
+        "sacred_thread": 0.2411,
+        "sandalwood": 0.2291,
+        "coconut": 0.2269,
+        "plaque": 0.2253,
+        "metti": 0.2162,
+        "flowers": 0.2113,
+        "mandap": 0.21,
+        "kumkum": 0.2067,
+        "bangles": 0.2024,
+        "kolam": 0.1933,
+        "rice_bowl": 0.1887,
+        "building": 0.1842,
+        "stage": 0.18,
+        "cake": 0.1778,
+        "balloons": 0.1748,
+        "conference_room": 0.1742
+      },
+      "negative": 0.2212
+    },
+    "fit-housewarming-solo-wide.jpg": {
+      "source": "library",
+      "tags": [
+        "kalasam",
+        "kuthuvilakku",
+        "nilavilakku",
+        "thaali",
+        "thambalam",
+        "vilakku"
+      ],
+      "scores": {
+        "kuthuvilakku": 0.2817,
+        "thaali": 0.2781,
+        "vilakku": 0.2722,
+        "kalasam": 0.2682,
+        "nilavilakku": 0.2618,
+        "thambalam": 0.2487,
+        "sacred_thread": 0.2387,
+        "coconut": 0.2378,
+        "rings": 0.236,
+        "sandalwood": 0.2239,
+        "metti": 0.2207,
+        "plaque": 0.2191,
+        "kumkum": 0.2037,
+        "bangles": 0.2023,
+        "flowers": 0.2021,
+        "mandap": 0.1938,
+        "rice_bowl": 0.1929,
+        "kolam": 0.1919,
+        "cake": 0.1839,
+        "building": 0.1762,
+        "stage": 0.1695,
+        "conference_room": 0.1652,
+        "balloons": 0.1512
+      },
+      "negative": 0.2118
+    },
+    "fit-kuthuvilakku.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "kuthuvilakku",
+        "nilavilakku",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.3538,
+        "kuthuvilakku": 0.3488,
+        "nilavilakku": 0.3086,
+        "kalasam": 0.3013,
+        "thambalam": 0.2955,
+        "thaali": 0.2691,
+        "rings": 0.2687,
+        "sandalwood": 0.2564,
+        "sacred_thread": 0.2397,
+        "plaque": 0.2378,
+        "metti": 0.2348,
+        "bangles": 0.2286,
+        "mandap": 0.2229,
+        "kumkum": 0.2169,
+        "kolam": 0.2128,
+        "cake": 0.2117,
+        "stage": 0.2067,
+        "flowers": 0.2056,
+        "rice_bowl": 0.2039,
+        "coconut": 0.1991,
+        "building": 0.184,
+        "balloons": 0.1636,
+        "conference_room": 0.1541
+      },
+      "negative": 0.2505,
+      "clip_tags": [
+        "kalasam",
+        "kuthuvilakku",
+        "nilavilakku",
+        "thambalam",
+        "vilakku"
+      ],
+      "visual": {
+        "remove": [
+          "kalasam",
+          "thambalam"
+        ],
+        "add": [],
+        "note": "standing lamp only"
+      }
+    },
+    "fit-mandap-decor.jpg": {
+      "source": "library",
+      "tags": [
+        "kuthuvilakku",
+        "mandap",
+        "nilavilakku",
+        "vilakku"
+      ],
+      "scores": {
+        "mandap": 0.2878,
+        "vilakku": 0.2715,
+        "kuthuvilakku": 0.2691,
+        "nilavilakku": 0.2667,
+        "thambalam": 0.2586,
+        "stage": 0.2552,
+        "flowers": 0.2532,
+        "rings": 0.2442,
+        "thaali": 0.2425,
+        "kalasam": 0.2423,
+        "metti": 0.2314,
+        "kolam": 0.2303,
+        "sacred_thread": 0.2298,
+        "bangles": 0.2206,
+        "plaque": 0.2181,
+        "sandalwood": 0.2158,
+        "coconut": 0.2137,
+        "rice_bowl": 0.2136,
+        "building": 0.2046,
+        "cake": 0.1983,
+        "kumkum": 0.1935,
+        "conference_room": 0.1754,
+        "balloons": 0.15
+      },
+      "negative": 0.2279
+    },
+    "fit-maternity-couple-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2525,
+        "nilavilakku": 0.2407,
+        "thaali": 0.2285,
+        "kuthuvilakku": 0.2235,
+        "coconut": 0.2212,
+        "rings": 0.2167,
+        "kalasam": 0.2133,
+        "sacred_thread": 0.209,
+        "rice_bowl": 0.2045,
+        "thambalam": 0.2031,
+        "sandalwood": 0.2027,
+        "metti": 0.1984,
+        "cake": 0.1807,
+        "plaque": 0.1778,
+        "flowers": 0.1756,
+        "mandap": 0.1745,
+        "bangles": 0.1703,
+        "building": 0.1686,
+        "kumkum": 0.1669,
+        "stage": 0.1648,
+        "kolam": 0.1617,
+        "balloons": 0.159,
+        "conference_room": 0.1451
+      },
+      "negative": 0.2083
+    },
+    "fit-maternity-couple-wide.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2531,
+        "nilavilakku": 0.2398,
+        "rings": 0.2324,
+        "thaali": 0.2267,
+        "kuthuvilakku": 0.2228,
+        "kalasam": 0.2138,
+        "sacred_thread": 0.2122,
+        "coconut": 0.2044,
+        "thambalam": 0.2037,
+        "sandalwood": 0.2033,
+        "metti": 0.203,
+        "flowers": 0.1996,
+        "stage": 0.1964,
+        "mandap": 0.1931,
+        "rice_bowl": 0.1865,
+        "building": 0.1804,
+        "plaque": 0.1743,
+        "cake": 0.1736,
+        "conference_room": 0.1687,
+        "kumkum": 0.1665,
+        "kolam": 0.1654,
+        "bangles": 0.1643,
+        "balloons": 0.1571
+      },
+      "negative": 0.2313
+    },
+    "fit-maternity-mother-wide.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2446,
+        "thaali": 0.2409,
+        "nilavilakku": 0.2408,
+        "sacred_thread": 0.2316,
+        "rings": 0.2214,
+        "metti": 0.2191,
+        "coconut": 0.214,
+        "kuthuvilakku": 0.2113,
+        "kalasam": 0.2105,
+        "sandalwood": 0.2073,
+        "thambalam": 0.197,
+        "flowers": 0.1922,
+        "plaque": 0.192,
+        "mandap": 0.1915,
+        "cake": 0.1908,
+        "rice_bowl": 0.19,
+        "kolam": 0.1848,
+        "stage": 0.1839,
+        "bangles": 0.1802,
+        "kumkum": 0.1745,
+        "building": 0.1738,
+        "balloons": 0.1691,
+        "conference_room": 0.1508
+      },
+      "negative": 0.2112
+    },
+    "fit-maternity-saree-wide.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2517,
+        "thaali": 0.2279,
+        "rings": 0.2278,
+        "nilavilakku": 0.217,
+        "metti": 0.2142,
+        "kalasam": 0.214,
+        "kuthuvilakku": 0.2105,
+        "coconut": 0.2103,
+        "sandalwood": 0.2083,
+        "sacred_thread": 0.2059,
+        "thambalam": 0.2031,
+        "flowers": 0.2022,
+        "kumkum": 0.1897,
+        "bangles": 0.1891,
+        "plaque": 0.1847,
+        "mandap": 0.1835,
+        "cake": 0.1795,
+        "kolam": 0.1774,
+        "balloons": 0.1771,
+        "rice_bowl": 0.1738,
+        "stage": 0.1691,
+        "building": 0.169,
+        "conference_room": 0.1618
+      },
+      "negative": 0.224
+    },
+    "fit-maternity-studio-decor.jpg": {
+      "source": "library",
+      "tags": [
+        "flowers",
+        "sacred_thread",
+        "sandalwood"
+      ],
+      "scores": {
+        "flowers": 0.2779,
+        "sacred_thread": 0.2655,
+        "sandalwood": 0.2595,
+        "metti": 0.2327,
+        "nilavilakku": 0.2254,
+        "rings": 0.2253,
+        "vilakku": 0.2153,
+        "rice_bowl": 0.214,
+        "cake": 0.2107,
+        "mandap": 0.2051,
+        "kumkum": 0.2046,
+        "kuthuvilakku": 0.2029,
+        "plaque": 0.2024,
+        "bangles": 0.2005,
+        "coconut": 0.1964,
+        "stage": 0.1962,
+        "kalasam": 0.1859,
+        "conference_room": 0.1842,
+        "balloons": 0.1832,
+        "thaali": 0.1799,
+        "building": 0.1795,
+        "thambalam": 0.1774,
+        "kolam": 0.1674
+      },
+      "negative": 0.2191
+    },
+    "fit-maternity-walk-landscape.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2513,
+        "thaali": 0.2202,
+        "rings": 0.2134,
+        "coconut": 0.2111,
+        "kalasam": 0.2086,
+        "metti": 0.2048,
+        "rice_bowl": 0.1957,
+        "nilavilakku": 0.194,
+        "thambalam": 0.1939,
+        "sacred_thread": 0.1913,
+        "kuthuvilakku": 0.1887,
+        "sandalwood": 0.1795,
+        "cake": 0.1776,
+        "building": 0.1723,
+        "kumkum": 0.1722,
+        "balloons": 0.172,
+        "flowers": 0.1714,
+        "bangles": 0.169,
+        "plaque": 0.1677,
+        "stage": 0.1643,
+        "mandap": 0.1615,
+        "kolam": 0.1542,
+        "conference_room": 0.132
+      },
+      "negative": 0.2073
+    },
+    "fit-mother-maternity.jpg": {
+      "source": "library",
+      "tags": [
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.2842,
+        "vilakku": 0.2584,
+        "rings": 0.2425,
+        "sacred_thread": 0.2423,
+        "nilavilakku": 0.2284,
+        "kalasam": 0.2281,
+        "kuthuvilakku": 0.2274,
+        "metti": 0.2227,
+        "thambalam": 0.2169,
+        "coconut": 0.2151,
+        "sandalwood": 0.214,
+        "bangles": 0.2002,
+        "kolam": 0.1999,
+        "flowers": 0.1937,
+        "kumkum": 0.1899,
+        "plaque": 0.1859,
+        "mandap": 0.1855,
+        "rice_bowl": 0.1848,
+        "cake": 0.1808,
+        "building": 0.1668,
+        "stage": 0.1657,
+        "balloons": 0.1551,
+        "conference_room": 0.1453
+      },
+      "negative": 0.2101
+    },
+    "fit-nilavilakku.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "flowers",
+        "kuthuvilakku",
+        "nilavilakku",
+        "vilakku"
+      ],
+      "scores": {
+        "kuthuvilakku": 0.3686,
+        "vilakku": 0.368,
+        "nilavilakku": 0.3317,
+        "thambalam": 0.3009,
+        "kalasam": 0.3005,
+        "rings": 0.28,
+        "thaali": 0.2728,
+        "sacred_thread": 0.2489,
+        "mandap": 0.2471,
+        "metti": 0.2471,
+        "flowers": 0.2467,
+        "plaque": 0.2464,
+        "sandalwood": 0.2374,
+        "bangles": 0.2372,
+        "kolam": 0.2248,
+        "cake": 0.2202,
+        "kumkum": 0.217,
+        "rice_bowl": 0.2137,
+        "coconut": 0.2119,
+        "stage": 0.2086,
+        "building": 0.2068,
+        "conference_room": 0.1905,
+        "balloons": 0.1752
+      },
+      "negative": 0.2436,
+      "clip_tags": [
+        "kalasam",
+        "kuthuvilakku",
+        "nilavilakku",
+        "rings",
+        "thambalam",
+        "vilakku"
+      ],
+      "visual": {
+        "remove": [
+          "rings",
+          "kalasam",
+          "thambalam"
+        ],
+        "add": [
+          "flowers"
+        ],
+        "note": "nilavilakku beside a jasmine garland"
+      }
+    },
+    "fit-parents-formal.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2507,
+        "rings": 0.238,
+        "thaali": 0.2376,
+        "coconut": 0.231,
+        "sandalwood": 0.2294,
+        "kuthuvilakku": 0.224,
+        "nilavilakku": 0.2224,
+        "metti": 0.2177,
+        "kumkum": 0.2091,
+        "sacred_thread": 0.2085,
+        "thambalam": 0.2085,
+        "plaque": 0.2074,
+        "kalasam": 0.2069,
+        "stage": 0.2039,
+        "rice_bowl": 0.2035,
+        "mandap": 0.2022,
+        "kolam": 0.1965,
+        "bangles": 0.196,
+        "flowers": 0.193,
+        "cake": 0.1893,
+        "balloons": 0.1866,
+        "building": 0.1743,
+        "conference_room": 0.1649
+      },
+      "negative": 0.2104
+    },
+    "fit-parents-holding-baby.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2531,
+        "thaali": 0.2437,
+        "nilavilakku": 0.2249,
+        "coconut": 0.2193,
+        "kalasam": 0.2146,
+        "kuthuvilakku": 0.2127,
+        "sacred_thread": 0.2107,
+        "sandalwood": 0.2101,
+        "rings": 0.2061,
+        "metti": 0.2036,
+        "thambalam": 0.1976,
+        "rice_bowl": 0.1952,
+        "kumkum": 0.1943,
+        "plaque": 0.1901,
+        "cake": 0.1803,
+        "flowers": 0.1754,
+        "kolam": 0.1735,
+        "mandap": 0.1652,
+        "stage": 0.1604,
+        "bangles": 0.1582,
+        "building": 0.1515,
+        "balloons": 0.1452,
+        "conference_room": 0.1382
+      },
+      "negative": 0.2141
+    },
+    "fit-priest-ritual.jpg": {
+      "source": "library",
+      "tags": [
+        "kuthuvilakku",
+        "nilavilakku",
+        "sacred_thread",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.3085,
+        "kuthuvilakku": 0.2702,
+        "nilavilakku": 0.2686,
+        "sacred_thread": 0.2613,
+        "thambalam": 0.2583,
+        "metti": 0.2471,
+        "kalasam": 0.2437,
+        "rings": 0.2421,
+        "sandalwood": 0.2329,
+        "kolam": 0.2244,
+        "rice_bowl": 0.2192,
+        "thaali": 0.2191,
+        "coconut": 0.2158,
+        "kumkum": 0.2091,
+        "plaque": 0.2084,
+        "bangles": 0.2077,
+        "flowers": 0.1983,
+        "stage": 0.1901,
+        "building": 0.1879,
+        "cake": 0.1851,
+        "mandap": 0.1736,
+        "conference_room": 0.1597,
+        "balloons": 0.1293
+      },
+      "negative": 0.2254
+    },
+    "fit-reception-bride-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "kuthuvilakku",
+        "metti",
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.3182,
+        "rings": 0.2826,
+        "vilakku": 0.2764,
+        "kuthuvilakku": 0.2613,
+        "metti": 0.2588,
+        "sandalwood": 0.2477,
+        "sacred_thread": 0.2443,
+        "kalasam": 0.243,
+        "thambalam": 0.2426,
+        "nilavilakku": 0.2424,
+        "bangles": 0.233,
+        "mandap": 0.2254,
+        "plaque": 0.2225,
+        "coconut": 0.2181,
+        "kolam": 0.2138,
+        "stage": 0.21,
+        "flowers": 0.2072,
+        "kumkum": 0.2051,
+        "building": 0.2032,
+        "cake": 0.197,
+        "rice_bowl": 0.1847,
+        "balloons": 0.1614,
+        "conference_room": 0.1556
+      },
+      "negative": 0.2152
+    },
+    "fit-reception-bride-wide.jpg": {
+      "source": "library",
+      "tags": [
+        "kalasam",
+        "kuthuvilakku",
+        "nilavilakku",
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.3012,
+        "vilakku": 0.2655,
+        "kuthuvilakku": 0.2578,
+        "rings": 0.2547,
+        "nilavilakku": 0.2451,
+        "kalasam": 0.2427,
+        "sacred_thread": 0.2381,
+        "thambalam": 0.237,
+        "sandalwood": 0.2361,
+        "metti": 0.2324,
+        "coconut": 0.2272,
+        "mandap": 0.2213,
+        "bangles": 0.2164,
+        "plaque": 0.2026,
+        "kolam": 0.2015,
+        "kumkum": 0.1994,
+        "stage": 0.1942,
+        "flowers": 0.1863,
+        "rice_bowl": 0.1825,
+        "building": 0.1807,
+        "cake": 0.1797,
+        "balloons": 0.1699,
+        "conference_room": 0.1559
+      },
+      "negative": 0.1986
+    },
+    "fit-reception-cake-wide.jpg": {
+      "source": "library",
+      "tags": [
+        "mandap",
+        "metti",
+        "nilavilakku",
+        "vilakku"
+      ],
+      "scores": {
+        "mandap": 0.2683,
+        "vilakku": 0.2573,
+        "metti": 0.2517,
+        "nilavilakku": 0.2515,
+        "rings": 0.2481,
+        "thaali": 0.2341,
+        "cake": 0.234,
+        "stage": 0.2318,
+        "sacred_thread": 0.2316,
+        "kuthuvilakku": 0.2312,
+        "coconut": 0.2267,
+        "kalasam": 0.2246,
+        "flowers": 0.2183,
+        "thambalam": 0.2151,
+        "bangles": 0.2151,
+        "sandalwood": 0.2143,
+        "plaque": 0.208,
+        "kumkum": 0.2046,
+        "rice_bowl": 0.1982,
+        "kolam": 0.1955,
+        "building": 0.1878,
+        "balloons": 0.1814,
+        "conference_room": 0.171
+      },
+      "negative": 0.2147
+    },
+    "fit-reception-dance-wide.jpg": {
+      "source": "library",
+      "tags": [
+        "mandap",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2476,
+        "mandap": 0.2471,
+        "rings": 0.2372,
+        "metti": 0.2313,
+        "thaali": 0.2258,
+        "kalasam": 0.2132,
+        "coconut": 0.2115,
+        "sandalwood": 0.2054,
+        "sacred_thread": 0.2014,
+        "nilavilakku": 0.1974,
+        "kumkum": 0.1936,
+        "stage": 0.1935,
+        "flowers": 0.1917,
+        "bangles": 0.1906,
+        "kolam": 0.19,
+        "thambalam": 0.1855,
+        "plaque": 0.1822,
+        "rice_bowl": 0.1778,
+        "balloons": 0.1769,
+        "cake": 0.1761,
+        "kuthuvilakku": 0.1721,
+        "building": 0.1612,
+        "conference_room": 0.1347
+      },
+      "negative": 0.2043
+    },
+    "fit-reception-family-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "rings"
+      ],
+      "scores": {
+        "rings": 0.2588,
+        "vilakku": 0.2547,
+        "thaali": 0.2457,
+        "mandap": 0.2436,
+        "metti": 0.24,
+        "sandalwood": 0.2396,
+        "kumkum": 0.2374,
+        "coconut": 0.2317,
+        "sacred_thread": 0.2202,
+        "flowers": 0.2168,
+        "stage": 0.213,
+        "nilavilakku": 0.2129,
+        "kalasam": 0.2118,
+        "kuthuvilakku": 0.2092,
+        "rice_bowl": 0.209,
+        "kolam": 0.2085,
+        "plaque": 0.2084,
+        "thambalam": 0.2036,
+        "bangles": 0.2031,
+        "building": 0.1894,
+        "balloons": 0.1781,
+        "cake": 0.1778,
+        "conference_room": 0.1562
+      },
+      "negative": 0.2227
+    },
+    "fit-reception-friends-wide.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2302,
+        "rings": 0.2277,
+        "metti": 0.2233,
+        "sandalwood": 0.2136,
+        "thaali": 0.2093,
+        "coconut": 0.2084,
+        "flowers": 0.2023,
+        "kumkum": 0.2021,
+        "bangles": 0.1941,
+        "sacred_thread": 0.1928,
+        "rice_bowl": 0.1913,
+        "building": 0.1893,
+        "mandap": 0.1859,
+        "cake": 0.1856,
+        "plaque": 0.1826,
+        "kalasam": 0.1822,
+        "balloons": 0.1822,
+        "stage": 0.1794,
+        "nilavilakku": 0.1646,
+        "conference_room": 0.1612,
+        "thambalam": 0.1608,
+        "kuthuvilakku": 0.1564,
+        "kolam": 0.1539
+      },
+      "negative": 0.2197
+    },
+    "fit-reception-groom-portrait.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "sandalwood": 0.2271,
+        "vilakku": 0.2259,
+        "coconut": 0.2256,
+        "rings": 0.2213,
+        "thaali": 0.2139,
+        "sacred_thread": 0.2095,
+        "flowers": 0.2078,
+        "kalasam": 0.2067,
+        "metti": 0.2048,
+        "plaque": 0.1988,
+        "mandap": 0.1964,
+        "kumkum": 0.1948,
+        "rice_bowl": 0.1945,
+        "nilavilakku": 0.1935,
+        "stage": 0.1853,
+        "thambalam": 0.1829,
+        "kuthuvilakku": 0.1811,
+        "cake": 0.1801,
+        "kolam": 0.1797,
+        "building": 0.1743,
+        "bangles": 0.1687,
+        "balloons": 0.161,
+        "conference_room": 0.1516
+      },
+      "negative": 0.2035
+    },
+    "fit-reception-groom-wide.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2212,
+        "coconut": 0.2188,
+        "sandalwood": 0.2149,
+        "rings": 0.2127,
+        "thaali": 0.2083,
+        "nilavilakku": 0.2076,
+        "sacred_thread": 0.2014,
+        "metti": 0.1987,
+        "kumkum": 0.1983,
+        "kalasam": 0.1974,
+        "flowers": 0.1974,
+        "mandap": 0.1916,
+        "rice_bowl": 0.1915,
+        "kuthuvilakku": 0.1904,
+        "stage": 0.1866,
+        "plaque": 0.1801,
+        "cake": 0.179,
+        "kolam": 0.1745,
+        "thambalam": 0.1712,
+        "building": 0.1671,
+        "bangles": 0.1642,
+        "balloons": 0.1586,
+        "conference_room": 0.1471
+      },
+      "negative": 0.1998
+    },
+    "fit-reception-stage-decor.jpg": {
+      "source": "library",
+      "tags": [
+        "mandap",
+        "stage"
+      ],
+      "scores": {
+        "mandap": 0.3233,
+        "stage": 0.2911,
+        "metti": 0.2522,
+        "nilavilakku": 0.2522,
+        "flowers": 0.2423,
+        "kuthuvilakku": 0.2371,
+        "rings": 0.2359,
+        "vilakku": 0.2356,
+        "building": 0.2218,
+        "thaali": 0.2166,
+        "balloons": 0.2153,
+        "cake": 0.2131,
+        "kolam": 0.2118,
+        "coconut": 0.2112,
+        "plaque": 0.2093,
+        "sacred_thread": 0.2062,
+        "rice_bowl": 0.206,
+        "kalasam": 0.2053,
+        "bangles": 0.2046,
+        "conference_room": 0.2045,
+        "sandalwood": 0.201,
+        "thambalam": 0.1977,
+        "kumkum": 0.1862
+      },
+      "negative": 0.221
+    },
+    "fit-reception-stage.jpg": {
+      "source": "library",
+      "tags": [
+        "mandap",
+        "rings"
+      ],
+      "scores": {
+        "mandap": 0.2598,
+        "rings": 0.2524,
+        "vilakku": 0.2366,
+        "thaali": 0.2329,
+        "sandalwood": 0.2293,
+        "metti": 0.2255,
+        "nilavilakku": 0.2124,
+        "coconut": 0.211,
+        "flowers": 0.2103,
+        "stage": 0.2089,
+        "kalasam": 0.2018,
+        "plaque": 0.2009,
+        "sacred_thread": 0.1997,
+        "kumkum": 0.1933,
+        "kuthuvilakku": 0.1926,
+        "kolam": 0.1835,
+        "cake": 0.1822,
+        "bangles": 0.182,
+        "rice_bowl": 0.1774,
+        "thambalam": 0.1767,
+        "building": 0.1753,
+        "balloons": 0.1699,
+        "conference_room": 0.1364
+      },
+      "negative": 0.2068
+    },
+    "fit-retiree-honor-landscape.jpg": {
+      "source": "library",
+      "tags": [
+        "plaque"
+      ],
+      "scores": {
+        "plaque": 0.2709,
+        "rings": 0.2349,
+        "vilakku": 0.2203,
+        "kalasam": 0.2119,
+        "metti": 0.2117,
+        "sandalwood": 0.2097,
+        "kuthuvilakku": 0.2064,
+        "thambalam": 0.2047,
+        "rice_bowl": 0.2031,
+        "coconut": 0.2013,
+        "thaali": 0.1976,
+        "cake": 0.1933,
+        "nilavilakku": 0.1926,
+        "bangles": 0.1891,
+        "sacred_thread": 0.1844,
+        "stage": 0.1786,
+        "flowers": 0.1783,
+        "building": 0.1762,
+        "kumkum": 0.175,
+        "conference_room": 0.1721,
+        "kolam": 0.1462,
+        "mandap": 0.1459,
+        "balloons": 0.14
+      },
+      "negative": 0.219
+    },
+    "fit-retiree-portrait.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.219,
+        "rings": 0.2147,
+        "sandalwood": 0.214,
+        "coconut": 0.2096,
+        "nilavilakku": 0.2044,
+        "sacred_thread": 0.204,
+        "plaque": 0.2022,
+        "metti": 0.2015,
+        "thaali": 0.1999,
+        "kalasam": 0.1974,
+        "rice_bowl": 0.191,
+        "kuthuvilakku": 0.1862,
+        "stage": 0.1807,
+        "flowers": 0.1806,
+        "conference_room": 0.178,
+        "kumkum": 0.1766,
+        "building": 0.1752,
+        "bangles": 0.1721,
+        "cake": 0.1704,
+        "mandap": 0.1697,
+        "kolam": 0.1675,
+        "balloons": 0.1609,
+        "thambalam": 0.1609
+      },
+      "negative": 0.203
+    },
+    "fit-retiree-ritual-portrait.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "plaque": 0.2568,
+        "conference_room": 0.2405,
+        "rings": 0.2346,
+        "kuthuvilakku": 0.2223,
+        "stage": 0.2192,
+        "vilakku": 0.2176,
+        "metti": 0.2149,
+        "sandalwood": 0.2129,
+        "coconut": 0.2077,
+        "building": 0.2057,
+        "sacred_thread": 0.2028,
+        "nilavilakku": 0.2026,
+        "thaali": 0.1986,
+        "thambalam": 0.198,
+        "rice_bowl": 0.1954,
+        "kalasam": 0.1943,
+        "bangles": 0.1863,
+        "flowers": 0.1859,
+        "cake": 0.1828,
+        "mandap": 0.1784,
+        "balloons": 0.1756,
+        "kumkum": 0.1641,
+        "kolam": 0.1604
+      },
+      "negative": 0.232
+    },
+    "fit-retiree-solo-wide.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2161,
+        "sandalwood": 0.2111,
+        "coconut": 0.2066,
+        "nilavilakku": 0.2032,
+        "plaque": 0.1999,
+        "rings": 0.1966,
+        "kalasam": 0.1966,
+        "thaali": 0.1894,
+        "sacred_thread": 0.1863,
+        "kuthuvilakku": 0.1838,
+        "metti": 0.1815,
+        "stage": 0.1784,
+        "rice_bowl": 0.1783,
+        "conference_room": 0.1781,
+        "flowers": 0.1703,
+        "mandap": 0.1691,
+        "building": 0.1667,
+        "kolam": 0.1642,
+        "kumkum": 0.1631,
+        "cake": 0.162,
+        "thambalam": 0.1596,
+        "bangles": 0.1569,
+        "balloons": 0.1467
+      },
+      "negative": 0.2045
+    },
+    "fit-retirement-couple-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2443,
+        "nilavilakku": 0.237,
+        "thaali": 0.237,
+        "coconut": 0.2194,
+        "rings": 0.2125,
+        "kuthuvilakku": 0.2109,
+        "sandalwood": 0.2102,
+        "kalasam": 0.2086,
+        "plaque": 0.2084,
+        "sacred_thread": 0.2059,
+        "metti": 0.2017,
+        "kumkum": 0.1895,
+        "flowers": 0.187,
+        "kolam": 0.1832,
+        "rice_bowl": 0.1814,
+        "thambalam": 0.1809,
+        "mandap": 0.1807,
+        "conference_room": 0.1805,
+        "bangles": 0.1759,
+        "stage": 0.1749,
+        "building": 0.1705,
+        "cake": 0.1693,
+        "balloons": 0.1561
+      },
+      "negative": 0.203
+    },
+    "fit-retirement-couple-wide.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2529,
+        "rings": 0.2478,
+        "thaali": 0.2394,
+        "nilavilakku": 0.2331,
+        "sandalwood": 0.225,
+        "coconut": 0.2245,
+        "kuthuvilakku": 0.2241,
+        "metti": 0.2208,
+        "plaque": 0.2201,
+        "kalasam": 0.2127,
+        "sacred_thread": 0.2071,
+        "mandap": 0.2044,
+        "kumkum": 0.2038,
+        "bangles": 0.202,
+        "thambalam": 0.1999,
+        "flowers": 0.197,
+        "stage": 0.1943,
+        "kolam": 0.1915,
+        "rice_bowl": 0.191,
+        "building": 0.1846,
+        "cake": 0.1803,
+        "conference_room": 0.1788,
+        "balloons": 0.1691
+      },
+      "negative": 0.2192
+    },
+    "fit-retirement-guest-portrait.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2358,
+        "coconut": 0.2284,
+        "nilavilakku": 0.2283,
+        "sandalwood": 0.2222,
+        "thaali": 0.2219,
+        "sacred_thread": 0.2196,
+        "kalasam": 0.2163,
+        "rice_bowl": 0.2075,
+        "rings": 0.2054,
+        "kuthuvilakku": 0.2039,
+        "metti": 0.2009,
+        "plaque": 0.2002,
+        "kolam": 0.1961,
+        "thambalam": 0.1952,
+        "cake": 0.1837,
+        "kumkum": 0.1813,
+        "flowers": 0.1797,
+        "building": 0.1728,
+        "bangles": 0.1727,
+        "stage": 0.1678,
+        "mandap": 0.163,
+        "conference_room": 0.1571,
+        "balloons": 0.1477
+      },
+      "negative": 0.1983
+    },
+    "fit-retirement-honor.jpg": {
+      "source": "library",
+      "tags": [
+        "plaque"
+      ],
+      "scores": {
+        "plaque": 0.251,
+        "thambalam": 0.2346,
+        "vilakku": 0.2343,
+        "rings": 0.2284,
+        "kalasam": 0.2241,
+        "coconut": 0.2225,
+        "sandalwood": 0.2222,
+        "thaali": 0.2199,
+        "nilavilakku": 0.2159,
+        "cake": 0.2073,
+        "sacred_thread": 0.2034,
+        "rice_bowl": 0.1962,
+        "metti": 0.1961,
+        "kuthuvilakku": 0.1914,
+        "kumkum": 0.1826,
+        "flowers": 0.1719,
+        "kolam": 0.1718,
+        "stage": 0.1656,
+        "bangles": 0.1651,
+        "conference_room": 0.1637,
+        "balloons": 0.1614,
+        "mandap": 0.1599,
+        "building": 0.1586
+      },
+      "negative": 0.2033
+    },
+    "fit-retirement-plaque-decor.jpg": {
+      "source": "library",
+      "tags": [
+        "flowers"
+      ],
+      "scores": {
+        "flowers": 0.2796,
+        "sacred_thread": 0.2447,
+        "plaque": 0.2444,
+        "rings": 0.2416,
+        "metti": 0.2331,
+        "vilakku": 0.2291,
+        "sandalwood": 0.2233,
+        "cake": 0.2178,
+        "stage": 0.2131,
+        "bangles": 0.213,
+        "kalasam": 0.212,
+        "thaali": 0.2102,
+        "kuthuvilakku": 0.2096,
+        "conference_room": 0.2095,
+        "coconut": 0.2061,
+        "nilavilakku": 0.2045,
+        "kumkum": 0.1976,
+        "thambalam": 0.1954,
+        "mandap": 0.1932,
+        "rice_bowl": 0.1928,
+        "balloons": 0.1896,
+        "building": 0.1883,
+        "kolam": 0.1716
+      },
+      "negative": 0.2366
+    },
+    "fit-rice-bowl-detail.jpg": {
+      "source": "library",
+      "tags": [
+        "rice_bowl"
+      ],
+      "scores": {
+        "rice_bowl": 0.3438,
+        "coconut": 0.2404,
+        "vilakku": 0.2385,
+        "metti": 0.2296,
+        "kumkum": 0.2269,
+        "kalasam": 0.2239,
+        "rings": 0.2161,
+        "thambalam": 0.2136,
+        "sandalwood": 0.2107,
+        "thaali": 0.2043,
+        "sacred_thread": 0.2012,
+        "cake": 0.1959,
+        "flowers": 0.1912,
+        "plaque": 0.183,
+        "nilavilakku": 0.1794,
+        "stage": 0.1781,
+        "building": 0.1776,
+        "bangles": 0.1688,
+        "kuthuvilakku": 0.168,
+        "kolam": 0.1669,
+        "mandap": 0.1453,
+        "balloons": 0.1415,
+        "conference_room": 0.1405
+      },
+      "negative": 0.2238
+    },
+    "fit-thaali-detail.jpg": {
+      "source": "library",
+      "tags": [
+        "rings",
+        "thaali"
+      ],
+      "scores": {
+        "thaali": 0.2978,
+        "rings": 0.2865,
+        "vilakku": 0.2661,
+        "sacred_thread": 0.2641,
+        "metti": 0.2619,
+        "thambalam": 0.2533,
+        "kalasam": 0.2475,
+        "flowers": 0.2414,
+        "coconut": 0.2375,
+        "kuthuvilakku": 0.2318,
+        "nilavilakku": 0.2245,
+        "bangles": 0.2243,
+        "mandap": 0.2241,
+        "sandalwood": 0.2209,
+        "kumkum": 0.2192,
+        "rice_bowl": 0.2082,
+        "kolam": 0.2037,
+        "stage": 0.1941,
+        "plaque": 0.1875,
+        "cake": 0.1874,
+        "building": 0.1708,
+        "balloons": 0.147,
+        "conference_room": 0.1254
+      },
+      "negative": 0.2383
+    },
+    "fit-upanayanam-boy.jpg": {
+      "source": "library",
+      "tags": [
+        "sacred_thread",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2683,
+        "sacred_thread": 0.2429,
+        "coconut": 0.2394,
+        "kalasam": 0.2324,
+        "thambalam": 0.2322,
+        "nilavilakku": 0.2278,
+        "kuthuvilakku": 0.2263,
+        "thaali": 0.2201,
+        "metti": 0.2199,
+        "rings": 0.219,
+        "rice_bowl": 0.2104,
+        "sandalwood": 0.2078,
+        "kolam": 0.2035,
+        "kumkum": 0.199,
+        "plaque": 0.1849,
+        "flowers": 0.1848,
+        "cake": 0.1827,
+        "bangles": 0.1818,
+        "building": 0.1812,
+        "mandap": 0.1812,
+        "stage": 0.1746,
+        "balloons": 0.155,
+        "conference_room": 0.126
+      },
+      "negative": 0.2042
+    },
+    "fit-upanayanam-family.jpg": {
+      "source": "library",
+      "tags": [
+        "sacred_thread",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2696,
+        "thaali": 0.2475,
+        "sacred_thread": 0.244,
+        "rings": 0.2425,
+        "metti": 0.2405,
+        "mandap": 0.2336,
+        "coconut": 0.2331,
+        "nilavilakku": 0.2321,
+        "kuthuvilakku": 0.2305,
+        "kalasam": 0.2298,
+        "thambalam": 0.219,
+        "sandalwood": 0.2181,
+        "kolam": 0.2045,
+        "rice_bowl": 0.2008,
+        "plaque": 0.2003,
+        "kumkum": 0.1973,
+        "stage": 0.1961,
+        "flowers": 0.1909,
+        "bangles": 0.1894,
+        "cake": 0.1806,
+        "building": 0.1801,
+        "balloons": 0.1565,
+        "conference_room": 0.1397
+      },
+      "negative": 0.2088
+    },
+    "fit-upanayanam-mother-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "kuthuvilakku",
+        "nilavilakku",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.276,
+        "thaali": 0.2747,
+        "kuthuvilakku": 0.2525,
+        "nilavilakku": 0.2525,
+        "rings": 0.2472,
+        "sacred_thread": 0.2358,
+        "coconut": 0.2287,
+        "metti": 0.2268,
+        "plaque": 0.2255,
+        "thambalam": 0.2244,
+        "sandalwood": 0.2233,
+        "kalasam": 0.216,
+        "kumkum": 0.208,
+        "flowers": 0.2017,
+        "bangles": 0.1993,
+        "building": 0.1981,
+        "kolam": 0.1905,
+        "mandap": 0.1818,
+        "conference_room": 0.181,
+        "stage": 0.1774,
+        "rice_bowl": 0.1772,
+        "cake": 0.1709,
+        "balloons": 0.1602
+      },
+      "negative": 0.2142
+    },
+    "fit-upanayanam-parents-landscape.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2607,
+        "sacred_thread": 0.2445,
+        "nilavilakku": 0.2408,
+        "thaali": 0.2352,
+        "kuthuvilakku": 0.234,
+        "thambalam": 0.2277,
+        "metti": 0.2236,
+        "coconut": 0.2214,
+        "rings": 0.2158,
+        "kalasam": 0.2116,
+        "rice_bowl": 0.2048,
+        "sandalwood": 0.2039,
+        "plaque": 0.198,
+        "kolam": 0.1972,
+        "flowers": 0.1919,
+        "kumkum": 0.1909,
+        "stage": 0.1854,
+        "mandap": 0.184,
+        "cake": 0.184,
+        "bangles": 0.1802,
+        "building": 0.1711,
+        "balloons": 0.1638,
+        "conference_room": 0.1607
+      },
+      "negative": 0.2123
+    },
+    "fit-upanayanam-priest-boy.jpg": {
+      "source": "library",
+      "tags": [
+        "thambalam",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2932,
+        "thambalam": 0.2589,
+        "kalasam": 0.255,
+        "metti": 0.2455,
+        "sacred_thread": 0.2443,
+        "kuthuvilakku": 0.2441,
+        "nilavilakku": 0.2418,
+        "sandalwood": 0.2256,
+        "rings": 0.2229,
+        "thaali": 0.2196,
+        "rice_bowl": 0.2147,
+        "coconut": 0.2131,
+        "kolam": 0.2056,
+        "kumkum": 0.2056,
+        "bangles": 0.1932,
+        "plaque": 0.1921,
+        "flowers": 0.1746,
+        "stage": 0.1719,
+        "cake": 0.1705,
+        "mandap": 0.1694,
+        "building": 0.1685,
+        "balloons": 0.1392,
+        "conference_room": 0.1358
+      },
+      "negative": 0.2234
+    },
+    "fit-upanayanam-relatives.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2704,
+        "thambalam": 0.2402,
+        "coconut": 0.2351,
+        "sacred_thread": 0.2345,
+        "metti": 0.2314,
+        "thaali": 0.2285,
+        "kuthuvilakku": 0.2256,
+        "kalasam": 0.223,
+        "nilavilakku": 0.2213,
+        "rings": 0.2189,
+        "sandalwood": 0.2105,
+        "rice_bowl": 0.2101,
+        "kumkum": 0.2074,
+        "plaque": 0.1972,
+        "kolam": 0.1939,
+        "mandap": 0.1852,
+        "cake": 0.1819,
+        "flowers": 0.1817,
+        "bangles": 0.1773,
+        "stage": 0.1756,
+        "building": 0.1729,
+        "balloons": 0.1568,
+        "conference_room": 0.1554
+      },
+      "negative": 0.2197
+    },
+    "fit-upanayanam-thread-decor.jpg": {
+      "source": "library",
+      "tags": [
+        "flowers",
+        "kalasam",
+        "sacred_thread",
+        "vilakku"
+      ],
+      "scores": {
+        "sacred_thread": 0.3258,
+        "kalasam": 0.2843,
+        "flowers": 0.2819,
+        "vilakku": 0.2766,
+        "metti": 0.2695,
+        "thambalam": 0.2625,
+        "thaali": 0.2614,
+        "rings": 0.2558,
+        "sandalwood": 0.2458,
+        "kuthuvilakku": 0.2369,
+        "rice_bowl": 0.2345,
+        "bangles": 0.2279,
+        "nilavilakku": 0.2259,
+        "coconut": 0.2206,
+        "kumkum": 0.2167,
+        "cake": 0.2014,
+        "balloons": 0.2009,
+        "plaque": 0.2002,
+        "kolam": 0.1937,
+        "stage": 0.1828,
+        "building": 0.1819,
+        "mandap": 0.1812,
+        "conference_room": 0.1512
+      },
+      "negative": 0.2396
+    },
+    "fit-upanayanam-three-landscape.jpg": {
+      "source": "library",
+      "tags": [
+        "kuthuvilakku",
+        "nilavilakku",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.3237,
+        "nilavilakku": 0.2694,
+        "kuthuvilakku": 0.2662,
+        "metti": 0.2507,
+        "sacred_thread": 0.2464,
+        "thambalam": 0.2328,
+        "kalasam": 0.2318,
+        "sandalwood": 0.2145,
+        "thaali": 0.2142,
+        "rice_bowl": 0.212,
+        "rings": 0.2103,
+        "coconut": 0.2084,
+        "kolam": 0.2003,
+        "kumkum": 0.1999,
+        "mandap": 0.1966,
+        "plaque": 0.1876,
+        "bangles": 0.1839,
+        "flowers": 0.1836,
+        "stage": 0.1774,
+        "building": 0.1704,
+        "cake": 0.1581,
+        "balloons": 0.147,
+        "conference_room": 0.1339
+      },
+      "negative": 0.2213
+    },
+    "fit-valaikappu-bangle-ceremony.jpg": {
+      "source": "library",
+      "tags": [
+        "metti",
+        "rings",
+        "sacred_thread",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "rings": 0.2937,
+        "metti": 0.2785,
+        "thaali": 0.2715,
+        "sacred_thread": 0.2712,
+        "vilakku": 0.2678,
+        "bangles": 0.2387,
+        "kalasam": 0.2348,
+        "thambalam": 0.2316,
+        "kumkum": 0.2287,
+        "sandalwood": 0.2277,
+        "nilavilakku": 0.2257,
+        "mandap": 0.2249,
+        "coconut": 0.2216,
+        "kuthuvilakku": 0.2215,
+        "plaque": 0.209,
+        "flowers": 0.2083,
+        "kolam": 0.2038,
+        "cake": 0.1983,
+        "stage": 0.195,
+        "rice_bowl": 0.1925,
+        "building": 0.1853,
+        "balloons": 0.1737,
+        "conference_room": 0.1613
+      },
+      "negative": 0.2301
+    },
+    "fit-valaikappu-bangle-tray.jpg": {
+      "source": "library",
+      "tags": [
+        "bangles"
+      ],
+      "scores": {
+        "bangles": 0.3064,
+        "rings": 0.2641,
+        "flowers": 0.2602,
+        "sacred_thread": 0.2589,
+        "metti": 0.2533,
+        "balloons": 0.2523,
+        "mandap": 0.2424,
+        "thambalam": 0.2409,
+        "rice_bowl": 0.2376,
+        "cake": 0.2369,
+        "kumkum": 0.2345,
+        "vilakku": 0.2317,
+        "thaali": 0.222,
+        "sandalwood": 0.2108,
+        "kalasam": 0.204,
+        "stage": 0.2009,
+        "kuthuvilakku": 0.1895,
+        "nilavilakku": 0.1845,
+        "coconut": 0.1779,
+        "kolam": 0.1651,
+        "building": 0.1642,
+        "plaque": 0.1548,
+        "conference_room": 0.1391
+      },
+      "negative": 0.2296
+    },
+    "fit-valaikappu-bangles.jpg": {
+      "source": "library",
+      "tags": [
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2845,
+        "thaali": 0.2782,
+        "thambalam": 0.2653,
+        "sacred_thread": 0.2629,
+        "kuthuvilakku": 0.2612,
+        "kalasam": 0.2611,
+        "rings": 0.2605,
+        "metti": 0.2559,
+        "mandap": 0.245,
+        "nilavilakku": 0.2387,
+        "sandalwood": 0.2368,
+        "kumkum": 0.23,
+        "plaque": 0.2198,
+        "bangles": 0.2132,
+        "coconut": 0.2117,
+        "flowers": 0.2084,
+        "cake": 0.205,
+        "kolam": 0.2044,
+        "rice_bowl": 0.2041,
+        "stage": 0.2009,
+        "conference_room": 0.1854,
+        "building": 0.177,
+        "balloons": 0.1564
+      },
+      "negative": 0.2391
+    },
+    "fit-valaikappu-couple-wide.jpg": {
+      "source": "library",
+      "tags": [
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2563,
+        "thaali": 0.253,
+        "sandalwood": 0.2307,
+        "coconut": 0.2288,
+        "kalasam": 0.2282,
+        "rings": 0.2262,
+        "metti": 0.2248,
+        "nilavilakku": 0.2219,
+        "sacred_thread": 0.2172,
+        "mandap": 0.2171,
+        "thambalam": 0.2128,
+        "kuthuvilakku": 0.211,
+        "plaque": 0.2078,
+        "rice_bowl": 0.2058,
+        "kumkum": 0.2009,
+        "flowers": 0.2002,
+        "kolam": 0.1931,
+        "bangles": 0.1875,
+        "stage": 0.1829,
+        "conference_room": 0.1787,
+        "building": 0.1782,
+        "cake": 0.1748,
+        "balloons": 0.1539
+      },
+      "negative": 0.2093
+    },
+    "fit-valaikappu-mother-portrait.jpg": {
+      "source": "library",
+      "tags": [
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.2808,
+        "vilakku": 0.2701,
+        "rings": 0.2534,
+        "sacred_thread": 0.239,
+        "kuthuvilakku": 0.2361,
+        "nilavilakku": 0.2329,
+        "metti": 0.2322,
+        "thambalam": 0.2313,
+        "mandap": 0.2266,
+        "kalasam": 0.226,
+        "kumkum": 0.2234,
+        "coconut": 0.2204,
+        "sandalwood": 0.218,
+        "flowers": 0.2139,
+        "bangles": 0.213,
+        "kolam": 0.2095,
+        "plaque": 0.2033,
+        "stage": 0.2011,
+        "cake": 0.1824,
+        "building": 0.1808,
+        "balloons": 0.1805,
+        "rice_bowl": 0.1769,
+        "conference_room": 0.1541
+      },
+      "negative": 0.2114
+    },
+    "fit-valaikappu-mother-wide.jpg": {
+      "source": "library",
+      "tags": [
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.2721,
+        "vilakku": 0.268,
+        "rings": 0.2528,
+        "kuthuvilakku": 0.235,
+        "nilavilakku": 0.2341,
+        "metti": 0.2328,
+        "thambalam": 0.2313,
+        "mandap": 0.2267,
+        "kalasam": 0.2265,
+        "sacred_thread": 0.2247,
+        "flowers": 0.2187,
+        "sandalwood": 0.2183,
+        "coconut": 0.2135,
+        "kumkum": 0.2108,
+        "plaque": 0.2027,
+        "bangles": 0.202,
+        "kolam": 0.2006,
+        "stage": 0.2,
+        "cake": 0.1819,
+        "balloons": 0.1804,
+        "rice_bowl": 0.1769,
+        "building": 0.1757,
+        "conference_room": 0.1532
+      },
+      "negative": 0.2144
+    },
+    "fit-valaikappu-women-landscape.jpg": {
+      "source": "library",
+      "tags": [
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2697,
+        "thaali": 0.2615,
+        "rings": 0.2555,
+        "metti": 0.2443,
+        "nilavilakku": 0.2356,
+        "kalasam": 0.2355,
+        "coconut": 0.2352,
+        "sacred_thread": 0.2343,
+        "kuthuvilakku": 0.2325,
+        "thambalam": 0.2224,
+        "sandalwood": 0.2223,
+        "mandap": 0.2174,
+        "kumkum": 0.214,
+        "flowers": 0.2115,
+        "plaque": 0.2111,
+        "bangles": 0.2105,
+        "rice_bowl": 0.2024,
+        "kolam": 0.2004,
+        "stage": 0.196,
+        "cake": 0.1923,
+        "building": 0.1907,
+        "balloons": 0.1826,
+        "conference_room": 0.1478
+      },
+      "negative": 0.2252
+    },
+    "fit-vilakku-flowers-wide.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "flowers",
+        "kuthuvilakku",
+        "nilavilakku",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.3212,
+        "kuthuvilakku": 0.3117,
+        "kalasam": 0.307,
+        "nilavilakku": 0.2919,
+        "thambalam": 0.2772,
+        "flowers": 0.2572,
+        "thaali": 0.2541,
+        "rings": 0.243,
+        "sacred_thread": 0.2385,
+        "plaque": 0.2289,
+        "rice_bowl": 0.2253,
+        "metti": 0.2252,
+        "mandap": 0.2223,
+        "kumkum": 0.2192,
+        "sandalwood": 0.2191,
+        "bangles": 0.2052,
+        "coconut": 0.2039,
+        "stage": 0.1993,
+        "kolam": 0.1918,
+        "cake": 0.1904,
+        "building": 0.1681,
+        "conference_room": 0.1497,
+        "balloons": 0.1469
+      },
+      "negative": 0.2355,
+      "clip_tags": [
+        "kalasam",
+        "kuthuvilakku",
+        "nilavilakku",
+        "thambalam",
+        "vilakku"
+      ],
+      "visual": {
+        "remove": [
+          "kalasam",
+          "thambalam"
+        ],
+        "add": [
+          "flowers"
+        ],
+        "note": "lit lamp on a tray of jasmine and marigold"
+      }
+    },
+    "fit-vilakku-flowers.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "flowers",
+        "kuthuvilakku",
+        "nilavilakku",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.3133,
+        "kalasam": 0.3062,
+        "kuthuvilakku": 0.3033,
+        "thambalam": 0.295,
+        "flowers": 0.2913,
+        "nilavilakku": 0.2737,
+        "rings": 0.2607,
+        "thaali": 0.2583,
+        "plaque": 0.2411,
+        "sacred_thread": 0.239,
+        "metti": 0.2359,
+        "mandap": 0.2321,
+        "sandalwood": 0.2282,
+        "kumkum": 0.2235,
+        "kolam": 0.2178,
+        "bangles": 0.2174,
+        "rice_bowl": 0.2076,
+        "stage": 0.2063,
+        "cake": 0.2018,
+        "coconut": 0.2003,
+        "building": 0.1732,
+        "conference_room": 0.1553,
+        "balloons": 0.1494
+      },
+      "negative": 0.2323,
+      "clip_tags": [
+        "flowers",
+        "kalasam",
+        "kuthuvilakku",
+        "nilavilakku",
+        "thambalam",
+        "vilakku"
+      ],
+      "visual": {
+        "remove": [
+          "kalasam",
+          "thambalam"
+        ],
+        "add": [],
+        "note": "kuthuvilakku with jasmine and marigold"
+      }
+    },
+    "fit-wedding-thambalam-plate.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "kumkum",
+        "sandalwood",
+        "thambalam"
+      ],
+      "scores": {
+        "kumkum": 0.2952,
+        "kalasam": 0.2852,
+        "vilakku": 0.2558,
+        "thambalam": 0.2551,
+        "sandalwood": 0.2505,
+        "rice_bowl": 0.2472,
+        "coconut": 0.2413,
+        "nilavilakku": 0.2362,
+        "sacred_thread": 0.2331,
+        "kuthuvilakku": 0.2315,
+        "metti": 0.2208,
+        "thaali": 0.2189,
+        "plaque": 0.2153,
+        "flowers": 0.2137,
+        "rings": 0.1947,
+        "cake": 0.1911,
+        "kolam": 0.1845,
+        "bangles": 0.1842,
+        "building": 0.1798,
+        "mandap": 0.1786,
+        "stage": 0.1751,
+        "conference_room": 0.1403,
+        "balloons": 0.1337
+      },
+      "negative": 0.212,
+      "clip_tags": [
+        "kalasam",
+        "kumkum",
+        "rice_bowl",
+        "sandalwood",
+        "thambalam",
+        "vilakku"
+      ],
+      "visual": {
+        "remove": [
+          "vilakku",
+          "rice_bowl",
+          "kalasam"
+        ],
+        "add": [],
+        "note": "brass plate with sandal paste, kumkum and betel, no lamp and no rice"
+      }
+    },
+    "fit-wedding-venue-building.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "building"
+      ],
+      "scores": {
+        "mandap": 0.2977,
+        "stage": 0.2655,
+        "building": 0.2593,
+        "vilakku": 0.2334,
+        "metti": 0.2277,
+        "nilavilakku": 0.2251,
+        "flowers": 0.2232,
+        "sacred_thread": 0.2162,
+        "kuthuvilakku": 0.2157,
+        "rings": 0.2141,
+        "balloons": 0.2115,
+        "conference_room": 0.2059,
+        "kolam": 0.2057,
+        "cake": 0.2057,
+        "sandalwood": 0.2055,
+        "thaali": 0.202,
+        "plaque": 0.2004,
+        "bangles": 0.1967,
+        "kalasam": 0.1956,
+        "kumkum": 0.1925,
+        "rice_bowl": 0.1909,
+        "coconut": 0.1906,
+        "thambalam": 0.1838
+      },
+      "negative": 0.217,
+      "clip_tags": [
+        "building",
+        "mandap",
+        "stage"
+      ],
+      "visual": {
+        "remove": [
+          "mandap",
+          "stage"
+        ],
+        "add": [],
+        "note": "building exterior, not a flower mandap"
+      }
+    },
+    "friends-candid.jpg": {
+      "source": "library",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.237,
+        "thaali": 0.2268,
+        "metti": 0.2267,
+        "coconut": 0.2263,
+        "rings": 0.2252,
+        "sandalwood": 0.2148,
+        "kalasam": 0.2087,
+        "mandap": 0.2068,
+        "building": 0.2047,
+        "rice_bowl": 0.2036,
+        "sacred_thread": 0.2033,
+        "nilavilakku": 0.1979,
+        "kumkum": 0.1878,
+        "flowers": 0.1876,
+        "cake": 0.1876,
+        "plaque": 0.187,
+        "thambalam": 0.1853,
+        "stage": 0.185,
+        "bangles": 0.1824,
+        "balloons": 0.181,
+        "conference_room": 0.1808,
+        "kolam": 0.1802,
+        "kuthuvilakku": 0.174
+      },
+      "negative": 0.2088
+    },
+    "groom-traditional.jpg": {
+      "source": "library",
+      "tags": [
+        "mandap",
+        "metti",
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.2795,
+        "vilakku": 0.2715,
+        "mandap": 0.2661,
+        "rings": 0.2626,
+        "metti": 0.2516,
+        "sacred_thread": 0.2411,
+        "kuthuvilakku": 0.2346,
+        "flowers": 0.2335,
+        "thambalam": 0.231,
+        "nilavilakku": 0.2293,
+        "kumkum": 0.225,
+        "kolam": 0.2234,
+        "sandalwood": 0.2228,
+        "kalasam": 0.2221,
+        "coconut": 0.2172,
+        "bangles": 0.2111,
+        "plaque": 0.203,
+        "stage": 0.2027,
+        "rice_bowl": 0.1924,
+        "cake": 0.1916,
+        "building": 0.1821,
+        "balloons": 0.1556,
+        "conference_room": 0.1389
+      },
+      "negative": 0.2137
+    },
+    "housewarming-door.jpg": {
+      "source": "library",
+      "tags": [
+        "kuthuvilakku",
+        "sacred_thread",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2764,
+        "thaali": 0.2642,
+        "kuthuvilakku": 0.2626,
+        "sacred_thread": 0.2564,
+        "nilavilakku": 0.2558,
+        "rings": 0.2435,
+        "metti": 0.2417,
+        "thambalam": 0.2404,
+        "kalasam": 0.2373,
+        "mandap": 0.2293,
+        "flowers": 0.2251,
+        "coconut": 0.2201,
+        "sandalwood": 0.2155,
+        "kumkum": 0.2083,
+        "kolam": 0.2063,
+        "bangles": 0.1931,
+        "plaque": 0.1864,
+        "stage": 0.1844,
+        "rice_bowl": 0.1831,
+        "building": 0.182,
+        "cake": 0.1801,
+        "balloons": 0.1513,
+        "conference_room": 0.1478
+      },
+      "negative": 0.221
+    },
+    "mandap-decor.jpg": {
+      "source": "library",
+      "tags": [
+        "flowers",
+        "kuthuvilakku",
+        "mandap",
+        "nilavilakku",
+        "vilakku"
+      ],
+      "scores": {
+        "mandap": 0.3042,
+        "vilakku": 0.2781,
+        "kuthuvilakku": 0.2612,
+        "flowers": 0.2607,
+        "nilavilakku": 0.2588,
+        "stage": 0.2568,
+        "thambalam": 0.2537,
+        "kalasam": 0.2427,
+        "kolam": 0.2406,
+        "rings": 0.2391,
+        "sacred_thread": 0.2386,
+        "metti": 0.2373,
+        "thaali": 0.235,
+        "sandalwood": 0.2276,
+        "bangles": 0.2187,
+        "rice_bowl": 0.2165,
+        "coconut": 0.2141,
+        "plaque": 0.213,
+        "building": 0.2062,
+        "kumkum": 0.2047,
+        "cake": 0.2012,
+        "conference_room": 0.166,
+        "balloons": 0.1556
+      },
+      "negative": 0.2238,
+      "clip_tags": [
+        "flowers",
+        "kuthuvilakku",
+        "mandap",
+        "nilavilakku",
+        "vilakku"
+      ],
+      "visual": {
+        "remove": [
+          "stage"
+        ],
+        "add": [],
+        "note": "flower mandap"
+      }
+    },
+    "mother-maternity.jpg": {
+      "source": "library",
+      "tags": [
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.2945,
+        "vilakku": 0.257,
+        "sacred_thread": 0.2472,
+        "rings": 0.2441,
+        "kuthuvilakku": 0.2257,
+        "kalasam": 0.2239,
+        "nilavilakku": 0.2239,
+        "metti": 0.2204,
+        "thambalam": 0.2177,
+        "sandalwood": 0.2162,
+        "coconut": 0.2151,
+        "bangles": 0.2099,
+        "flowers": 0.2059,
+        "kumkum": 0.1943,
+        "rice_bowl": 0.1931,
+        "plaque": 0.1921,
+        "cake": 0.1903,
+        "kolam": 0.1854,
+        "mandap": 0.1777,
+        "stage": 0.1719,
+        "balloons": 0.1678,
+        "building": 0.1622,
+        "conference_room": 0.1447
+      },
+      "negative": 0.2216
+    },
+    "parents-formal.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2512,
+        "thaali": 0.2436,
+        "rings": 0.2394,
+        "sandalwood": 0.2309,
+        "sacred_thread": 0.2226,
+        "coconut": 0.2225,
+        "nilavilakku": 0.219,
+        "kalasam": 0.2178,
+        "metti": 0.2171,
+        "kuthuvilakku": 0.2157,
+        "mandap": 0.2056,
+        "thambalam": 0.2048,
+        "kumkum": 0.2042,
+        "plaque": 0.1998,
+        "bangles": 0.1977,
+        "rice_bowl": 0.1951,
+        "cake": 0.1928,
+        "stage": 0.1927,
+        "kolam": 0.1922,
+        "flowers": 0.1869,
+        "balloons": 0.1775,
+        "building": 0.1727,
+        "conference_room": 0.1582
+      },
+      "negative": 0.2134
+    },
+    "priest-ritual.jpg": {
+      "source": "library",
+      "tags": [
+        "kuthuvilakku",
+        "nilavilakku",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.3065,
+        "kuthuvilakku": 0.2784,
+        "nilavilakku": 0.2615,
+        "sacred_thread": 0.2559,
+        "thambalam": 0.2527,
+        "kalasam": 0.2436,
+        "metti": 0.2384,
+        "sandalwood": 0.2362,
+        "rings": 0.2292,
+        "coconut": 0.2214,
+        "thaali": 0.2212,
+        "kolam": 0.2142,
+        "kumkum": 0.2121,
+        "rice_bowl": 0.209,
+        "bangles": 0.2087,
+        "flowers": 0.203,
+        "plaque": 0.1986,
+        "stage": 0.1908,
+        "building": 0.1833,
+        "cake": 0.1779,
+        "mandap": 0.1707,
+        "conference_room": 0.1568,
+        "balloons": 0.1351
+      },
+      "negative": 0.2253
+    },
+    "reception-stage.jpg": {
+      "source": "library",
+      "tags": [
+        "mandap",
+        "rings"
+      ],
+      "scores": {
+        "rings": 0.2779,
+        "mandap": 0.2537,
+        "thaali": 0.2464,
+        "vilakku": 0.2421,
+        "metti": 0.233,
+        "sandalwood": 0.2296,
+        "kalasam": 0.2191,
+        "coconut": 0.2191,
+        "sacred_thread": 0.2185,
+        "stage": 0.2107,
+        "bangles": 0.2105,
+        "nilavilakku": 0.2055,
+        "thambalam": 0.2032,
+        "kumkum": 0.2013,
+        "flowers": 0.1984,
+        "kuthuvilakku": 0.1955,
+        "plaque": 0.1937,
+        "kolam": 0.1836,
+        "rice_bowl": 0.183,
+        "building": 0.1822,
+        "cake": 0.1811,
+        "balloons": 0.1721,
+        "conference_room": 0.1434
+      },
+      "negative": 0.2173
+    },
+    "retirement-honor.jpg": {
+      "source": "library",
+      "tags": [
+        "kalasam",
+        "plaque",
+        "rings",
+        "thambalam",
+        "vilakku"
+      ],
+      "scores": {
+        "plaque": 0.2865,
+        "kalasam": 0.2609,
+        "rings": 0.2526,
+        "vilakku": 0.2492,
+        "thambalam": 0.2477,
+        "thaali": 0.2423,
+        "coconut": 0.2299,
+        "sacred_thread": 0.2279,
+        "sandalwood": 0.225,
+        "cake": 0.2096,
+        "kuthuvilakku": 0.2095,
+        "metti": 0.2092,
+        "nilavilakku": 0.2088,
+        "rice_bowl": 0.1976,
+        "kumkum": 0.1904,
+        "kolam": 0.1882,
+        "flowers": 0.1874,
+        "bangles": 0.1801,
+        "conference_room": 0.1783,
+        "stage": 0.1744,
+        "building": 0.1716,
+        "balloons": 0.1687,
+        "mandap": 0.1548
+      },
+      "negative": 0.209
+    },
+    "square-engagement-rings.jpg": {
+      "source": "library",
+      "tags": [
+        "mandap",
+        "metti",
+        "rings",
+        "thaali",
+        "thambalam"
+      ],
+      "scores": {
+        "rings": 0.2793,
+        "thaali": 0.2641,
+        "thambalam": 0.2585,
+        "metti": 0.2569,
+        "mandap": 0.2552,
+        "flowers": 0.2511,
+        "vilakku": 0.2406,
+        "kalasam": 0.2378,
+        "kumkum": 0.2341,
+        "sacred_thread": 0.2232,
+        "bangles": 0.2223,
+        "kuthuvilakku": 0.2219,
+        "nilavilakku": 0.2173,
+        "stage": 0.2068,
+        "kolam": 0.2043,
+        "coconut": 0.2026,
+        "rice_bowl": 0.1999,
+        "sandalwood": 0.1998,
+        "plaque": 0.1929,
+        "cake": 0.1847,
+        "building": 0.1631,
+        "balloons": 0.1573,
+        "conference_room": 0.1439
+      },
+      "negative": 0.2172
+    },
+    "square-mandap-decor.jpg": {
+      "source": "library",
+      "tags": [
+        "flowers",
+        "kuthuvilakku",
+        "mandap",
+        "nilavilakku",
+        "vilakku"
+      ],
+      "scores": {
+        "mandap": 0.2934,
+        "vilakku": 0.2762,
+        "kuthuvilakku": 0.2682,
+        "nilavilakku": 0.2623,
+        "stage": 0.259,
+        "flowers": 0.2581,
+        "thambalam": 0.2511,
+        "kolam": 0.2467,
+        "rings": 0.2438,
+        "thaali": 0.2402,
+        "sacred_thread": 0.2378,
+        "metti": 0.237,
+        "kalasam": 0.2356,
+        "bangles": 0.2228,
+        "plaque": 0.2207,
+        "sandalwood": 0.215,
+        "rice_bowl": 0.2134,
+        "building": 0.2106,
+        "cake": 0.2069,
+        "coconut": 0.206,
+        "kumkum": 0.2011,
+        "conference_room": 0.1794,
+        "balloons": 0.1579
+      },
+      "negative": 0.2229,
+      "clip_tags": [
+        "flowers",
+        "kuthuvilakku",
+        "mandap",
+        "nilavilakku",
+        "stage",
+        "vilakku"
+      ],
+      "visual": {
+        "remove": [
+          "stage"
+        ],
+        "add": [],
+        "note": "flower mandap with brass lamps"
+      }
+    },
+    "square-rice-bowl-detail.jpg": {
+      "source": "library",
+      "tags": [
+        "rice_bowl"
+      ],
+      "scores": {
+        "rice_bowl": 0.3397,
+        "coconut": 0.223,
+        "kumkum": 0.2224,
+        "vilakku": 0.2167,
+        "kalasam": 0.2141,
+        "rings": 0.2133,
+        "thambalam": 0.2125,
+        "sandalwood": 0.2045,
+        "metti": 0.2042,
+        "sacred_thread": 0.1976,
+        "thaali": 0.1863,
+        "cake": 0.1789,
+        "flowers": 0.175,
+        "building": 0.1735,
+        "nilavilakku": 0.172,
+        "plaque": 0.1716,
+        "stage": 0.1636,
+        "bangles": 0.1597,
+        "kuthuvilakku": 0.1539,
+        "kolam": 0.1498,
+        "conference_room": 0.1407,
+        "balloons": 0.126,
+        "mandap": 0.1178
+      },
+      "negative": 0.2268
+    },
+    "square-thaali-detail.jpg": {
+      "source": "library",
+      "tags": [
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.3282,
+        "rings": 0.3047,
+        "vilakku": 0.2726,
+        "thambalam": 0.2707,
+        "flowers": 0.2633,
+        "sacred_thread": 0.2548,
+        "kalasam": 0.2523,
+        "metti": 0.2513,
+        "kuthuvilakku": 0.2407,
+        "nilavilakku": 0.2399,
+        "sandalwood": 0.2337,
+        "bangles": 0.2308,
+        "coconut": 0.2274,
+        "mandap": 0.2216,
+        "kumkum": 0.217,
+        "rice_bowl": 0.2152,
+        "kolam": 0.2023,
+        "cake": 0.1923,
+        "stage": 0.1776,
+        "plaque": 0.1749,
+        "building": 0.1604,
+        "balloons": 0.1519,
+        "conference_room": 0.119
+      },
+      "negative": 0.2357
+    },
+    "thaali-detail.jpg": {
+      "source": "library",
+      "tags": [
+        "rings",
+        "thaali",
+        "thambalam",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.3272,
+        "rings": 0.3068,
+        "vilakku": 0.2786,
+        "thambalam": 0.2743,
+        "flowers": 0.2669,
+        "kalasam": 0.258,
+        "metti": 0.2557,
+        "sacred_thread": 0.2543,
+        "kuthuvilakku": 0.243,
+        "nilavilakku": 0.2412,
+        "sandalwood": 0.2339,
+        "bangles": 0.2317,
+        "coconut": 0.2259,
+        "mandap": 0.2208,
+        "rice_bowl": 0.2192,
+        "kumkum": 0.2192,
+        "kolam": 0.2062,
+        "cake": 0.1951,
+        "plaque": 0.1762,
+        "stage": 0.1761,
+        "building": 0.1626,
+        "balloons": 0.156,
+        "conference_room": 0.1214
+      },
+      "negative": 0.2365
+    },
+    "upanayanam-family.jpg": {
+      "source": "library",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2667,
+        "sacred_thread": 0.2445,
+        "thaali": 0.2397,
+        "metti": 0.234,
+        "kuthuvilakku": 0.2326,
+        "rings": 0.2284,
+        "kalasam": 0.228,
+        "coconut": 0.2277,
+        "nilavilakku": 0.2266,
+        "sandalwood": 0.2236,
+        "thambalam": 0.218,
+        "mandap": 0.2012,
+        "rice_bowl": 0.1997,
+        "bangles": 0.1934,
+        "kolam": 0.1921,
+        "kumkum": 0.1915,
+        "stage": 0.1875,
+        "plaque": 0.1834,
+        "cake": 0.1785,
+        "building": 0.1766,
+        "flowers": 0.1742,
+        "balloons": 0.1681,
+        "conference_room": 0.1353
+      },
+      "negative": 0.2247
+    },
+    "valaikappu-bangles.jpg": {
+      "source": "library",
+      "tags": [
+        "kalasam",
+        "kuthuvilakku",
+        "thaali",
+        "thambalam",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2872,
+        "thaali": 0.2864,
+        "kuthuvilakku": 0.2779,
+        "kalasam": 0.2741,
+        "thambalam": 0.2737,
+        "sacred_thread": 0.2719,
+        "nilavilakku": 0.2628,
+        "rings": 0.2611,
+        "metti": 0.2532,
+        "sandalwood": 0.2403,
+        "bangles": 0.2311,
+        "kumkum": 0.2311,
+        "mandap": 0.2293,
+        "coconut": 0.2255,
+        "plaque": 0.219,
+        "flowers": 0.2139,
+        "cake": 0.2086,
+        "kolam": 0.2047,
+        "rice_bowl": 0.1997,
+        "stage": 0.1944,
+        "conference_room": 0.1886,
+        "building": 0.1757,
+        "balloons": 0.1676
+      },
+      "negative": 0.238
+    },
+    "fit-metti-still.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "metti"
+      ],
+      "visual": {
+        "note": "two gold toe rings on red silk, looked at before tagging"
+      },
+      "scores": {},
+      "negative": null
+    },
+    "fit-plaque-flowers.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "plaque",
+        "flowers"
+      ],
+      "visual": {
+        "note": "engraved retirement plaque beside white roses, looked at before tagging"
+      },
+      "scores": {},
+      "negative": null
+    },
+    "fit-kolam-vilakku-2.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "kolam",
+        "vilakku",
+        "flowers"
+      ],
+      "visual": {
+        "note": "kolam, lit brass lamp, marigolds, looked at before tagging"
+      },
+      "scores": {},
+      "negative": null
+    },
+    "fit-thread-vilakku-2.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "sacred_thread",
+        "vilakku",
+        "flowers"
+      ],
+      "visual": {
+        "note": "cotton thread, lit brass lamp, marigolds, looked at before tagging"
+      },
+      "scores": {},
+      "negative": null
+    },
+    "gen-annaprasanam-family.jpg": {
+      "source": "synthetic",
+      "tags": [],
+      "scores": {
+        "metti": 0.2219,
+        "coconut": 0.2094,
+        "sacred_thread": 0.2036,
+        "vilakku": 0.1995,
+        "sandalwood": 0.1982,
+        "rings": 0.1969,
+        "rice_bowl": 0.1959,
+        "thaali": 0.1846,
+        "cake": 0.1796,
+        "flowers": 0.1775,
+        "kalasam": 0.1766,
+        "plaque": 0.1744
+      },
+      "negative": 0.2266,
+      "pixels": [
+        1152,
+        864
+      ],
+      "print_inches_at_300dpi": [
+        3.84,
+        2.88
+      ],
+      "subject_box": {
+        "x": 109,
+        "y": 56,
+        "w": 822,
+        "h": 772,
+        "image_w": 1152,
+        "image_h": 864,
+        "method": "grabcut"
+      }
+    },
+    "gen-anniversary-cake.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "cake"
+      ],
+      "scores": {
+        "cake": 0.2744,
+        "sandalwood": 0.2209,
+        "rice_bowl": 0.2157,
+        "metti": 0.2148,
+        "flowers": 0.2117,
+        "rings": 0.2098,
+        "coconut": 0.2068,
+        "sacred_thread": 0.2041,
+        "mandap": 0.1982,
+        "plaque": 0.1927,
+        "stage": 0.1909,
+        "vilakku": 0.1866
+      },
+      "negative": 0.2208,
+      "pixels": [
+        1152,
+        864
+      ],
+      "print_inches_at_300dpi": [
+        3.84,
+        2.88
+      ],
+      "subject_box": {
+        "x": 47,
+        "y": 35,
+        "w": 1043,
+        "h": 764,
+        "image_w": 1152,
+        "image_h": 864,
+        "method": "grabcut"
+      }
+    },
+    "gen-babyshower-mother-portrait.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2666,
+        "thaali": 0.2429,
+        "sacred_thread": 0.2351,
+        "kuthuvilakku": 0.2252,
+        "nilavilakku": 0.2239,
+        "rings": 0.2217,
+        "kalasam": 0.2209,
+        "metti": 0.2199,
+        "sandalwood": 0.2187,
+        "coconut": 0.2125,
+        "bangles": 0.2111,
+        "thambalam": 0.2039
+      },
+      "negative": 0.2095,
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "subject_box": {
+        "x": 158,
+        "y": 46,
+        "w": 555,
+        "h": 1059,
+        "image_w": 864,
+        "image_h": 1152,
+        "method": "grabcut"
+      }
+    },
+    "gen-birthday-honoree.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "cake",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.3025,
+        "cake": 0.2737,
+        "vilakku": 0.272,
+        "sacred_thread": 0.2488,
+        "kuthuvilakku": 0.245,
+        "rings": 0.242,
+        "nilavilakku": 0.2399,
+        "sandalwood": 0.2341,
+        "kalasam": 0.2302,
+        "flowers": 0.2292,
+        "mandap": 0.2283,
+        "thambalam": 0.2242
+      },
+      "negative": 0.2159,
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "subject_box": {
+        "x": 34,
+        "y": 73,
+        "w": 794,
+        "h": 1016,
+        "image_w": 864,
+        "image_h": 1152,
+        "method": "grabcut"
+      }
+    },
+    "gen-corporate-stage-wide.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "stage"
+      ],
+      "scores": {
+        "stage": 0.2769,
+        "conference_room": 0.2596,
+        "building": 0.2308,
+        "nilavilakku": 0.2208,
+        "rings": 0.2144,
+        "sandalwood": 0.2135,
+        "sacred_thread": 0.2107,
+        "flowers": 0.2077,
+        "bangles": 0.2061,
+        "vilakku": 0.2036,
+        "plaque": 0.2035,
+        "kuthuvilakku": 0.2018
+      },
+      "negative": 0.2377,
+      "pixels": [
+        1280,
+        720
+      ],
+      "print_inches_at_300dpi": [
+        4.27,
+        2.4
+      ],
+      "subject_box": {
+        "x": 71,
+        "y": 34,
+        "w": 1146,
+        "h": 580,
+        "image_w": 1280,
+        "image_h": 720,
+        "method": "grabcut"
+      }
+    },
+    "gen-engagement-couple-walk.jpg": {
+      "source": "synthetic",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.244,
+        "mandap": 0.2427,
+        "metti": 0.2361,
+        "thaali": 0.2351,
+        "rings": 0.2262,
+        "sacred_thread": 0.2254,
+        "sandalwood": 0.2229,
+        "nilavilakku": 0.2227,
+        "coconut": 0.2163,
+        "kuthuvilakku": 0.2088,
+        "kolam": 0.2043,
+        "kalasam": 0.202
+      },
+      "negative": 0.2147,
+      "pixels": [
+        1280,
+        720
+      ],
+      "print_inches_at_300dpi": [
+        4.27,
+        2.4
+      ],
+      "subject_box": {
+        "x": 373,
+        "y": 40,
+        "w": 552,
+        "h": 650,
+        "image_w": 1280,
+        "image_h": 720,
+        "method": "grabcut"
+      }
+    },
+    "gen-hard-blurry-bride.jpg": {
+      "source": "synthetic",
+      "tags": [],
+      "scores": {
+        "mandap": 0.2648,
+        "kumkum": 0.253,
+        "rings": 0.2493,
+        "vilakku": 0.2486,
+        "thaali": 0.2346,
+        "metti": 0.2342,
+        "sandalwood": 0.2328,
+        "sacred_thread": 0.2302,
+        "nilavilakku": 0.2262,
+        "coconut": 0.2239,
+        "flowers": 0.2222,
+        "stage": 0.2188
+      },
+      "negative": 0.2334,
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "subject_box": {
+        "x": 34,
+        "y": 46,
+        "w": 751,
+        "h": 1059,
+        "image_w": 864,
+        "image_h": 1152,
+        "method": "grabcut"
+      }
+    },
+    "gen-hard-cut-head-groom.jpg": {
+      "source": "synthetic",
+      "tags": [],
+      "scores": {
+        "flowers": 0.231,
+        "rings": 0.2281,
+        "metti": 0.2255,
+        "sandalwood": 0.2156,
+        "sacred_thread": 0.2134,
+        "thaali": 0.2132,
+        "coconut": 0.2107,
+        "vilakku": 0.1983,
+        "rice_bowl": 0.1932,
+        "stage": 0.1927,
+        "plaque": 0.1913,
+        "mandap": 0.1891
+      },
+      "negative": 0.2251,
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "subject_box": {
+        "x": 187,
+        "y": 46,
+        "w": 641,
+        "h": 1059,
+        "image_w": 864,
+        "image_h": 1152,
+        "method": "grabcut"
+      }
+    },
+    "gen-hard-lowres-tray.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "balloons",
+        "bangles",
+        "metti",
+        "sacred_thread"
+      ],
+      "scores": {
+        "bangles": 0.2877,
+        "sacred_thread": 0.2735,
+        "metti": 0.2674,
+        "balloons": 0.2632,
+        "rings": 0.2561,
+        "thambalam": 0.2412,
+        "flowers": 0.2405,
+        "cake": 0.2298,
+        "vilakku": 0.2209,
+        "kumkum": 0.2185,
+        "mandap": 0.2112,
+        "thaali": 0.2109
+      },
+      "negative": 0.2236,
+      "pixels": [
+        320,
+        320
+      ],
+      "print_inches_at_300dpi": [
+        1.07,
+        1.07
+      ],
+      "subject_box": {
+        "x": 32,
+        "y": 28,
+        "w": 266,
+        "h": 277,
+        "image_w": 320,
+        "image_h": 320,
+        "method": "grabcut"
+      }
+    },
+    "gen-hard-neardup-bride.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.2746,
+        "vilakku": 0.2723,
+        "rings": 0.256,
+        "kumkum": 0.2511,
+        "metti": 0.2453,
+        "sacred_thread": 0.2415,
+        "kuthuvilakku": 0.2386,
+        "coconut": 0.2328,
+        "nilavilakku": 0.2327,
+        "kalasam": 0.2296,
+        "sandalwood": 0.2255,
+        "mandap": 0.2253
+      },
+      "negative": 0.2208,
+      "pixels": [
+        814,
+        1102
+      ],
+      "print_inches_at_300dpi": [
+        2.71,
+        3.67
+      ],
+      "subject_box": {
+        "x": 126,
+        "y": 44,
+        "w": 582,
+        "h": 1013,
+        "image_w": 814,
+        "image_h": 1102,
+        "method": "grabcut"
+      }
+    },
+    "gen-housewarming-couple-door.jpg": {
+      "source": "synthetic",
+      "tags": [],
+      "scores": {
+        "metti": 0.2288,
+        "flowers": 0.2282,
+        "rings": 0.1951,
+        "sandalwood": 0.1914,
+        "building": 0.1882,
+        "coconut": 0.1867,
+        "vilakku": 0.1829,
+        "sacred_thread": 0.1812,
+        "rice_bowl": 0.1771,
+        "nilavilakku": 0.1768,
+        "conference_room": 0.1722,
+        "stage": 0.1697
+      },
+      "negative": 0.209,
+      "pixels": [
+        1280,
+        720
+      ],
+      "print_inches_at_300dpi": [
+        4.27,
+        2.4
+      ],
+      "subject_box": {
+        "x": 114,
+        "y": 45,
+        "w": 1051,
+        "h": 645,
+        "image_w": 1280,
+        "image_h": 720,
+        "method": "grabcut"
+      }
+    },
+    "gen-maternity-mother-portrait.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2666,
+        "thaali": 0.2429,
+        "sacred_thread": 0.2351,
+        "kuthuvilakku": 0.2252,
+        "nilavilakku": 0.2239,
+        "rings": 0.2217,
+        "kalasam": 0.2209,
+        "metti": 0.2199,
+        "sandalwood": 0.2187,
+        "coconut": 0.2125,
+        "bangles": 0.2111,
+        "thambalam": 0.2039
+      },
+      "negative": 0.2095,
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "subject_box": {
+        "x": 158,
+        "y": 46,
+        "w": 555,
+        "h": 1059,
+        "image_w": 864,
+        "image_h": 1152,
+        "method": "grabcut"
+      }
+    },
+    "gen-object-balloons-cake.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "balloons",
+        "cake"
+      ],
+      "scores": {
+        "balloons": 0.3105,
+        "cake": 0.2811,
+        "rings": 0.2128,
+        "stage": 0.208,
+        "flowers": 0.2043,
+        "bangles": 0.2014,
+        "metti": 0.2001,
+        "sacred_thread": 0.1943,
+        "sandalwood": 0.194,
+        "vilakku": 0.1881,
+        "kumkum": 0.1878,
+        "kuthuvilakku": 0.1847
+      },
+      "negative": 0.2221,
+      "pixels": [
+        1280,
+        720
+      ],
+      "print_inches_at_300dpi": [
+        4.27,
+        2.4
+      ],
+      "subject_box": {
+        "x": 119,
+        "y": 28,
+        "w": 1025,
+        "h": 661,
+        "image_w": 1280,
+        "image_h": 720,
+        "method": "grabcut"
+      }
+    },
+    "gen-object-bangle-tray.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "bangles",
+        "rings",
+        "sacred_thread"
+      ],
+      "scores": {
+        "bangles": 0.3004,
+        "sacred_thread": 0.2727,
+        "rings": 0.2609,
+        "metti": 0.2583,
+        "balloons": 0.2509,
+        "flowers": 0.2471,
+        "cake": 0.2392,
+        "thambalam": 0.2329,
+        "kumkum": 0.2202,
+        "thaali": 0.2199,
+        "vilakku": 0.2177,
+        "stage": 0.2018
+      },
+      "negative": 0.225,
+      "pixels": [
+        1024,
+        1024
+      ],
+      "print_inches_at_300dpi": [
+        3.41,
+        3.41
+      ],
+      "subject_box": {
+        "x": 104,
+        "y": 85,
+        "w": 848,
+        "h": 894,
+        "image_w": 1024,
+        "image_h": 1024,
+        "method": "grabcut"
+      }
+    },
+    "gen-object-cake-whole.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "cake",
+        "flowers"
+      ],
+      "scores": {
+        "cake": 0.2854,
+        "flowers": 0.2474,
+        "mandap": 0.2269,
+        "metti": 0.2219,
+        "sandalwood": 0.2167,
+        "stage": 0.2075,
+        "rings": 0.2072,
+        "plaque": 0.2018,
+        "sacred_thread": 0.1991,
+        "vilakku": 0.1981,
+        "rice_bowl": 0.1962,
+        "kalasam": 0.194
+      },
+      "negative": 0.2066,
+      "pixels": [
+        1152,
+        864
+      ],
+      "print_inches_at_300dpi": [
+        3.84,
+        2.88
+      ],
+      "subject_box": {
+        "x": 248,
+        "y": 80,
+        "w": 720,
+        "h": 732,
+        "image_w": 1152,
+        "image_h": 864,
+        "method": "grabcut"
+      }
+    },
+    "gen-object-kalasam.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "coconut",
+        "kalasam",
+        "kuthuvilakku",
+        "nilavilakku",
+        "vilakku"
+      ],
+      "scores": {
+        "kalasam": 0.3443,
+        "kuthuvilakku": 0.3054,
+        "coconut": 0.302,
+        "vilakku": 0.2931,
+        "nilavilakku": 0.2672,
+        "thambalam": 0.2634,
+        "rings": 0.258,
+        "sandalwood": 0.2535,
+        "thaali": 0.2343,
+        "plaque": 0.2259,
+        "bangles": 0.2234,
+        "rice_bowl": 0.2225
+      },
+      "negative": 0.232,
+      "pixels": [
+        1152,
+        864
+      ],
+      "print_inches_at_300dpi": [
+        3.84,
+        2.88
+      ],
+      "subject_box": {
+        "x": 83,
+        "y": 34,
+        "w": 933,
+        "h": 771,
+        "image_w": 1152,
+        "image_h": 864,
+        "method": "grabcut"
+      }
+    },
+    "gen-object-kolam-whole.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "kolam",
+        "sacred_thread"
+      ],
+      "scores": {
+        "kolam": 0.3367,
+        "sacred_thread": 0.2739,
+        "metti": 0.2643,
+        "vilakku": 0.2572,
+        "thambalam": 0.2494,
+        "sandalwood": 0.2482,
+        "stage": 0.2449,
+        "flowers": 0.2415,
+        "nilavilakku": 0.2404,
+        "plaque": 0.2334,
+        "rice_bowl": 0.2333,
+        "coconut": 0.233
+      },
+      "negative": 0.231,
+      "pixels": [
+        1152,
+        864
+      ],
+      "print_inches_at_300dpi": [
+        3.84,
+        2.88
+      ],
+      "subject_box": {
+        "x": 83,
+        "y": 40,
+        "w": 1022,
+        "h": 767,
+        "image_w": 1152,
+        "image_h": 864,
+        "method": "grabcut"
+      }
+    },
+    "gen-object-mandap-wide.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "mandap",
+        "stage"
+      ],
+      "scores": {
+        "mandap": 0.3657,
+        "stage": 0.2886,
+        "kolam": 0.2581,
+        "flowers": 0.258,
+        "metti": 0.2558,
+        "vilakku": 0.2423,
+        "nilavilakku": 0.2377,
+        "rings": 0.2375,
+        "balloons": 0.2323,
+        "sandalwood": 0.2319,
+        "sacred_thread": 0.2202,
+        "kuthuvilakku": 0.2201
+      },
+      "negative": 0.2267,
+      "pixels": [
+        1280,
+        720
+      ],
+      "print_inches_at_300dpi": [
+        4.27,
+        2.4
+      ],
+      "subject_box": {
+        "x": 64,
+        "y": 28,
+        "w": 1164,
+        "h": 629,
+        "image_w": 1280,
+        "image_h": 720,
+        "method": "grabcut"
+      }
+    },
+    "gen-object-plaque-whole.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "flowers",
+        "plaque"
+      ],
+      "scores": {
+        "plaque": 0.2851,
+        "flowers": 0.2705,
+        "sandalwood": 0.2556,
+        "vilakku": 0.2484,
+        "nilavilakku": 0.2436,
+        "rings": 0.2424,
+        "kalasam": 0.2375,
+        "kuthuvilakku": 0.2314,
+        "metti": 0.2308,
+        "coconut": 0.2296,
+        "sacred_thread": 0.2247,
+        "thambalam": 0.2222
+      },
+      "negative": 0.23,
+      "pixels": [
+        1152,
+        864
+      ],
+      "print_inches_at_300dpi": [
+        3.84,
+        2.88
+      ],
+      "subject_box": {
+        "x": 59,
+        "y": 34,
+        "w": 1046,
+        "h": 756,
+        "image_w": 1152,
+        "image_h": 864,
+        "method": "grabcut"
+      }
+    },
+    "gen-object-rice-bowl.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "rice_bowl"
+      ],
+      "scores": {
+        "rice_bowl": 0.34,
+        "kumkum": 0.2447,
+        "coconut": 0.2426,
+        "sandalwood": 0.2334,
+        "vilakku": 0.2288,
+        "sacred_thread": 0.2232,
+        "metti": 0.2012,
+        "kalasam": 0.1902,
+        "cake": 0.1854,
+        "building": 0.182,
+        "kolam": 0.1713,
+        "thambalam": 0.169
+      },
+      "negative": 0.216,
+      "pixels": [
+        1024,
+        1024
+      ],
+      "print_inches_at_300dpi": [
+        3.41,
+        3.41
+      ],
+      "subject_box": {
+        "x": 40,
+        "y": 40,
+        "w": 940,
+        "h": 939,
+        "image_w": 1024,
+        "image_h": 1024,
+        "method": "grabcut"
+      }
+    },
+    "gen-object-rings-whole.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "metti",
+        "rings"
+      ],
+      "scores": {
+        "rings": 0.34,
+        "metti": 0.2758,
+        "bangles": 0.2474,
+        "flowers": 0.2347,
+        "thaali": 0.2307,
+        "thambalam": 0.2267,
+        "sacred_thread": 0.2257,
+        "sandalwood": 0.2227,
+        "kalasam": 0.2133,
+        "vilakku": 0.2107,
+        "mandap": 0.1987,
+        "coconut": 0.1922
+      },
+      "negative": 0.2363,
+      "pixels": [
+        1024,
+        1024
+      ],
+      "print_inches_at_300dpi": [
+        3.41,
+        3.41
+      ],
+      "subject_box": {
+        "x": 49,
+        "y": 91,
+        "w": 922,
+        "h": 729,
+        "image_w": 1024,
+        "image_h": 1024,
+        "method": "grabcut"
+      }
+    },
+    "gen-object-thaali.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "bangles",
+        "rings",
+        "sacred_thread",
+        "thaali",
+        "thambalam",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.3509,
+        "sacred_thread": 0.2983,
+        "vilakku": 0.2852,
+        "thambalam": 0.2832,
+        "rings": 0.2754,
+        "bangles": 0.2679,
+        "kalasam": 0.2556,
+        "metti": 0.2516,
+        "sandalwood": 0.2474,
+        "kumkum": 0.2456,
+        "kuthuvilakku": 0.2343,
+        "coconut": 0.2116
+      },
+      "negative": 0.2262,
+      "pixels": [
+        1024,
+        1024
+      ],
+      "print_inches_at_300dpi": [
+        3.41,
+        3.41
+      ],
+      "subject_box": {
+        "x": 45,
+        "y": 123,
+        "w": 932,
+        "h": 853,
+        "image_w": 1024,
+        "image_h": 1024,
+        "method": "grabcut"
+      }
+    },
+    "gen-object-thambalam-whole.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "kumkum"
+      ],
+      "scores": {
+        "kumkum": 0.3242,
+        "sandalwood": 0.2642,
+        "sacred_thread": 0.2527,
+        "rice_bowl": 0.2498,
+        "thambalam": 0.2498,
+        "vilakku": 0.244,
+        "rings": 0.2386,
+        "kalasam": 0.2345,
+        "coconut": 0.2291,
+        "metti": 0.223,
+        "bangles": 0.2222,
+        "thaali": 0.2211
+      },
+      "negative": 0.2451,
+      "pixels": [
+        1024,
+        1024
+      ],
+      "print_inches_at_300dpi": [
+        3.41,
+        3.41
+      ],
+      "subject_box": {
+        "x": 153,
+        "y": 54,
+        "w": 763,
+        "h": 901,
+        "image_w": 1024,
+        "image_h": 1024,
+        "method": "grabcut"
+      }
+    },
+    "gen-object-vilakku-flowers.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "flowers",
+        "kalasam",
+        "kuthuvilakku",
+        "nilavilakku",
+        "thambalam",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.3447,
+        "kuthuvilakku": 0.3314,
+        "kalasam": 0.2994,
+        "thambalam": 0.2926,
+        "nilavilakku": 0.2908,
+        "flowers": 0.2827,
+        "rings": 0.253,
+        "thaali": 0.2511,
+        "sacred_thread": 0.2409,
+        "sandalwood": 0.2389,
+        "kumkum": 0.2269,
+        "metti": 0.2232
+      },
+      "negative": 0.2431,
+      "pixels": [
+        1024,
+        1024
+      ],
+      "print_inches_at_300dpi": [
+        3.41,
+        3.41
+      ],
+      "subject_box": {
+        "x": 40,
+        "y": 168,
+        "w": 938,
+        "h": 801,
+        "image_w": 1024,
+        "image_h": 1024,
+        "method": "grabcut"
+      }
+    },
+    "gen-reception-couple-stage.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "mandap",
+        "metti",
+        "rings",
+        "sandalwood"
+      ],
+      "scores": {
+        "mandap": 0.2698,
+        "rings": 0.2565,
+        "sandalwood": 0.2542,
+        "metti": 0.2536,
+        "vilakku": 0.2378,
+        "coconut": 0.2329,
+        "thaali": 0.2317,
+        "stage": 0.226,
+        "kumkum": 0.2255,
+        "sacred_thread": 0.2193,
+        "flowers": 0.2139,
+        "nilavilakku": 0.2129
+      },
+      "negative": 0.2185,
+      "pixels": [
+        1280,
+        720
+      ],
+      "print_inches_at_300dpi": [
+        4.27,
+        2.4
+      ],
+      "subject_box": {
+        "x": 74,
+        "y": 28,
+        "w": 1144,
+        "h": 660,
+        "image_w": 1280,
+        "image_h": 720,
+        "method": "grabcut"
+      }
+    },
+    "gen-retirement-honoree.jpg": {
+      "source": "synthetic",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2187,
+        "rings": 0.2121,
+        "coconut": 0.2106,
+        "plaque": 0.209,
+        "thaali": 0.2063,
+        "sandalwood": 0.2056,
+        "sacred_thread": 0.203,
+        "kalasam": 0.1946,
+        "conference_room": 0.1932,
+        "metti": 0.1907,
+        "rice_bowl": 0.1847,
+        "building": 0.1817
+      },
+      "negative": 0.2143,
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "subject_box": {
+        "x": 34,
+        "y": 74,
+        "w": 794,
+        "h": 962,
+        "image_w": 864,
+        "image_h": 1152,
+        "method": "grabcut"
+      }
+    },
+    "gen-upanayanam-boy-priest.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "metti",
+        "sacred_thread",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2828,
+        "sacred_thread": 0.2749,
+        "metti": 0.274,
+        "kalasam": 0.2592,
+        "coconut": 0.2586,
+        "nilavilakku": 0.2519,
+        "kuthuvilakku": 0.2465,
+        "thaali": 0.2364,
+        "thambalam": 0.2339,
+        "rings": 0.2272,
+        "rice_bowl": 0.2229,
+        "sandalwood": 0.2112
+      },
+      "negative": 0.2248,
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "subject_box": {
+        "x": 65,
+        "y": 46,
+        "w": 749,
+        "h": 1059,
+        "image_w": 864,
+        "image_h": 1152,
+        "method": "grabcut"
+      }
+    },
+    "gen-valaikappu-mother.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.2825,
+        "vilakku": 0.2696,
+        "rings": 0.2659,
+        "sacred_thread": 0.2456,
+        "metti": 0.2358,
+        "thambalam": 0.2354,
+        "kalasam": 0.232,
+        "bangles": 0.2275,
+        "kuthuvilakku": 0.226,
+        "coconut": 0.2244,
+        "nilavilakku": 0.2226,
+        "sandalwood": 0.2179
+      },
+      "negative": 0.2222,
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "subject_box": {
+        "x": 49,
+        "y": 48,
+        "w": 779,
+        "h": 1057,
+        "image_w": 864,
+        "image_h": 1152,
+        "method": "grabcut"
+      }
+    },
+    "gen-wedding-bride-portrait.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.2843,
+        "vilakku": 0.2705,
+        "rings": 0.2548,
+        "kumkum": 0.2513,
+        "metti": 0.2489,
+        "sacred_thread": 0.2438,
+        "kuthuvilakku": 0.235,
+        "mandap": 0.2337,
+        "coconut": 0.2298,
+        "thambalam": 0.2296,
+        "nilavilakku": 0.2288,
+        "bangles": 0.2248
+      },
+      "negative": 0.2215,
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "subject_box": {
+        "x": 149,
+        "y": 96,
+        "w": 607,
+        "h": 1009,
+        "image_w": 864,
+        "image_h": 1152,
+        "method": "grabcut"
+      }
+    },
+    "gen-wedding-couple-wide.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "mandap",
+        "metti",
+        "rings",
+        "vilakku"
+      ],
+      "scores": {
+        "mandap": 0.2748,
+        "metti": 0.2649,
+        "rings": 0.2597,
+        "vilakku": 0.2574,
+        "thaali": 0.24,
+        "kalasam": 0.2345,
+        "flowers": 0.2273,
+        "sacred_thread": 0.2228,
+        "thambalam": 0.2201,
+        "coconut": 0.218,
+        "kumkum": 0.2121,
+        "stage": 0.2118
+      },
+      "negative": 0.2219,
+      "pixels": [
+        1280,
+        720
+      ],
+      "print_inches_at_300dpi": [
+        4.27,
+        2.4
+      ],
+      "subject_box": {
+        "x": 112,
+        "y": 28,
+        "w": 1102,
+        "h": 662,
+        "image_w": 1280,
+        "image_h": 720,
+        "method": "grabcut"
+      }
+    },
+    "gen-wedding-groom-portrait.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.2706,
+        "vilakku": 0.2658,
+        "sacred_thread": 0.2576,
+        "mandap": 0.2567,
+        "metti": 0.2558,
+        "rings": 0.2518,
+        "flowers": 0.2502,
+        "kalasam": 0.2452,
+        "nilavilakku": 0.2406,
+        "kuthuvilakku": 0.2406,
+        "coconut": 0.2326,
+        "thambalam": 0.2274
+      },
+      "negative": 0.2295,
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "subject_box": {
+        "x": 141,
+        "y": 46,
+        "w": 455,
+        "h": 1059,
+        "image_w": 864,
+        "image_h": 1152,
+        "method": "grabcut"
+      }
+    },
+    "gen-wedding-venue-wide.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "mandap",
+        "stage",
+        "vilakku"
+      ],
+      "scores": {
+        "mandap": 0.309,
+        "stage": 0.2652,
+        "vilakku": 0.2558,
+        "building": 0.2551,
+        "flowers": 0.236,
+        "metti": 0.2344,
+        "sacred_thread": 0.2332,
+        "kuthuvilakku": 0.2311,
+        "nilavilakku": 0.2305,
+        "thaali": 0.227,
+        "kolam": 0.2161,
+        "thambalam": 0.2115
+      },
+      "negative": 0.2201,
+      "pixels": [
+        1280,
+        720
+      ],
+      "print_inches_at_300dpi": [
+        4.27,
+        2.4
+      ],
+      "subject_box": {
+        "x": 51,
+        "y": 138,
+        "w": 1177,
+        "h": 547,
+        "image_w": 1280,
+        "image_h": 720,
+        "method": "grabcut"
+      }
+    },
+    "gen-engagement-bride-teal.jpg": {
+      "source": "synthetic",
+      "preview_only": true,
+      "tags": [
+        "thaali",
+        "vilakku"
+      ],
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "negative": 0.1752
+    },
+    "gen-engagement-groom-suit.jpg": {
+      "source": "synthetic",
+      "preview_only": true,
+      "tags": [],
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "negative": 0.1792
+    },
+    "gen-babyshower-friends-wide.jpg": {
+      "source": "synthetic",
+      "preview_only": true,
+      "tags": [],
+      "pixels": [
+        1280,
+        720
+      ],
+      "print_inches_at_300dpi": [
+        4.27,
+        2.4
+      ],
+      "negative": 0.2016
+    },
+    "gen-annaprasanam-grandparents.jpg": {
+      "source": "synthetic",
+      "preview_only": true,
+      "tags": [],
+      "pixels": [
+        1152,
+        864
+      ],
+      "print_inches_at_300dpi": [
+        3.84,
+        2.88
+      ],
+      "negative": 0.2109
+    },
+    "gen-valaikappu-elder.jpg": {
+      "source": "synthetic",
+      "preview_only": true,
+      "tags": [
+        "vilakku"
+      ],
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "negative": 0.1892
+    },
+    "gen-object-metti-whole.jpg": {
+      "source": "synthetic",
+      "preview_only": true,
+      "tags": [
+        "metti",
+        "rings"
+      ],
+      "pixels": [
+        1024,
+        1024
+      ],
+      "print_inches_at_300dpi": [
+        3.41,
+        3.41
+      ],
+      "negative": 0.229
+    },
+    "gen-object-kuthuvilakku-whole.jpg": {
+      "source": "synthetic",
+      "preview_only": true,
+      "tags": [
+        "kuthuvilakku",
+        "nilavilakku",
+        "vilakku"
+      ],
+      "pixels": [
+        864,
+        1152
+      ],
+      "print_inches_at_300dpi": [
+        2.88,
+        3.84
+      ],
+      "negative": 0.2529
+    },
+    "gen-reception-hall-wide.jpg": {
+      "source": "synthetic",
+      "preview_only": true,
+      "tags": [
+        "mandap",
+        "stage"
+      ],
+      "pixels": [
+        1280,
+        720
+      ],
+      "print_inches_at_300dpi": [
+        4.27,
+        2.4
+      ],
+      "negative": 0.2168
+    },
+    "gen-maternity-garden-couple.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2601,
+        "thaali": 0.2461,
+        "nilavilakku": 0.231,
+        "metti": 0.2307,
+        "sacred_thread": 0.2242,
+        "kuthuvilakku": 0.2218,
+        "mandap": 0.2218,
+        "coconut": 0.2208,
+        "rings": 0.2194,
+        "kalasam": 0.2188,
+        "sandalwood": 0.2141,
+        "thambalam": 0.2099,
+        "kolam": 0.1949,
+        "bangles": 0.1916,
+        "kumkum": 0.1915,
+        "flowers": 0.1907,
+        "rice_bowl": 0.1906,
+        "plaque": 0.1879,
+        "building": 0.1866,
+        "cake": 0.1672,
+        "stage": 0.1654,
+        "balloons": 0.1558,
+        "conference_room": 0.1477
+      },
+      "negative": 0.2133
+    },
+    "gen-maternity-sofa-portrait.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.264,
+        "sacred_thread": 0.2437,
+        "thaali": 0.2422,
+        "nilavilakku": 0.2345,
+        "kalasam": 0.2312,
+        "rings": 0.2292,
+        "metti": 0.2259,
+        "kuthuvilakku": 0.2258,
+        "coconut": 0.2177,
+        "thambalam": 0.2127,
+        "sandalwood": 0.2021,
+        "plaque": 0.2019,
+        "bangles": 0.2013,
+        "kumkum": 0.2,
+        "rice_bowl": 0.1908,
+        "kolam": 0.19,
+        "flowers": 0.1868,
+        "conference_room": 0.1756,
+        "stage": 0.1738,
+        "cake": 0.1704,
+        "mandap": 0.169,
+        "building": 0.1679,
+        "balloons": 0.155
+      },
+      "negative": 0.217
+    },
+    "gen-maternity-family-wide.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2617,
+        "nilavilakku": 0.252,
+        "metti": 0.2509,
+        "rings": 0.25,
+        "sandalwood": 0.2445,
+        "sacred_thread": 0.243,
+        "thaali": 0.2415,
+        "kuthuvilakku": 0.2406,
+        "mandap": 0.2381,
+        "coconut": 0.2317,
+        "kalasam": 0.2191,
+        "kumkum": 0.2134,
+        "thambalam": 0.2127,
+        "kolam": 0.209,
+        "plaque": 0.2065,
+        "bangles": 0.2037,
+        "flowers": 0.202,
+        "rice_bowl": 0.1908,
+        "stage": 0.183,
+        "cake": 0.1821,
+        "building": 0.1785,
+        "balloons": 0.1666,
+        "conference_room": 0.1624
+      },
+      "negative": 0.2233
+    },
+    "gen-maternity-belly-flowers.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "rice_bowl",
+        "vilakku"
+      ],
+      "scores": {
+        "rice_bowl": 0.2595,
+        "vilakku": 0.2555,
+        "rings": 0.2447,
+        "flowers": 0.2441,
+        "metti": 0.2399,
+        "sacred_thread": 0.2348,
+        "kalasam": 0.2313,
+        "thambalam": 0.2263,
+        "coconut": 0.2227,
+        "sandalwood": 0.221,
+        "thaali": 0.2188,
+        "kumkum": 0.216,
+        "kolam": 0.1995,
+        "nilavilakku": 0.1988,
+        "cake": 0.1953,
+        "bangles": 0.1932,
+        "kuthuvilakku": 0.1782,
+        "plaque": 0.1777,
+        "balloons": 0.1691,
+        "stage": 0.1638,
+        "mandap": 0.1586,
+        "building": 0.1557,
+        "conference_room": 0.1284
+      },
+      "negative": 0.2187
+    },
+    "gen-babyshower-games.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "cake",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2592,
+        "cake": 0.2592,
+        "thaali": 0.2418,
+        "rings": 0.2386,
+        "kalasam": 0.2313,
+        "metti": 0.2272,
+        "nilavilakku": 0.2265,
+        "sacred_thread": 0.2255,
+        "thambalam": 0.2237,
+        "sandalwood": 0.2158,
+        "coconut": 0.2148,
+        "rice_bowl": 0.2142,
+        "kuthuvilakku": 0.2133,
+        "flowers": 0.2129,
+        "mandap": 0.205,
+        "stage": 0.2039,
+        "kumkum": 0.1997,
+        "bangles": 0.1969,
+        "balloons": 0.1937,
+        "plaque": 0.1837,
+        "kolam": 0.1781,
+        "conference_room": 0.1727,
+        "building": 0.161
+      },
+      "negative": 0.2199
+    },
+    "gen-babyshower-partner.jpg": {
+      "source": "synthetic",
+      "tags": [],
+      "scores": {
+        "balloons": 0.236,
+        "vilakku": 0.235,
+        "cake": 0.2325,
+        "mandap": 0.227,
+        "metti": 0.2236,
+        "kalasam": 0.2188,
+        "coconut": 0.2175,
+        "nilavilakku": 0.213,
+        "plaque": 0.2065,
+        "sacred_thread": 0.2057,
+        "thaali": 0.2051,
+        "rings": 0.2049,
+        "flowers": 0.2022,
+        "sandalwood": 0.201,
+        "kolam": 0.195,
+        "thambalam": 0.1916,
+        "kuthuvilakku": 0.1915,
+        "rice_bowl": 0.1892,
+        "stage": 0.1888,
+        "bangles": 0.1763,
+        "kumkum": 0.1759,
+        "building": 0.1711,
+        "conference_room": 0.1318
+      },
+      "negative": 0.2273
+    },
+    "gen-anniversary-dance.jpg": {
+      "source": "synthetic",
+      "tags": [],
+      "scores": {
+        "vilakku": 0.2524,
+        "sacred_thread": 0.2456,
+        "nilavilakku": 0.2308,
+        "rings": 0.2289,
+        "thaali": 0.2272,
+        "metti": 0.2249,
+        "mandap": 0.2231,
+        "kuthuvilakku": 0.2212,
+        "coconut": 0.2169,
+        "kumkum": 0.212,
+        "sandalwood": 0.2119,
+        "kalasam": 0.2088,
+        "flowers": 0.2046,
+        "bangles": 0.2019,
+        "thambalam": 0.1965,
+        "kolam": 0.1946,
+        "plaque": 0.1933,
+        "stage": 0.1907,
+        "rice_bowl": 0.1808,
+        "building": 0.1759,
+        "balloons": 0.1755,
+        "cake": 0.1657,
+        "conference_room": 0.1482
+      },
+      "negative": 0.2217
+    },
+    "gen-corporate-workshop.jpg": {
+      "source": "synthetic",
+      "tags": [],
+      "scores": {
+        "conference_room": 0.2337,
+        "vilakku": 0.2102,
+        "nilavilakku": 0.209,
+        "thaali": 0.1938,
+        "kuthuvilakku": 0.192,
+        "coconut": 0.1904,
+        "kalasam": 0.1901,
+        "plaque": 0.1887,
+        "sacred_thread": 0.188,
+        "metti": 0.182,
+        "rings": 0.181,
+        "rice_bowl": 0.1763,
+        "sandalwood": 0.1753,
+        "thambalam": 0.1725,
+        "building": 0.1723,
+        "flowers": 0.171,
+        "stage": 0.17,
+        "cake": 0.1685,
+        "bangles": 0.1671,
+        "balloons": 0.1629,
+        "kumkum": 0.1626,
+        "kolam": 0.1583,
+        "mandap": 0.1315
+      },
+      "negative": 0.1976
+    },
+    "gen-valaikappu-aunt-bangle.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "rings",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.2898,
+        "rings": 0.2846,
+        "vilakku": 0.2812,
+        "sacred_thread": 0.2614,
+        "kalasam": 0.2514,
+        "kuthuvilakku": 0.2498,
+        "nilavilakku": 0.2494,
+        "metti": 0.2493,
+        "sandalwood": 0.245,
+        "thambalam": 0.2439,
+        "kumkum": 0.2325,
+        "coconut": 0.2307,
+        "bangles": 0.2229,
+        "plaque": 0.2216,
+        "kolam": 0.2125,
+        "flowers": 0.209,
+        "mandap": 0.2084,
+        "stage": 0.2006,
+        "rice_bowl": 0.2003,
+        "cake": 0.1892,
+        "balloons": 0.1839,
+        "building": 0.1765,
+        "conference_room": 0.172
+      },
+      "negative": 0.2412
+    },
+    "gen-retirement-bouquet.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "flowers"
+      ],
+      "scores": {
+        "flowers": 0.2629,
+        "vilakku": 0.2499,
+        "rings": 0.2326,
+        "metti": 0.2314,
+        "nilavilakku": 0.2256,
+        "sacred_thread": 0.22,
+        "thaali": 0.2191,
+        "mandap": 0.218,
+        "plaque": 0.2146,
+        "kuthuvilakku": 0.2145,
+        "thambalam": 0.214,
+        "kalasam": 0.2084,
+        "conference_room": 0.2018,
+        "coconut": 0.2017,
+        "kumkum": 0.1982,
+        "sandalwood": 0.1981,
+        "bangles": 0.1958,
+        "cake": 0.1922,
+        "rice_bowl": 0.1879,
+        "stage": 0.1865,
+        "balloons": 0.1751,
+        "building": 0.1735,
+        "kolam": 0.166
+      },
+      "negative": 0.2268
+    },
+    "gen-annaprasanam-feeding.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "kalasam",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2844,
+        "kalasam": 0.2656,
+        "rice_bowl": 0.2599,
+        "thaali": 0.2498,
+        "coconut": 0.247,
+        "nilavilakku": 0.2433,
+        "sacred_thread": 0.2318,
+        "thambalam": 0.2301,
+        "kuthuvilakku": 0.2281,
+        "rings": 0.217,
+        "metti": 0.2166,
+        "sandalwood": 0.2099,
+        "kolam": 0.2087,
+        "kumkum": 0.2035,
+        "cake": 0.1993,
+        "mandap": 0.1939,
+        "plaque": 0.1842,
+        "flowers": 0.1759,
+        "stage": 0.1675,
+        "bangles": 0.1639,
+        "building": 0.1629,
+        "balloons": 0.1547,
+        "conference_room": 0.125
+      },
+      "negative": 0.2261
+    },
+    "gen-engagement-parents.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.2723,
+        "thaali": 0.2452,
+        "coconut": 0.239,
+        "metti": 0.2278,
+        "rings": 0.227,
+        "sandalwood": 0.2252,
+        "kalasam": 0.2228,
+        "mandap": 0.2203,
+        "nilavilakku": 0.2194,
+        "kumkum": 0.219,
+        "sacred_thread": 0.2166,
+        "kuthuvilakku": 0.213,
+        "rice_bowl": 0.2082,
+        "thambalam": 0.2057,
+        "flowers": 0.2036,
+        "stage": 0.1998,
+        "plaque": 0.1896,
+        "kolam": 0.1863,
+        "bangles": 0.1792,
+        "building": 0.1731,
+        "cake": 0.1728,
+        "conference_room": 0.1704,
+        "balloons": 0.1515
+      },
+      "negative": 0.2101
+    },
+    "gen-reception-dance.jpg": {
+      "source": "synthetic",
+      "tags": [],
+      "scores": {
+        "mandap": 0.2392,
+        "metti": 0.2388,
+        "vilakku": 0.2307,
+        "sandalwood": 0.2279,
+        "rings": 0.2249,
+        "kumkum": 0.2249,
+        "coconut": 0.2213,
+        "sacred_thread": 0.218,
+        "nilavilakku": 0.212,
+        "thaali": 0.2052,
+        "stage": 0.2033,
+        "kalasam": 0.1995,
+        "flowers": 0.198,
+        "bangles": 0.1948,
+        "kuthuvilakku": 0.1874,
+        "plaque": 0.1872,
+        "building": 0.184,
+        "kolam": 0.1837,
+        "rice_bowl": 0.1824,
+        "cake": 0.1784,
+        "thambalam": 0.1741,
+        "balloons": 0.1626,
+        "conference_room": 0.1483
+      },
+      "negative": 0.2247
+    },
+    "gen-birthday-cake-cut.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "cake",
+        "thaali",
+        "vilakku"
+      ],
+      "scores": {
+        "thaali": 0.3047,
+        "cake": 0.2783,
+        "vilakku": 0.2728,
+        "sacred_thread": 0.2563,
+        "kuthuvilakku": 0.2475,
+        "kalasam": 0.2457,
+        "thambalam": 0.2452,
+        "rings": 0.242,
+        "nilavilakku": 0.2392,
+        "balloons": 0.2342,
+        "metti": 0.2262,
+        "coconut": 0.2221,
+        "bangles": 0.2211,
+        "sandalwood": 0.2175,
+        "plaque": 0.2024,
+        "kumkum": 0.2019,
+        "kolam": 0.1989,
+        "flowers": 0.1956,
+        "mandap": 0.1936,
+        "rice_bowl": 0.1913,
+        "stage": 0.1823,
+        "building": 0.1677,
+        "conference_room": 0.1462
+      },
+      "negative": 0.2238
+    },
+    "gen-housewarming-kolam.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "kolam",
+        "nilavilakku",
+        "sacred_thread",
+        "thambalam",
+        "vilakku"
+      ],
+      "scores": {
+        "kolam": 0.3237,
+        "vilakku": 0.2779,
+        "nilavilakku": 0.274,
+        "sacred_thread": 0.2704,
+        "thambalam": 0.2661,
+        "metti": 0.2532,
+        "kuthuvilakku": 0.2483,
+        "thaali": 0.241,
+        "rings": 0.23,
+        "kalasam": 0.2284,
+        "flowers": 0.2252,
+        "sandalwood": 0.2245,
+        "coconut": 0.218,
+        "kumkum": 0.2166,
+        "mandap": 0.2051,
+        "rice_bowl": 0.2036,
+        "plaque": 0.1997,
+        "stage": 0.199,
+        "building": 0.1944,
+        "bangles": 0.1896,
+        "cake": 0.1893,
+        "conference_room": 0.1473,
+        "balloons": 0.145
+      },
+      "negative": 0.2262
+    },
+    "gen-upanayanam-blessing.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "kuthuvilakku",
+        "nilavilakku",
+        "sacred_thread",
+        "vilakku"
+      ],
+      "scores": {
+        "vilakku": 0.3142,
+        "nilavilakku": 0.2896,
+        "kuthuvilakku": 0.2866,
+        "sacred_thread": 0.2624,
+        "kalasam": 0.2567,
+        "thaali": 0.2459,
+        "thambalam": 0.2456,
+        "metti": 0.2404,
+        "rings": 0.2341,
+        "sandalwood": 0.2301,
+        "coconut": 0.2297,
+        "bangles": 0.212,
+        "flowers": 0.2068,
+        "mandap": 0.2049,
+        "rice_bowl": 0.1963,
+        "kolam": 0.1962,
+        "plaque": 0.195,
+        "stage": 0.1875,
+        "kumkum": 0.1872,
+        "cake": 0.1775,
+        "building": 0.1713,
+        "balloons": 0.1539,
+        "conference_room": 0.146
+      },
+      "negative": 0.2267
+    }
+  },
+  "visual_policy": "clip_tags are the model output. visual.add/remove were applied only after the file was looked at."
+}
