@@ -72,7 +72,10 @@ def primary_faces(faces: list[FaceBox]) -> list[FaceBox]:
     if not faces:
         return []
     largest = max(face.area for face in faces)
-    kept = [face for face in faces if face.area >= 0.20 * largest and face.w >= 12 and face.h >= 12]
+    # Edge people in a group are smaller than the nearest face. They still
+    # have to stay whole. Only specks well under a tenth of the main face
+    # are treated as background.
+    kept = [face for face in faces if face.area >= 0.10 * largest and face.w >= 18 and face.h >= 18]
     return kept or list(faces)
 
 
@@ -93,10 +96,10 @@ def _person_box(face: FaceBox, img_w: int, img_h: int) -> tuple[float, float, fl
     if crown is None:
         return None
     head = face.y - crown
-    side_need = 0.16 * face.w
+    side_need = max(0.55 * face.w, 24)
     if face.x < side_need or img_w - face.x2 < side_need:
         return None
-    side = min(SIDE_PAD * face.w, face.x, img_w - face.x2)
+    side = min(max(SIDE_PAD, 0.7) * face.w, face.x - 2, img_w - face.x2 - 2)
     below = img_h - face.y2
     if below > FULL_BODY_BELOW * face.h:
         bottom = float(img_h - 1)

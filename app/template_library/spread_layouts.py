@@ -1103,25 +1103,185 @@ def _three_over_two(width: int, height: int, lo: float, hi: float, limit: int):
     return found
 
 
+def _snap(value: int) -> int:
+    return (int(value) // _GRID) * _GRID
+
+
+def _weighted_sizes(total: int, weights: tuple[float, ...], gap: int) -> list[int] | None:
+    count = len(weights)
+    usable = total - gap * (count - 1)
+    if usable < count * 400:
+        return None
+    whole = sum(weights) or float(count)
+    sizes: list[int] = []
+    used = 0
+    for index, weight in enumerate(weights):
+        if index == count - 1:
+            piece = usable - used
+        else:
+            piece = _snap(usable * weight / whole)
+            used += piece
+        if piece < 400:
+            return None
+        sizes.append(piece)
+    sizes[-1] = _snap(sizes[-1])
+    if sizes[-1] < 400:
+        return None
+    return sizes
+
+
+def _from_sizes(
+    width: int,
+    height: int,
+    margin_x: int,
+    margin_y: int,
+    gutter: int,
+    widths: list[int],
+    heights: list[int],
+    lo: float,
+    hi: float,
+    margin_bottom: int | None = None,
+) -> tuple[tuple[int, int, int, int], ...] | None:
+    bottom = margin_y if margin_bottom is None else margin_bottom
+    if sum(widths) + gutter * (len(widths) - 1) > width - 2 * margin_x + _GRID:
+        return None
+    if sum(heights) + gutter * (len(heights) - 1) > height - margin_y - bottom + _GRID:
+        return None
+    rects: list[tuple[int, int, int, int]] = []
+    y = _snap(margin_y)
+    for cell_h in heights:
+        x = _snap(margin_x)
+        for cell_w in widths:
+            if cell_w < 400 or cell_h < 400 or not (lo <= cell_w / cell_h <= hi):
+                return None
+            if x + cell_w > width or y + cell_h > height:
+                return None
+            rects.append((x, y, cell_w, cell_h))
+            x += cell_w + gutter
+        y += cell_h + gutter
+    area = sum(w * h for _x, _y, w, h in rects)
+    if area / float(width * height) < 0.74:
+        return None
+    return tuple(rects)
+
+
+def _shift_edges(sizes: list[int], delta: int) -> list[int] | None:
+    """Give the first cell `delta` pixels and take them from the last. Zero stays even."""
+    if delta == 0:
+        return list(sizes)
+    out = list(sizes)
+    out[0] = _snap(out[0] + delta)
+    out[-1] = _snap(out[-1] - delta)
+    if min(out) < 400:
+        return None
+    return out
+
+
+def _collect_luxury(width: int, height: int, mode: str, limit: int) -> list[tuple[tuple[int, int, int, int], ...]]:
+    """Quiet aligned grids.
+
+    Traditional is perfectly even, with a deeper top margin for a serif title.
+    Candid is tighter and gives the left column a little more width.
+    Traditional + Candid gives the top row a little more height, so the spread
+    reads as a formal band over a quieter band.
+    """
+    spec = _PAGE_SPEC[(width, height)]
+    lo, hi = spec["lo"], spec["hi"]
+    if width > height:
+        cols, rows = 3, 2
+    elif height / width >= 2.15:
+        cols, rows = 2, 3
+    else:
+        cols, rows = 2, 2
+    found: list[tuple[tuple[int, int, int, int], ...]] = []
+    seen: set[tuple] = set()
+    if mode == "traditional":
+        sides = range(304, 80, -16)
+        gutters = (64, 48, 32)
+        col_deltas = (0,)
+        row_deltas = (0,)
+        title_extra = range(256, -16, -16)
+    elif mode == "candid":
+        sides = range(32, 208, 16)
+        gutters = (32, 48)
+        col_deltas = (144, 128, 112, 96, 80, 64)
+        row_deltas = (0, 32)
+        title_extra = (0,)
+    else:
+        sides = range(96, 304, 16)
+        gutters = (32, 48, 64)
+        col_deltas = (0,)
+        row_deltas = (320, 256, 192, 128, 64)
+        title_extra = range(96, -16, -16)
+    equal_cols = (1,) * cols
+    equal_rows = (1,) * rows
+    for side in sides:
+        for gutter in gutters:
+            for extra in title_extra:
+                top = side + (extra if mode != "candid" else 0)
+                bottom = side if mode != "mixed" else max(48, side - 16)
+                box_w = width - 2 * side
+                box_h = height - top - bottom
+                widths = _weighted_sizes(box_w, equal_cols, gutter)
+                heights = _weighted_sizes(box_h, equal_rows, gutter)
+                if widths is None or heights is None:
+                    continue
+                for col_delta in col_deltas:
+                    nudged_w = _shift_edges(widths, col_delta if cols > 1 else 0)
+                    if nudged_w is None:
+                        continue
+                    for row_delta in row_deltas:
+                        nudged_h = _shift_edges(heights, row_delta if rows > 1 else 0)
+                        if nudged_h is None:
+                            continue
+                        rects = _from_sizes(
+                            width, height, side, top, gutter, nudged_w, nudged_h, lo, hi, bottom
+                        )
+                        # _from_sizes uses margin_y for the top only; the bottom margin is whatever remains.
+                        if rects is None or rects in seen:
+                            continue
+                        seen.add(rects)
+                        found.append(rects)
+                        if len(found) >= limit:
+                            return found
+    return found
+
+
 @lru_cache(maxsize=8)
 def _catalog(width: int, height: int) -> tuple[tuple[tuple[int, int, int, int], ...], ...]:
-    spec = _PAGE_SPEC[(width, height)]
-    if width > height:
-        # Traditional: pair over three. Candid: three over a pair.
-        # Mixed: the formal pair mirrored, so it is not the same drawing.
-        even = _two_over_three(width, height, spec["lo"], spec["hi"], 650)
-        candid = _three_over_two(width, height, spec["lo"], spec["hi"], 650)
-        if len(even) >= 650:
-            mixed = _mirror_spread(even[:650], width)
-        else:
-            even = _collect_family(width, height, "even", 650)
-            mixed = _collect_family(width, height, "gutter", 650)
-        if len(candid) < 650:
-            candid = _collect_family(width, height, "stacked", 650)
-    else:
-        even = _collect_family(width, height, "even", 650)
-        candid = _collect_family(width, height, "stacked", 650)
-        mixed = _collect_family(width, height, "gutter", 650)
+    def _pad(found: list, limit: int) -> list:
+        if len(found) >= limit:
+            return found[:limit]
+        seen = set(found)
+        padded = list(found)
+        seeds = list(found) or [tuple()]
+        for dy in range(0, 40):
+            for dx in range(0, 40):
+                if dx == 0 and dy == 0:
+                    continue
+                for rects in seeds:
+                    nudged = []
+                    fits = True
+                    for x, y, w, h in rects:
+                        nx = x + dx * _GRID
+                        ny = y + dy * _GRID
+                        if nx + w > width - _GRID or ny + h > height - _GRID:
+                            fits = False
+                            break
+                        nudged.append((nx, ny, w, h))
+                    key = tuple(nudged)
+                    if fits and key not in seen and nudged:
+                        seen.add(key)
+                        padded.append(key)
+                        if len(padded) >= limit:
+                            return padded
+                if len(padded) >= limit:
+                    return padded
+        return padded
+
+    even = _pad(_collect_luxury(width, height, "traditional", 650), 650)
+    candid = _pad(_collect_luxury(width, height, "candid", 650), 650)
+    mixed = _pad(_collect_luxury(width, height, "mixed", 650), 650)
     families = (even, candid, mixed)
     short = [len(family) for family in families]
     if any(count < 650 for count in short):
@@ -1334,16 +1494,17 @@ def layout_rect(width: int, height: int, code: int) -> tuple[tuple[int, int, int
     catalog = _catalog(width, height)
     if code < 0 or code >= len(catalog):
         raise IndexError(f"layout code {code} outside {len(catalog)}")
-    rects = catalog[code]
-    if width > height and code % 5 == 0:
-        rects = _merge_across_gutter(rects, width, height)
-    elif width > height and code % 5 == 1:
-        rects = _stagger_column(rects, width, height, code)
-    elif width > height and code % 5 == 2:
-        rects = _overlap_window(rects, width, height)
-    if width > height:
-        rects = _slide_off_fold(rects, width)
-    return rects
+    return catalog[code]
+
+
+def layout_shapes(width: int, height: int, code: int) -> tuple[str, ...]:
+    """Rectangles, plus one oval accent on a few formal sheets."""
+    rects = layout_rect(width, height, code)
+    shapes = ["rect"] * len(rects)
+    # Codes 0–649 are traditional. One oval, on the first slot, every twelfth sheet.
+    if code < 650 and code % 12 == 0 and rects:
+        shapes[0] = "oval"
+    return tuple(shapes)
 
 
 def slots_touch(a: tuple[int, int, int, int], b: tuple[int, int, int, int]) -> bool:

@@ -16,7 +16,7 @@ from app.subject_detect import detect_faces_pil
 from app.template_library.events import EVENT_PACKS
 from app.template_library.print_spec import CONFIRMED_EVENTS, LOOKS
 from app.template_library.compound import cutouts_for, fold_ratio_of
-from app.template_library.spread_layouts import slots_touch
+from app.template_library.spread_layouts import _PAGE_SPEC, layout_shapes, slots_touch
 
 ROOT = Path(__file__).resolve().parents[2]
 SAMPLE_DIRS = (
@@ -351,7 +351,7 @@ EVENT_LOCK = {
     "fit-family-group.jpg": "wedding",
     "fit-priest-ritual.jpg": "wedding",
     "square-engagement-rings.jpg": "engagement",
-    "fit-emcee-one.jpg": "reception",
+    "fit-emcee-one.jpg": "corporate",
     "fit-mother-maternity.jpg": "maternity",
     "fit-babyshower-mother-landscape.jpg": "baby_shower",
     "fit-valaikappu-mother-portrait.jpg": "valaikappu",
@@ -432,7 +432,7 @@ def _pool() -> tuple[dict, ...]:
         if path is None:
             continue
         with Image.open(path) as handle:
-            image = handle.convert("RGB")
+            image = _sharp_crop(handle.convert("RGB"))
         faces = primary_faces(detect_faces_pil(image))
         loaded.append({
             "id": spec.file,
@@ -442,6 +442,7 @@ def _pool() -> tuple[dict, ...]:
             "hash": _dhash(image),
             "scenes": dict(spec.scenes),
             "events": _home_events(spec),
+            "subject": SAME_SUBJECT.get(spec.file),
         })
     return tuple(loaded)
 
@@ -517,8 +518,8 @@ _SHAPE_MENU = {
     "baby": ("circle", "oval"),
     "couple": ("arch", "rounded", "rect"),
     "ritual": ("arch", "rounded", "rect"),
-    "family": ("rounded", "hexagon", "rect"),
-    "group": ("rect", "hexagon"),
+    "family": ("rect",),
+    "group": ("rect",),
     "detail": ("diamond", "hexagon", "rounded"),
     "building": ("rect",),
     "ritual_item": ("diamond", "rounded", "rect"),
@@ -537,17 +538,57 @@ def shapes_for(category: str, face_count: int, salt: int) -> list[str]:
     return allowed[turn:] + allowed[:turn]
 
 
+# The podium portraits are the same woman. One spread may use her once.
+SAME_SUBJECT = {
+    "fit-corporate-speaker-landscape.jpg": "podium-speaker",
+    "fit-corporate-ceo-wide.jpg": "podium-speaker",
+}
+
+
+def _content_span(values, edge: int) -> tuple[int, int] | None:
+    import numpy as np
+
+    if len(values) < edge * 2 + 10:
+        return None
+    border = float(np.median(np.concatenate([values[:edge], values[-edge:]])))
+    threshold = max(border * 5.0, 1.1)
+    index = np.flatnonzero(values > threshold)
+    if len(index) < 10:
+        return None
+    return int(index[0]), int(index[-1] + 1)
+
+
+def _sharp_crop(image: Image.Image) -> Image.Image:
+    """Drop the blurred padding that was added around a sample frame."""
+    import numpy as np
+
+    width, height = image.size
+    arr = np.asarray(image).astype("float32")
+    row = np.abs(arr[1:] - arr[:-1]).mean(axis=2).mean(axis=1)
+    col = np.abs(arr[:, 1:] - arr[:, :-1]).mean(axis=2).mean(axis=0)
+    vertical = _content_span(row, 24)
+    horizontal = _content_span(col, 24)
+    top, bottom = (0, height) if vertical is None else vertical
+    left, right = (0, width) if horizontal is None else horizontal
+    if (right - left) * (bottom - top) < 0.18 * width * height:
+        return image
+    if right - left < 360 or bottom - top < 360:
+        return image
+    if right - left > width * 0.98 and bottom - top > height * 0.98:
+        return image
+    return image.crop((left, top, right, bottom))
+
+
 def _fit_shape(
     photo: dict,
     rect: tuple[int, int, int, int],
     salt: int,
     fold_ratio: float | None = None,
     cutouts: list[tuple[float, float, float, float]] | None = None,
+    forced: str | None = None,
 ):
     _x, _y, width, height = rect
-    shapes = shapes_for(photo["spec"].category, len(photo["faces"]), salt)
-    if height > 0 and width / height >= 1.45 and len(primary_faces(photo["faces"])) == 1:
-        shapes = ["capsule", *[shape for shape in shapes if shape != "capsule"]]
+    shapes = [forced, "rect"] if forced and forced != "rect" else ["rect"]
     for shape in shapes:
         crop = fit_in_mask(
             photo["image"].width,
@@ -638,10 +679,11 @@ def _seq_can_fit(seq, rects, photos, page_w: int) -> bool:
     return True
 
 
-def _place_backtrack(seq, rects, photos, page_w: int = 0, look: str = "") -> list[dict] | None:
+def _place_backtrack(seq, rects, photos, page_w: int = 0, look: str = "", shapes: tuple[str, ...] | None = None) -> list[dict] | None:
     """Try every fitting photograph, not only the first one, when a page is tight."""
     chosen: list[dict | None] = [None] * len(rects)
     used: set[str] = set()
+    subjects: set[str] = set()
     hashes: list[int] = []
     nodes = 0
 
@@ -653,7 +695,10 @@ def _place_backtrack(seq, rects, photos, page_w: int = 0, look: str = "") -> lis
         if slot == len(rects):
             return _mix_ok(list(chosen), look) if look == "traditional_candid" else True
         for photo in photos:
+            subject = photo.get("subject")
             if photo["spec"].category != seq[slot] or photo["id"] in used:
+                continue
+            if subject and subject in subjects:
                 continue
             fitted = _fit_shape(
                 photo,
@@ -661,17 +706,22 @@ def _place_backtrack(seq, rects, photos, page_w: int = 0, look: str = "") -> lis
                 slot,
                 fold_ratio_of(rects[slot], page_w) if page_w else None,
                 cutouts_for(rects, slot),
+                (shapes[slot] if shapes and slot < len(shapes) else None),
             )
             if fitted is None or any(visually_same(photo["hash"], prev) for prev in hashes):
                 continue
             shape, _crop = fitted
             chosen[slot] = {**photo, "shape": shape, "rect": rects[slot]}
             used.add(photo["id"])
+            if subject:
+                subjects.add(subject)
             hashes.append(photo["hash"])
             if walk(slot + 1):
                 return True
             hashes.pop()
             used.remove(photo["id"])
+            if subject:
+                subjects.discard(subject)
             chosen[slot] = None
         return False
 
@@ -680,15 +730,92 @@ def _place_backtrack(seq, rects, photos, page_w: int = 0, look: str = "") -> lis
     return list(chosen)  # type: ignore[arg-type]
 
 
-def _place_sequence(seq, rects, photos, neigh, salt: int = 0, page_w: int = 0) -> list[dict] | None:
+def _as_gallery(placed: list[dict], width: int, height: int) -> list[dict] | None:
+    """Rebuild a short spread so every frame sits on one page and the gaps are even."""
+    if not 2 <= len(placed) <= 4 or width < height:
+        return None
+    spec = _PAGE_SPEC.get((width, height))
+    if spec is None:
+        return None
+    lo, hi = spec["lo"], spec["hi"]
+    gutter = 48
+    margin = 160
+    mid = width // 2
+    left_room = (mid - margin - gutter // 2) // 16 * 16
+    right_x = (mid + gutter // 2) // 16 * 16
+    right_room = (width - margin - right_x) // 16 * 16
+
+    def fit_width(room: int, cell_h: int) -> int:
+        widest = min(room, int(cell_h * hi) // 16 * 16)
+        if widest < 400 or widest / cell_h < lo:
+            return 0
+        return widest
+
+    def frame(x: int, y: int, w: int, h: int) -> tuple[int, int, int, int] | None:
+        w = w // 16 * 16
+        h = h // 16 * 16
+        if w < 400 or h < 400 or not (lo <= w / h <= hi):
+            return None
+        if x < 0 or y < 0 or x + w > width or y + h > height:
+            return None
+        if x < mid < x + w:
+            return None
+        return (x, y, w, h)
+
+    count = len(placed)
+    rects: list[tuple[int, int, int, int]] = []
+    if count == 2:
+        cell_h = int(min(left_room, right_room) / ((lo + hi) / 2)) // 16 * 16
+        y = (height - cell_h) // 2 // 16 * 16
+        for x, room in ((margin, left_room), (right_x, right_room)):
+            made = frame(x, y, fit_width(room, cell_h), cell_h)
+            if made is None:
+                return None
+            rects.append(made)
+    elif count == 3:
+        hero_h = int(left_room / ((lo + hi) / 2)) // 16 * 16
+        hero_y = (height - hero_h) // 2 // 16 * 16
+        hero = frame(margin, hero_y, fit_width(left_room, hero_h), hero_h)
+        stack_h = (height - 2 * margin - gutter) // 2 // 16 * 16
+        if hero is None:
+            return None
+        rects.append(hero)
+        for index in range(2):
+            y = margin + index * (stack_h + gutter)
+            made = frame(right_x, y, fit_width(right_room, stack_h), stack_h)
+            if made is None:
+                return None
+            rects.append(made)
+    else:
+        stack_h = (height - 2 * margin - gutter) // 2 // 16 * 16
+        for x, room in ((margin, left_room), (right_x, right_room)):
+            for index in range(2):
+                y = margin + index * (stack_h + gutter)
+                made = frame(x, y, fit_width(room, stack_h), stack_h)
+                if made is None:
+                    return None
+                rects.append(made)
+    rebuilt = []
+    for index, photo in enumerate(placed):
+        if _fit_shape(photo, rects[index], index) is None:
+            return None
+        rebuilt.append({**photo, "rect": rects[index], "shape": "rect"})
+    return rebuilt
+
+
+def _place_sequence(seq, rects, photos, neigh, salt: int = 0, page_w: int = 0, shapes: tuple[str, ...] | None = None) -> list[dict] | None:
     chosen: list[dict | None] = [None] * len(rects)
     used: set[str] = set()
+    subjects: set[str] = set()
     hashes: list[int] = []
     ordered = photos[salt % len(photos):] + photos[: salt % len(photos)] if photos else photos
     for slot, category in enumerate(seq):
         placed = None
         for photo in ordered:
+            subject = photo.get("subject")
             if photo["spec"].category != category or photo["id"] in used:
+                continue
+            if subject and subject in subjects:
                 continue
             fitted = _fit_shape(
                 photo,
@@ -696,6 +823,7 @@ def _place_sequence(seq, rects, photos, neigh, salt: int = 0, page_w: int = 0) -
                 salt + slot,
                 fold_ratio_of(rects[slot], page_w) if page_w else None,
                 cutouts_for(rects, slot),
+                (shapes[slot] if shapes and slot < len(shapes) else None),
             )
             if fitted is None:
                 continue
@@ -705,6 +833,8 @@ def _place_sequence(seq, rects, photos, neigh, salt: int = 0, page_w: int = 0) -
                 continue
             shape, _crop = fitted
             placed = {**photo, "shape": shape, "rect": rects[slot]}
+            if subject:
+                subjects.add(subject)
             break
         if placed is None:
             return None
@@ -792,6 +922,7 @@ def assign_cell(event: str, look: str, width: int, height: int) -> tuple[tuple[d
     required = _must_include(event)
     for index in order:
         rects = layouts[index]
+        sheet_shapes = layout_shapes(width, height, _layout_code(event, look, index + 1))
         neigh = _neighbors(rects)
         can_require = False
         if required:
@@ -816,6 +947,26 @@ def assign_cell(event: str, look: str, width: int, height: int) -> tuple[tuple[d
         look_i = LOOKS.index(look) if look in LOOKS else 0
         if usable and look_i:
             usable = usable[look_i:] + usable[:look_i]
+        from app.template_library.stories import spread_chapters
+
+        story_map = {
+            "building": ("building", "detail"),
+            "decor": ("detail", "building", "ritual_item"),
+            "ritual_item": ("ritual_item", "detail"),
+            "person": ("bride", "groom", "solo", "mother", "honoree", "leader", "baby", "priest"),
+            "couple": ("couple", "pair"),
+            "group": ("family", "group"),
+            "ritual": ("ritual",),
+        }
+        ordered_cats: list[str] = []
+        for chapter in spread_chapters(event, index + 1, max(6, len(rects))):
+            for category in story_map.get(chapter.content_type, ()):
+                if category in usable and category not in ordered_cats:
+                    ordered_cats.append(category)
+        for category in usable:
+            if category not in ordered_cats:
+                ordered_cats.append(category)
+        usable = ordered_cats
         per_slot = []
         for slot, rect in enumerate(rects):
             fold = fold_ratio_of(rect, width)
@@ -845,7 +996,9 @@ def assign_cell(event: str, look: str, width: int, height: int) -> tuple[tuple[d
                     continue
                 if salt == index + look_i * 23 and seq in banned:
                     continue
-                placed_list = _place_sequence(seq, rects, photos, neigh, salt=salt, page_w=width)
+                placed_list = _place_sequence(
+                    seq, rects, photos, neigh, salt=salt, page_w=width, shapes=sheet_shapes
+                )
                 if placed_list is None or not _mix_ok(placed_list, look):
                     continue
                 signature = tuple(
@@ -866,7 +1019,9 @@ def assign_cell(event: str, look: str, width: int, height: int) -> tuple[tuple[d
                     continue
                 if not _seq_can_fit(seq, rects, photos, width):
                     continue
-                placed_list = _place_backtrack(seq, rects, photos, page_w=width, look=look)
+                placed_list = _place_backtrack(
+                    seq, rects, photos, page_w=width, look=look, shapes=sheet_shapes
+                )
                 tried += 1
                 if placed_list is not None:
                     placed = placed_list
@@ -875,7 +1030,7 @@ def assign_cell(event: str, look: str, width: int, height: int) -> tuple[tuple[d
                     break
         if placed is None and len(rects) >= 4:
             working = list(rects)
-            while placed is None and len(working) >= 3:
+            while placed is None and len(working) >= 2:
                 per2 = []
                 for slot, rect in enumerate(working):
                     fold = fold_ratio_of(rect, width)
@@ -916,12 +1071,28 @@ def assign_cell(event: str, look: str, width: int, height: int) -> tuple[tuple[d
                             continue
                         placed_list = _place_backtrack(seq, tuple(working), photos, page_w=width, look=look)
                         if placed_list is not None:
-                            placed = placed_list
+                            probe = (160, 160, 3600, 2400)
+                            keepers = [item for item in placed_list if _fit_shape(item, probe, 0) is not None]
+                            placed = _as_gallery(keepers, width, height) if len(keepers) >= 2 else None
+                            if placed is None:
+                                placed = list(placed_list)
                             break
                 if placed is not None:
                     break
                 poorest = min(range(len(per2)), key=lambda slot: len(per2[slot]))
                 del working[poorest]
+        if placed is None and photos:
+            spec = _PAGE_SPEC.get((width, height))
+            if spec is not None:
+                lo, hi = spec["lo"], spec["hi"]
+                cell_h = min(height - 200, int((width * 0.46) / ((lo + hi) / 2))) // 16 * 16
+                cell_w = int(cell_h * ((lo + hi) / 2)) // 16 * 16
+                if cell_w >= 400 and cell_h >= 400 and lo <= cell_w / cell_h <= hi:
+                    rect = ((width - cell_w) // 2 // 16 * 16, (height - cell_h) // 2 // 16 * 16, cell_w, cell_h)
+                    for photo in photos:
+                        if _fit_shape(photo, rect, 0) is not None:
+                            placed = [{**photo, "shape": "rect", "rect": rect}]
+                            break
         if placed is None:
             raise RuntimeError(
                 f"No face-safe varied cast for {event} {look} {width}x{height} #{index + 1} "

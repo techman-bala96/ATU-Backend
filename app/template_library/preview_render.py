@@ -237,23 +237,44 @@ def _cover(image: Image.Image, width: int, height: int, shift: float) -> Image.I
     return resized.crop((left, top, left + width, top + height))
 
 
+_PAPER = {
+    "wedding": (250, 246, 239),
+    "reception": (248, 244, 238),
+    "engagement": (249, 245, 240),
+    "baby_shower": (247, 246, 242),
+    "valaikappu": (250, 245, 238),
+    "birthday": (249, 247, 242),
+    "corporate": (244, 245, 246),
+    "maternity": (248, 245, 242),
+    "retirement": (245, 244, 241),
+    "upanayanam": (250, 246, 236),
+    "housewarming": (246, 247, 242),
+    "anniversary": (250, 245, 240),
+    "annaprasanam": (248, 246, 240),
+}
+_INK = (52, 42, 36)
+_GOLD = (146, 122, 84)
+_SERIF = "/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf"
+
+
+def _tracked(draw: ImageDraw.ImageDraw, xy: tuple[int, int], text: str, font, fill, tracking: float) -> None:
+    x, y = xy
+    for character in text:
+        draw.text((x, y), character, font=font, fill=fill)
+        x += font.getlength(character) + tracking
+
+
 def render_filled_preview(template: SpreadTemplate, *, longest: int = 1400) -> bytes:
     scale = min(1.0, longest / max(template.width, template.height))
     width = max(1, int(template.width * scale))
     height = max(1, int(template.height * scale))
+    paper = _PAPER.get(template.event_key, (248, 246, 242))
     if template.look == "candid":
-        paper = (244, 244, 242)
-        mat = (28, 28, 28)
-    elif template.look == "traditional_candid":
-        paper = (236, 228, 216)
-        mat = (92, 28, 36)
-    else:
-        paper = (92, 24, 32)
-        mat = (196, 154, 74)
+        paper = tuple(min(255, channel + 3) for channel in paper)
     page = Image.new("RGB", (width, height), paper)
     draw = ImageDraw.Draw(page)
-    margin = max(8, int(0.012 * width))
-    draw.rectangle((margin, margin, width - margin, height - margin), outline=mat, width=max(2, margin // 3))
+    from PIL import ImageFont
+
     for placed in plan_spread(template):
         slot = placed["slot"]
         photo = placed["photo"]["image"]
@@ -282,14 +303,34 @@ def render_filled_preview(template: SpreadTemplate, *, longest: int = 1400) -> b
                 fill=0,
             )
         tile.putalpha(alpha)
-        shadow = alpha.filter(ImageFilter.GaussianBlur(max(2, margin // 2)))
-        page.paste((30, 18, 16), (x + max(2, margin // 3), y + max(3, margin // 2)), shadow)
         page.paste(tile, (x, y), tile)
-        if shape == "rect" and not holes:
-            draw.rectangle((x, y, x + w - 1, y + h - 1), outline=mat, width=max(1, margin // 5))
-    if template.orientation == "landscape":
-        gutter_x = width // 2
-        draw.line((gutter_x, 0, gutter_x, height), fill=(255, 252, 245), width=max(2, width // 500))
+    title = template.event_type.upper()
+    running = template.look.replace("_", " ").upper()
+    try:
+        title_font = ImageFont.truetype(_SERIF, max(14, int(height * 0.028)))
+        small_font = ImageFont.truetype(_SERIF, max(10, int(height * 0.016)))
+    except OSError:
+        title_font = small_font = ImageFont.load_default()
+    top_gap = min((int(slot.y * scale) for slot in template.slots), default=0)
+    if top_gap > title_font.size + 8 and title:
+        tracking = max(1.0, width * 0.004)
+        text_w = sum(title_font.getlength(ch) + tracking for ch in title) - tracking
+        _tracked(draw, (max(8, int((width - text_w) / 2)), max(6, int(top_gap * 0.28))), title, title_font, _INK, tracking)
+        rule_w = min(width * 0.12, text_w * 0.45)
+        rule_y = max(6, int(top_gap * 0.28)) + title_font.size + 4
+        draw.line(((width - rule_w) / 2, rule_y, (width + rule_w) / 2, rule_y), fill=_GOLD, width=1)
+    bottom_gap = height - max((int((slot.y + slot.h) * scale) for slot in template.slots), default=height)
+    if bottom_gap > small_font.size + 6:
+        tracking = max(0.8, width * 0.003)
+        text_w = sum(small_font.getlength(ch) + tracking for ch in running) - tracking
+        _tracked(
+            draw,
+            (max(8, int((width - text_w) / 2)), height - bottom_gap + max(4, int(bottom_gap * 0.25))),
+            running,
+            small_font,
+            _INK,
+            tracking,
+        )
     buffer = BytesIO()
     page.save(buffer, format="JPEG", quality=86, optimize=True)
     return buffer.getvalue()
