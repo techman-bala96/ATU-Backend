@@ -606,7 +606,7 @@ def _shift_off_fold(row, slot, spread, crop, heads):
     return None
 
 
-def _candidates(rows, event, slot, spread, zoom, used):
+def _candidates(rows, event, slot, spread, zoom, used, thrifty: bool = False):
     found = []
     for row in rows:
         if row["file"] in used or not _accepts(row, event, slot):
@@ -616,12 +616,15 @@ def _candidates(rows, event, slot, spread, zoom, used):
             continue
         exact = slot.chapter in row.get("chapters", {}).get(event, ())
         aspect_gap = abs((row["width"] / row["height"]) - slot.w / max(1, slot.h))
-        found.append((0 if exact else 1, placed.upscale > 1.25, aspect_gap, row["file"], placed))
-    found.sort(key=lambda item: item[:4])
-    return [item[4] for item in found[:8]]
+        # Smallest photograph that is still sharp enough first: big ones are kept for big frames.
+        # Thrifty: the smallest photograph that is still sharp enough, keeping big ones for big frames.
+        thrift = -min(placed.upscale, 1.6) if thrifty else 0
+        found.append((0 if exact else 1, placed.upscale > (1.6 if thrifty else 1.25), thrift, aspect_gap, row["file"], placed))
+    found.sort(key=lambda item: item[:5])
+    return [item[5] for item in found[:8]]
 
 
-def _fill_spread(spread, rows, used: set[str], zoom: float):
+def _fill_spread(spread, rows, used: set[str], zoom: float, thrifty: bool = False):
     order = sorted(range(len(spread.slots)), key=lambda i: (i != 0, -(spread.slots[i].w * spread.slots[i].h)))
     chosen: dict[int, Placed] = {}
 
@@ -629,7 +632,7 @@ def _fill_spread(spread, rows, used: set[str], zoom: float):
         if k == len(order):
             return True
         i = order[k]
-        for placed in _candidates(rows, spread.event, spread.slots[i], spread, zoom, used | taken):
+        for placed in _candidates(rows, spread.event, spread.slots[i], spread, zoom, used | taken, thrifty):
             chosen[i] = placed
             if search(k + 1, taken | {placed.file}):
                 return True
@@ -644,15 +647,34 @@ def _fill_spread(spread, rows, used: set[str], zoom: float):
 
 @lru_cache(maxsize=512)
 def fill_cell(event: str, look: str, orientation: str, size: str) -> Cell:
+    """Fill a cell with no photo used twice. A few fill orders are tried and the one that
+    completes the most spreads is kept; the rest are flagged for manual review."""
     spreads = [design_spread(event, look, orientation, size, i) for i in range(1, TEMPLATES_PER_CELL + 1)]
     rows = pool(event, look)
     zoom = LOOK_STYLE[look]["zoom"]
-    used: set[str] = set()
-    pages: dict[int, Page] = {}
-    # Fill the lightest layouts first so the most spreads end up complete.
-    for spread in sorted(spreads, key=lambda s: (len(s.slots), s.index)):
-        placed, review = _fill_spread(spread, rows, used, zoom)
-        if review is None:
-            used.update(p.file for p in placed)
-        pages[spread.index] = Page(spread, placed, review)
-    return Cell(event, look, orientation, size, [pages[i] for i in range(1, TEMPLATES_PER_CELL + 1)])
+
+    def scarcity(spread) -> int:
+        hero = spread.slots[0]
+        return sum(1 for row in rows if _accepts(row, event, hero) and fit(row, hero, spread, zoom) is not None)
+
+    scarce = {spread.index: min(scarcity(spread), 6) for spread in spreads} if rows else {}
+    orders = (
+        lambda s: (len(s.slots), s.index),  # lightest layouts first
+        lambda s: (scarce.get(s.index, 0), len(s.slots), s.index),  # scarcest main frame first
+    )
+    best = None
+    for order in orders:
+        for thrifty in (False, True):
+            used: set[str] = set()
+            pages: dict[int, Page] = {}
+            for spread in sorted(spreads, key=order):
+                placed, review = _fill_spread(spread, rows, used, zoom, thrifty)
+                if review is None:
+                    used.update(p.file for p in placed)
+                pages[spread.index] = Page(spread, placed, review)
+            cell = Cell(event, look, orientation, size, [pages[i] for i in range(1, TEMPLATES_PER_CELL + 1)])
+            if best is None or cell.filled > best.filled:
+                best = cell
+            if not rows:
+                return best
+    return best
