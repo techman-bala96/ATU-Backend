@@ -44,11 +44,20 @@ async def upload_template(
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+@router.get("/catalog")
+async def template_catalog() -> dict:
+    """Counts for every event, look, orientation, and print size."""
+    from app.template_library.spread_library import catalog_summary
+
+    return catalog_summary()
+
+
 @router.get("/", response_model=list[TemplateOut])
 async def list_templates(
     event_type: str | None = Query(default=None, description="Event pack filter (first)"),
     style_family: str | None = Query(
-        default=None, description="Album look: traditional | candid"
+        default=None,
+        description="Album look: traditional | candid | traditional_candid (Traditional + Candid)",
     ),
     sheet_size: str | None = Query(default=None, description="e.g. 15x28"),
     resolution_dpi: int | None = Query(default=None, description="e.g. 300"),
@@ -58,16 +67,38 @@ async def list_templates(
     style_type: str | None = Query(default=None),
     svc: TemplateService = Depends(get_template_service),
 ) -> list[TemplateOut]:
-    return await svc.list_templates(
-        event_type=event_type,
-        orientation=orientation,
-        sheet_size=sheet_size,
-        style_type=style_type,
-        style_family=style_family,
-        resolution_dpi=resolution_dpi,
-        bit_depth=bit_depth,
-        color_mode=color_mode,
-    )
+    try:
+        return await svc.list_templates(
+            event_type=event_type,
+            orientation=orientation,
+            sheet_size=sheet_size,
+            style_type=style_type,
+            style_family=style_family,
+            resolution_dpi=resolution_dpi,
+            bit_depth=bit_depth,
+            color_mode=color_mode,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@router.get("/{template_id}/filled-preview")
+async def filled_preview(template_id: str) -> Response:
+    """Album-page preview. Print PSDs stay empty; this view uses sample photos."""
+    from app.template_library.preview_render import render_filled_preview
+    from app.template_library.spread_library import drive_template_ids, get_spread
+
+    spread = get_spread(template_id)
+    if spread is not None:
+        return Response(content=render_filled_preview(spread), media_type="image/jpeg")
+    sample = drive_template_ids().get(template_id)
+    if sample:
+        from pathlib import Path
+
+        preview = Path("fixtures/real_psd_pack") / sample["key"] / "preview.png"
+        if preview.exists():
+            return Response(content=preview.read_bytes(), media_type="image/png")
+    raise HTTPException(status_code=404, detail="Template not found.")
 
 
 @router.get("/{template_id}", response_model=TemplateDetail)

@@ -1,0 +1,757 @@
+"""Event-specific spread geometries.
+
+Traditional pages are symmetrical and formal. Candid pages are off-grid.
+Traditional + Candid splits the sheet into a formal block and a documentary
+block. Portrait pages are recomposed vertically; they are not rotated
+landscape drawings. Variant 0..49 maps through a mixed radix so each of the
+50 spreads in a cell changes a real ratio or a real slot count.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from app.template_library.print_spec import CONFIRMED_EVENTS
+
+
+@dataclass(frozen=True)
+class Frame:
+    x: float
+    y: float
+    w: float
+    h: float
+    kind: str  # hero | ritual | portrait | group | candid | detail
+
+
+def digits(variant: int, bases: tuple[int, ...]) -> tuple[int, ...]:
+    out: list[int] = []
+    value = variant
+    for base in bases:
+        out.append(value % base)
+        value //= base
+    return tuple(out)
+
+
+def _bias(aspect: float) -> float:
+    """Shift a primary ratio so the four trim sizes are not the same drawing."""
+    if aspect >= 2.45:
+        return 0.05
+    if aspect >= 2.15:
+        return 0.025
+    if aspect >= 1.95:
+        return 0.0
+    if aspect >= 1.0:
+        return -0.035
+    if aspect >= 0.48:
+        return 0.0
+    if aspect >= 0.42:
+        return 0.02
+    return 0.045
+
+
+def _extra_col(aspect: float) -> int:
+    return 1 if aspect >= 2.6 else 0
+
+
+def _extra_row(aspect: float) -> int:
+    return 1 if aspect < 0.42 else 0
+
+
+def _hsplit(
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    n: int,
+    gutter: float,
+    kind: str,
+    weights: list[float] | None = None,
+) -> list[Frame]:
+    n = max(1, n)
+    weights = weights if weights and len(weights) == n else [1.0] * n
+    gutters = gutter * (n - 1)
+    usable = w - gutters
+    if usable <= 0.12:
+        return [Frame(x, y, w, h, kind)]
+    total = sum(weights) or float(n)
+    out: list[Frame] = []
+    cursor = x
+    for weight in weights:
+        width = usable * weight / total
+        out.append(Frame(cursor, y, width, h, kind))
+        cursor += width + gutter
+    return out
+
+
+def _vsplit(
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    n: int,
+    gutter: float,
+    kind: str,
+    weights: list[float] | None = None,
+) -> list[Frame]:
+    n = max(1, n)
+    weights = weights if weights and len(weights) == n else [1.0] * n
+    gutters = gutter * (n - 1)
+    usable = h - gutters
+    if usable <= 0.12:
+        return [Frame(x, y, w, h, kind)]
+    total = sum(weights) or float(n)
+    out: list[Frame] = []
+    cursor = y
+    for weight in weights:
+        height = usable * weight / total
+        out.append(Frame(x, cursor, w, height, kind))
+        cursor += height + gutter
+    return out
+
+
+def _clamp(frames: list[Frame]) -> list[Frame]:
+    cleaned: list[Frame] = []
+    for frame in frames:
+        x = min(max(frame.x, 0.0), 0.86)
+        y = min(max(frame.y, 0.0), 0.86)
+        w = min(max(frame.w, 0.12), 1.0 - x)
+        h = min(max(frame.h, 0.12), 1.0 - y)
+        cleaned.append(Frame(x, y, w, h, frame.kind))
+    return cleaned
+
+
+def _landscape_traditional(event: str, variant: int, aspect: float) -> list[Frame]:
+    d0, d1, d2 = digits(variant, (5, 5, 2))
+    margin = 0.03
+    gutter = 0.014
+    bias = _bias(aspect)
+    extra = _extra_col(aspect)
+    frames: list[Frame] = []
+
+    if event == "wedding":
+        hero = 0.36 + d0 * 0.035 + bias
+        side = max(0.16, (1 - 2 * margin - hero - 2 * gutter) / 2)
+        hero_w = 1 - 2 * margin - 2 * side - 2 * gutter
+        n_side = 2 + d2
+        bottom_n = 3 + d1 + extra  # 3..7, always present
+        bottom_h = 0.18 + d1 * 0.012
+        top_h = 1 - 2 * margin - bottom_h - gutter
+        frames += _vsplit(margin, margin, side, top_h, n_side, gutter, "portrait")
+        frames.append(Frame(margin + side + gutter, margin, hero_w, top_h, "hero"))
+        rx = margin + side + gutter + hero_w + gutter
+        frames += _vsplit(rx, margin, side, top_h, n_side, gutter, "ritual")
+        frames += _hsplit(margin, margin + top_h + gutter, 1 - 2 * margin, bottom_h, bottom_n, gutter, "group")
+    elif event == "reception":
+        stage_h = 0.46 + d0 * 0.03 + bias * 0.5
+        n_guests = 3 + d1 + extra
+        frames.append(Frame(margin, margin, 1 - 2 * margin, stage_h, "hero"))
+        y = margin + stage_h + gutter
+        weights = [1.0 + (0.45 if i == d2 else 0.0) for i in range(n_guests)]
+        frames += _hsplit(margin, y, 1 - 2 * margin, 1 - margin - y, n_guests, gutter, "group", weights)
+    elif event == "engagement":
+        left_w = 0.48 + d0 * 0.03 + bias
+        n_right = 2 + d1 % 3 + d2
+        frames.append(Frame(margin, margin, left_w, 1 - 2 * margin, "ritual"))
+        x = margin + left_w + gutter
+        frames += _vsplit(x, margin, 1 - margin - x, 1 - 2 * margin, n_right, gutter, "portrait")
+    elif event == "baby_shower":
+        right_w = 0.42 + d0 * 0.03 + bias * 0.4
+        n_stack = 2 + d2
+        left_w = 1 - 2 * margin - right_w - gutter
+        top_share = 0.34 + d1 * 0.04
+        frames.append(Frame(margin, margin, left_w, top_share, "group"))
+        frames.append(Frame(margin, margin + top_share + gutter, left_w, 1 - margin - (margin + top_share + gutter), "detail"))
+        if n_stack == 2:
+            frames += _vsplit(margin + left_w + gutter, margin, right_w, 1 - 2 * margin, 2, gutter, "hero")
+            frames[-2] = Frame(frames[-2].x, frames[-2].y, frames[-2].w, frames[-2].h, "hero")
+            frames[-1] = Frame(frames[-1].x, frames[-1].y, frames[-1].w, frames[-1].h, "portrait")
+        else:
+            frames.append(Frame(margin + left_w + gutter, margin, right_w, 1 - 2 * margin, "hero"))
+    elif event == "valaikappu":
+        top_h = 0.16 + d0 * 0.02
+        bot_h = 0.16 + d1 * 0.015
+        mid_y = margin + top_h + gutter
+        mid_h = 1 - margin - bot_h - gutter - mid_y
+        frames += _hsplit(margin, margin, 1 - 2 * margin, top_h, 3 + d2 + extra, gutter, "group")
+        frames.append(Frame(margin, mid_y, 1 - 2 * margin, mid_h, "ritual"))
+        frames += _hsplit(margin, mid_y + mid_h + gutter, 1 - 2 * margin, bot_h, 2 + d1 % 2, gutter, "detail")
+    elif event == "birthday":
+        cake_h = 0.34 + d0 * 0.03
+        top_h = 1 - 2 * margin - cake_h - gutter
+        cols = 2 + d2 + extra
+        if d1 % 2 == 0:
+            frames += _hsplit(margin, margin, 1 - 2 * margin, top_h, cols + d1 % 3, gutter, "candid")
+        else:
+            row_h = (top_h - gutter) / 2
+            frames += _hsplit(margin, margin, 1 - 2 * margin, row_h, cols, gutter, "portrait")
+            frames += _hsplit(margin, margin + row_h + gutter, 1 - 2 * margin, row_h, cols, gutter, "group")
+        frames.append(Frame(margin, margin + top_h + gutter, 1 - 2 * margin, cake_h, "hero"))
+    elif event == "corporate":
+        key_h = 0.26 + d0 * 0.025 + bias * 0.4
+        team_h = 0.22 + d1 * 0.02
+        y_mid = margin + key_h + gutter
+        mid_h = 1 - margin - team_h - gutter - y_mid
+        n_heads = 3 + d2 + d1 % 3 + extra
+        frames.append(Frame(margin, margin, 1 - 2 * margin, key_h, "hero"))
+        frames += _hsplit(margin, y_mid, 1 - 2 * margin, mid_h, n_heads, gutter, "portrait")
+        frames.append(Frame(margin, y_mid + mid_h + gutter, 1 - 2 * margin, team_h, "group"))
+    elif event == "maternity":
+        left_w = 0.58 + d0 * 0.03 + bias * 0.3
+        n_right = 2 + d2
+        split = 0.4 + d1 * 0.04
+        frames.append(Frame(margin, margin, left_w, 1 - 2 * margin, "hero"))
+        x = margin + left_w + gutter
+        right_w = 1 - margin - x
+        frames.append(Frame(x, margin, right_w, split, "portrait" if d2 == 0 else "detail"))
+        frames.append(Frame(x, margin + split + gutter, right_w, 1 - margin - (margin + split + gutter), "detail"))
+        if n_right == 3:
+            pass
+    elif event == "retirement":
+        podium = 0.34 + d0 * 0.025
+        side = max(0.16, (1 - 2 * margin - podium - 2 * gutter) / 2)
+        podium_w = 1 - 2 * margin - 2 * side - 2 * gutter
+        n_left = 2 + d2
+        n_right = 2 + (d1 % 2)
+        frames += _vsplit(margin, margin, side, 1 - 2 * margin, n_left, gutter, "portrait")
+        frames.append(Frame(margin + side + gutter, margin, podium_w, 1 - 2 * margin, "hero"))
+        rx = margin + side + gutter + podium_w + gutter
+        frames += _vsplit(rx, margin, side, 1 - 2 * margin, n_right, gutter, "group", [1.0 + d1 * 0.08, 1.0][:n_right])
+    elif event == "upanayanam":
+        left_w = 0.20 + d0 * 0.02
+        right_w = 0.26 + d1 * 0.02 + (0.04 if extra else 0)
+        mid_w = 1 - 2 * margin - left_w - right_w - 2 * gutter
+        frames += _vsplit(margin, margin, left_w, 1 - 2 * margin, 2 + d2, gutter, "ritual")
+        frames.append(Frame(margin + left_w + gutter, margin, mid_w, 1 - 2 * margin, "hero"))
+        rx = margin + left_w + gutter + mid_w + gutter
+        frames += _vsplit(rx, margin, right_w, 1 - 2 * margin, 2, gutter, "group", [1.2 + d1 * 0.05, 0.8])
+    elif event == "housewarming":
+        door = 0.24 + d0 * 0.02
+        side = max(0.2, (1 - 2 * margin - door - 2 * gutter) / 2)
+        door_w = 1 - 2 * margin - 2 * side - 2 * gutter
+        n_side = 2 + d2
+        top_share = 0.42 + d1 * 0.04
+        frames.append(Frame(margin, margin, side, top_share, "detail"))
+        frames.append(Frame(margin, margin + top_share + gutter, side, 1 - margin - (margin + top_share + gutter), "group"))
+        frames.append(Frame(margin + side + gutter, margin, door_w, 1 - 2 * margin, "hero"))
+        rx = margin + side + gutter + door_w + gutter
+        frames += _vsplit(rx, margin, side, 1 - 2 * margin, n_side, gutter, "portrait")
+    elif event == "anniversary":
+        top_h = 0.58 + d0 * 0.025 + bias * 0.3
+        gap = gutter + d2 * 0.02
+        plate = (1 - 2 * margin - gap) / 2
+        bot_n = 2 + d1 % 3 + extra
+        frames.append(Frame(margin, margin, plate, top_h, "portrait"))
+        frames.append(Frame(margin + plate + gap, margin, plate, top_h, "hero"))
+        frames += _hsplit(margin, margin + top_h + gutter, 1 - 2 * margin, 1 - margin - (margin + top_h + gutter), bot_n, gutter, "group")
+    elif event == "annaprasanam":
+        plate = 0.28 + d0 * 0.025
+        plate_h = 0.32 + d1 * 0.02
+        arm = max(0.16, (1 - plate) / 2 - gutter)
+        plate_w = 1 - 2 * arm
+        top_h = max(0.16, (1 - plate_h) / 2 - gutter)
+        y = top_h + gutter
+        frames.append(Frame(margin, margin, 1 - 2 * margin, top_h - margin, "group"))
+        frames.append(Frame(margin, y, arm - margin, plate_h, "portrait"))
+        frames.append(Frame(arm, y, plate_w, plate_h, "hero"))
+        frames.append(Frame(arm + plate_w + gutter, y, 1 - margin - (arm + plate_w + gutter), plate_h, "ritual"))
+        bot_y = y + plate_h + gutter
+        frames += _hsplit(margin, bot_y, 1 - 2 * margin, 1 - margin - bot_y, 2 + d2 + extra, gutter, "detail")
+    else:
+        raise KeyError(event)
+    return _clamp(frames)
+
+
+def _landscape_candid(event: str, variant: int, aspect: float) -> list[Frame]:
+    d0, d1, d2 = digits(variant, (5, 5, 2))
+    margin = 0.022
+    gutter = 0.012
+    bias = _bias(aspect)
+    extra = _extra_col(aspect)
+    frames: list[Frame] = []
+
+    if event == "wedding":
+        left_w = 0.50 + d0 * 0.03 + bias * 0.25
+        n_right = 2 + d2 + (1 if d1 >= 3 else 0)
+        weights = [1.0 + d1 * 0.08, 0.9, 0.75, 1.05][:n_right]
+        frames.append(Frame(margin, margin, left_w, 1 - 2 * margin, "hero"))
+        x = margin + left_w + gutter
+        frames += _vsplit(x, margin, 1 - margin - x, 1 - 2 * margin, n_right, gutter, "candid", weights)
+    elif event == "reception":
+        top_h = 0.42 + d0 * 0.03
+        n_bot = 3 + (d1 % 3) + extra
+        offset = 0.02 + d2 * 0.03
+        frames.append(Frame(margin + offset, margin, 1 - 2 * margin - offset - 0.02, top_h, "hero"))
+        y = margin + top_h + gutter
+        weights = [1.5 if i == d1 % n_bot else 1.0 for i in range(n_bot)]
+        frames += _hsplit(margin, y, 1 - 2 * margin, 1 - margin - y, n_bot, gutter, "candid", weights)
+    elif event == "engagement":
+        hero_w = 0.46 + d0 * 0.03
+        detail_h = 0.22 + d1 * 0.03
+        frames.append(Frame(0.05, 0.06, hero_w, 0.86, "hero"))
+        x = 0.08 + hero_w
+        frames.append(Frame(x, 0.06, 0.92 - x, detail_h, "detail"))
+        frames += _vsplit(x, 0.08 + detail_h, 0.92 - x, 0.88 - detail_h, 2 + d2, gutter, "candid")
+    elif event == "baby_shower":
+        right_w = 0.42 + d0 * 0.03
+        share = 0.30 + d1 * 0.05
+        frames.append(Frame(1 - margin - right_w, 0.04, right_w, 0.92, "hero"))
+        left_w = 1 - 2 * margin - right_w - gutter
+        frames.append(Frame(margin, 0.04, left_w, share, "candid"))
+        frames.append(Frame(margin, 0.06 + share, left_w, 0.90 - share, "portrait" if d2 == 0 else "detail"))
+    elif event == "valaikappu":
+        top_h = 0.16 + d0 * 0.02
+        frames.append(Frame(margin, margin, 1 - 2 * margin, top_h, "detail"))
+        y = margin + top_h + gutter
+        hero_h = 0.40 + d1 * 0.02
+        frames.append(Frame(0.08, y, 0.84, hero_h, "hero"))
+        frames += _hsplit(margin, y + hero_h + gutter, 1 - 2 * margin, 1 - margin - (y + hero_h + gutter), 2 + d2 + extra, gutter, "candid")
+    elif event == "birthday":
+        cake_w = 0.48 + d0 * 0.03
+        cake_h = 0.46 + d1 * 0.02
+        frames.append(Frame(1 - margin - cake_w, 1 - margin - cake_h, cake_w, cake_h, "hero"))
+        frames.append(Frame(margin, margin, 0.34 + d2 * 0.04, 0.34, "portrait"))
+        frames.append(Frame(0.40, margin, 0.56, 0.30 + d1 * 0.01, "candid"))
+        frames.append(Frame(margin, 0.40, 0.42, 0.24, "group"))
+    elif event == "corporate":
+        key_h = 0.22 + d0 * 0.025
+        n = 4 + (d1 % 3) + extra
+        frames.append(Frame(margin, margin, 1 - 2 * margin, key_h, "hero"))
+        frames += _hsplit(margin, margin + key_h + gutter, 1 - 2 * margin, 0.28, n, gutter, "portrait")
+        y = margin + key_h + gutter + 0.28 + gutter
+        frames += _hsplit(margin, y, 1 - 2 * margin, 1 - margin - y, max(3, n - 1 - d2), gutter, "candid")
+    elif event == "maternity":
+        left_w = 0.66 + d0 * 0.025 + bias * 0.2
+        inset_h = 0.28 + d1 * 0.03
+        frames.append(Frame(margin, margin, left_w, 1 - 2 * margin, "hero"))
+        frames.append(Frame(margin + left_w + gutter, 0.08, 1 - margin - (margin + left_w + gutter), inset_h, "detail"))
+        if d2 == 1:
+            frames.append(Frame(margin + left_w + gutter, 0.12 + inset_h, 1 - margin - (margin + left_w + gutter), 0.30, "candid"))
+    elif event == "retirement":
+        hero_w = 0.46 + d0 * 0.03
+        hero_h = 0.55 + d1 * 0.02
+        frames.append(Frame(0.06, 0.05, hero_w, hero_h, "hero"))
+        frames.append(Frame(0.10 + hero_w, 0.05, 0.84 - hero_w, 0.36, "portrait"))
+        n = 3 + d2 + extra
+        frames += _hsplit(0.05, 0.08 + hero_h, 0.90, 0.88 - hero_h, n, gutter, "group")
+    elif event == "upanayanam":
+        n = 3 + d2
+        weights = [0.7 + d0 * 0.08, 1.35, 0.95, 0.8][:n]
+        band = 0.55 + d1 * 0.02
+        frames += _hsplit(margin, margin, 1 - 2 * margin, band, n, gutter, "ritual", weights)
+        frames.append(Frame(margin, margin + band + gutter, 0.46, 1 - margin - (margin + band + gutter), "hero"))
+        frames.append(Frame(0.52, margin + band + gutter, 0.46, 1 - margin - (margin + band + gutter), "group"))
+    elif event == "housewarming":
+        door_w = 0.30 + d0 * 0.025
+        n_right = 2 + d2
+        weights = [1.3 + d1 * 0.06, 1.0, 0.8][:n_right]
+        frames.append(Frame(margin, 0.04, door_w, 0.92, "hero"))
+        frames += _vsplit(margin + door_w + gutter, 0.04, 1 - margin - (margin + door_w + gutter), 0.92, n_right, gutter, "detail", weights)
+    elif event == "anniversary":
+        hero_w = 0.48 + d0 * 0.025
+        second_w = 0.30 + d1 * 0.015
+        frames.append(Frame(0.04, 0.05, hero_w, 0.62 + d2 * 0.06, "hero"))
+        frames.append(Frame(0.08 + hero_w, 0.14, second_w, 0.42, "portrait"))
+        frames.append(Frame(0.08 + hero_w, 0.60, second_w, 0.32, "candid"))
+    elif event == "annaprasanam":
+        hero_w = 0.44 + d0 * 0.03
+        hero_h = 0.50 + d1 * 0.025
+        frames.append(Frame(0.04, 0.04, hero_w, hero_h, "hero"))
+        frames.append(Frame(0.08 + hero_w, 0.06, 0.88 - hero_w, 0.38, "portrait"))
+        frames += _hsplit(0.04, 0.08 + hero_h, 0.92, 0.88 - hero_h, 2 + d2 + extra, gutter, "group")
+    else:
+        raise KeyError(event)
+    return _clamp(frames)
+
+
+def _portrait_traditional(event: str, variant: int, aspect: float) -> list[Frame]:
+    d0, d1, d2 = digits(variant, (5, 5, 2))
+    margin = 0.04
+    gutter = 0.016
+    extra = _extra_row(aspect)
+    bias = _bias(aspect)
+    frames: list[Frame] = []
+
+    if event == "wedding":
+        hero_h = 0.48 + d0 * 0.03 + bias
+        frames.append(Frame(margin, margin, 1 - 2 * margin, hero_h, "hero"))
+        y = margin + hero_h + gutter
+        remain = 1 - margin - y
+        row_h = (remain - gutter) / 2
+        frames += _hsplit(margin, y, 1 - 2 * margin, row_h, 2, gutter, "ritual")
+        frames += _hsplit(margin, y + row_h + gutter, 1 - 2 * margin, row_h, 2 + d2, gutter, "portrait", [1.0 + d1 * 0.06, 1.0, 0.9][: 2 + d2])
+    elif event == "reception":
+        hero_h = 0.36 + d0 * 0.03
+        rows = 2 + d2 + extra
+        frames.append(Frame(margin, margin, 1 - 2 * margin, hero_h, "hero"))
+        y = margin + hero_h + gutter
+        remain = 1 - margin - y
+        row_h = (remain - gutter * (rows - 1)) / rows
+        for i in range(rows):
+            frames.append(Frame(margin, y + i * (row_h + gutter), 1 - 2 * margin, row_h, "group" if i == d1 % rows else "portrait"))
+    elif event == "engagement":
+        hero_h = 0.42 + d0 * 0.028
+        frames.append(Frame(margin, margin, 1 - 2 * margin, hero_h, "ritual"))
+        y = margin + hero_h + gutter
+        remain = 1 - margin - y
+        left = 0.42 + d1 * 0.03
+        frames.append(Frame(margin, y, left, remain, "hero"))
+        frames += _vsplit(margin + left + gutter, y, 1 - margin - (margin + left + gutter), remain, 2 + d2, gutter, "portrait")
+    elif event == "baby_shower":
+        hero_h = 0.55 + d0 * 0.025
+        frames.append(Frame(margin, margin, 1 - 2 * margin, hero_h, "hero"))
+        y = margin + hero_h + gutter
+        remain = 1 - margin - y
+        frames += _hsplit(margin, y, 1 - 2 * margin, remain * 0.48, 2, gutter, "group")
+        frames += _hsplit(margin, y + remain * 0.48 + gutter, 1 - 2 * margin, remain * 0.52 - gutter, 2 + d2, gutter, "detail", [1.0 + d1 * 0.05, 0.9, 1.1][: 2 + d2])
+    elif event == "valaikappu":
+        top_h = 0.16 + d0 * 0.02
+        hero_h = 0.40 + d1 * 0.025
+        frames += _hsplit(margin, margin, 1 - 2 * margin, top_h, 2 + d2, gutter, "group")
+        y = margin + top_h + gutter
+        frames.append(Frame(margin, y, 1 - 2 * margin, hero_h, "ritual"))
+        y2 = y + hero_h + gutter
+        frames.append(Frame(margin, y2, 1 - 2 * margin, 1 - margin - y2, "detail"))
+    elif event == "birthday":
+        cake_h = 0.32 + d0 * 0.03
+        top = 1 - 2 * margin - cake_h - gutter
+        cols = 2 + d2
+        if d1 % 2 == 0:
+            frames += _hsplit(margin, margin, 1 - 2 * margin, top, cols, gutter, "portrait")
+        else:
+            half = (top - gutter) / 2
+            frames += _hsplit(margin, margin, 1 - 2 * margin, half, cols, gutter, "candid")
+            frames += _hsplit(margin, margin + half + gutter, 1 - 2 * margin, half, cols, gutter, "group")
+        frames.append(Frame(margin, margin + top + gutter, 1 - 2 * margin, cake_h, "hero"))
+    elif event == "corporate":
+        key_h = 0.24 + d0 * 0.025
+        rows = 3 + extra
+        frames.append(Frame(margin, margin, 1 - 2 * margin, key_h, "hero"))
+        y = margin + key_h + gutter
+        remain = 1 - margin - y
+        row_h = (remain - gutter * (rows - 1)) / rows
+        for i in range(rows):
+            kind = "group" if i == rows - 1 else "portrait"
+            n = 2 + (d2 if i == d1 % rows else 0)
+            yy = y + i * (row_h + gutter)
+            frames += _hsplit(margin, yy, 1 - 2 * margin, row_h, n, gutter, kind)
+    elif event == "maternity":
+        hero_h = 0.62 + d0 * 0.02
+        frames.append(Frame(margin, margin, 1 - 2 * margin, hero_h, "hero"))
+        y = margin + hero_h + gutter
+        if d2 == 0:
+            frames.append(Frame(margin, y, 1 - 2 * margin, 1 - margin - y, "detail"))
+        else:
+            left = 0.46 + d1 * 0.03
+            frames.append(Frame(margin, y, left, 1 - margin - y, "portrait"))
+            frames.append(Frame(margin + left + gutter, y, 1 - margin - (margin + left + gutter), 1 - margin - y, "detail"))
+    elif event == "retirement":
+        hero_h = 0.46 + d0 * 0.03
+        frames.append(Frame(margin, margin, 1 - 2 * margin, hero_h, "hero"))
+        y = margin + hero_h + gutter
+        remain = 1 - margin - y
+        left = 0.40 + d1 * 0.03
+        frames.append(Frame(margin, y, left, remain, "portrait"))
+        frames += _vsplit(margin + left + gutter, y, 1 - margin - (margin + left + gutter), remain, 2 + d2, gutter, "group")
+    elif event == "upanayanam":
+        # Ritual, boy, elders stacked — the hero is not the top band.
+        top_h = 0.22 + d0 * 0.02
+        hero_h = 0.34 + d1 * 0.02
+        frames.append(Frame(margin, margin, 1 - 2 * margin, top_h, "ritual"))
+        y = margin + top_h + gutter
+        frames.append(Frame(margin, y, 1 - 2 * margin, hero_h, "hero"))
+        y2 = y + hero_h + gutter
+        frames += _hsplit(margin, y2, 1 - 2 * margin, 1 - margin - y2, 2 + d2, gutter, "group")
+    elif event == "housewarming":
+        door_w = 0.34 + d0 * 0.03
+        side = (1 - 2 * margin - door_w - 2 * gutter) / 2
+        frames += _vsplit(margin, margin, side, 1 - 2 * margin, 2 + d2, gutter, "detail")
+        frames.append(Frame(margin + side + gutter, margin, door_w, 1 - 2 * margin, "hero"))
+        rx = margin + side + gutter + door_w + gutter
+        top = 0.45 + d1 * 0.04
+        frames.append(Frame(rx, margin, side, top, "group"))
+        frames.append(Frame(rx, margin + top + gutter, side, 1 - margin - (margin + top + gutter), "portrait"))
+    elif event == "anniversary":
+        top_h = 0.36 + d0 * 0.025
+        mid_h = 0.30 + d1 * 0.02
+        frames.append(Frame(margin, margin, 1 - 2 * margin, top_h, "hero"))
+        y = margin + top_h + gutter
+        frames.append(Frame(margin, y, 1 - 2 * margin, mid_h, "portrait"))
+        y2 = y + mid_h + gutter
+        frames += _hsplit(margin, y2, 1 - 2 * margin, 1 - margin - y2, 2 + d2 + extra, gutter, "group")
+    elif event == "annaprasanam":
+        plate_h = 0.34 + d0 * 0.025
+        plate_w = 0.46 + d1 * 0.03
+        frames += _hsplit(margin, margin, 1 - 2 * margin, 0.18, 2 + d2, gutter, "group")
+        frames.append(Frame((1 - plate_w) / 2, 0.24, plate_w, plate_h, "hero"))
+        y = 0.26 + plate_h
+        frames.append(Frame(margin, y, 1 - 2 * margin, 1 - margin - y, "ritual"))
+    else:
+        raise KeyError(event)
+    return _clamp(frames)
+
+
+def _portrait_candid(event: str, variant: int, aspect: float) -> list[Frame]:
+    d0, d1, d2 = digits(variant, (5, 5, 2))
+    gutter = 0.014
+    margin = 0.03
+    extra = _extra_row(aspect)
+    frames: list[Frame] = []
+
+    if event == "wedding":
+        hero_h = 0.46 + d0 * 0.03
+        frames.append(Frame(0.04, 0.03, 0.62, hero_h, "hero"))
+        frames += _vsplit(0.70, 0.03, 0.26, hero_h, 2, gutter, "candid", [1.0 + d1 * 0.05, 0.8])
+        y = 0.06 + hero_h
+        frames += _hsplit(0.04, y, 0.92, 0.94 - y, 2 + d2 + extra, gutter, "group")
+    elif event == "reception":
+        top = 0.34 + d0 * 0.03
+        frames.append(Frame(0.05, 0.03, 0.90, top, "hero"))
+        y = 0.05 + top
+        n = 2 + d2 + extra
+        frames += _vsplit(0.05, y, 0.90, 0.94 - y, n, gutter, "candid", [1.2 + d1 * 0.04, 0.9, 1.0, 0.8][:n])
+    elif event == "engagement":
+        hero_h = 0.40 + d0 * 0.03
+        frames.append(Frame(0.08, 0.18, 0.84, hero_h, "hero"))
+        frames.append(Frame(0.08, 0.04, 0.84, 0.12, "detail"))
+        y = 0.20 + hero_h
+        frames += _hsplit(0.06, y, 0.88, 0.96 - y, 2 + d2, gutter, "candid", [1.0 + d1 * 0.06, 0.85, 1.1][: 2 + d2])
+    elif event == "baby_shower":
+        right_w = 0.48 + d0 * 0.03
+        frames.append(Frame(1 - margin - right_w, margin, right_w, 1 - 2 * margin, "hero"))
+        left_w = 1 - 2 * margin - right_w - gutter
+        share = 0.28 + d1 * 0.04
+        frames.append(Frame(margin, margin, left_w, share, "candid"))
+        frames.append(Frame(margin, margin + share + gutter, left_w, 1 - margin - (margin + share + gutter), "portrait" if d2 == 0 else "detail"))
+    elif event == "valaikappu":
+        top = 0.14 + d0 * 0.02
+        hero = 0.42 + d1 * 0.02
+        frames.append(Frame(margin, margin, 1 - 2 * margin, top, "detail"))
+        y = margin + top + gutter
+        frames.append(Frame(margin, y, 1 - 2 * margin, hero, "hero"))
+        y2 = y + hero + gutter
+        frames += _hsplit(margin, y2, 1 - 2 * margin, 1 - margin - y2, 2 + d2, gutter, "candid")
+    elif event == "birthday":
+        cake = 0.30 + d0 * 0.03
+        frames.append(Frame(margin, 1 - margin - cake, 1 - 2 * margin, cake, "hero"))
+        top = 1 - 2 * margin - cake - gutter
+        if d2 == 0:
+            frames += _hsplit(margin, margin, 1 - 2 * margin, top * 0.55, 2, gutter, "portrait")
+            frames.append(Frame(margin, margin + top * 0.55 + gutter, 1 - 2 * margin, top * 0.45 - gutter, "candid"))
+        else:
+            frames += _vsplit(margin, margin, 0.46, top, 2, gutter, "candid", [1.0 + d1 * 0.05, 0.9])
+            frames.append(Frame(margin + 0.48, margin, 1 - 2 * margin - 0.48, top, "group"))
+    elif event == "corporate":
+        key = 0.20 + d0 * 0.02
+        frames.append(Frame(margin, margin, 1 - 2 * margin, key, "hero"))
+        y = margin + key + gutter
+        rows = 3 + extra
+        remain = 1 - margin - y
+        row_h = (remain - gutter * (rows - 1)) / rows
+        for i in range(rows):
+            n = 2 + (d2 if i == (d1 % rows) else 0)
+            frames += _hsplit(margin, y + i * (row_h + gutter), 1 - 2 * margin, row_h, n, gutter, "portrait" if i < rows - 1 else "candid")
+    elif event == "maternity":
+        hero = 0.70 + d0 * 0.02
+        frames.append(Frame(margin, margin, 1 - 2 * margin, hero, "hero"))
+        y = margin + hero + gutter
+        inset = 0.55 + d1 * 0.04
+        frames.append(Frame((1 - inset) / 2, y, inset, 1 - margin - y, "detail" if d2 == 0 else "candid"))
+    elif event == "retirement":
+        hero = 0.40 + d0 * 0.03
+        frames.append(Frame(0.06, 0.04, 0.78, hero, "hero"))
+        frames.append(Frame(0.06, 0.06 + hero, 0.42, 0.90 - hero, "portrait"))
+        frames += _vsplit(0.52, 0.06 + hero, 0.42, 0.90 - hero, 2 + d2, gutter, "candid", [1.0 + d1 * 0.05, 0.85, 1.0][: 2 + d2])
+    elif event == "upanayanam":
+        a = 0.24 + d0 * 0.02
+        b = 0.32 + d1 * 0.02
+        frames.append(Frame(margin, margin, 1 - 2 * margin, a, "ritual"))
+        frames.append(Frame(margin, margin + a + gutter, 1 - 2 * margin, b, "hero"))
+        y = margin + a + gutter + b + gutter
+        frames += _hsplit(margin, y, 1 - 2 * margin, 1 - margin - y, 2 + d2, gutter, "group")
+    elif event == "housewarming":
+        door = 0.40 + d0 * 0.03
+        frames.append(Frame(margin, margin, door, 1 - 2 * margin, "hero"))
+        x = margin + door + gutter
+        n = 2 + d2 + extra
+        frames += _vsplit(x, margin, 1 - margin - x, 1 - 2 * margin, n, gutter, "detail", [1.2 + d1 * 0.04, 0.9, 0.8, 1.0][:n])
+    elif event == "anniversary":
+        top = 0.40 + d0 * 0.03
+        frames.append(Frame(margin, margin, 1 - 2 * margin, top, "hero"))
+        y = margin + top + gutter
+        second = 0.28 + d1 * 0.02
+        frames.append(Frame(0.12, y, 0.76, second, "portrait"))
+        y2 = y + second + gutter
+        frames.append(Frame(margin, y2, 1 - 2 * margin, 1 - margin - y2, "candid" if d2 == 0 else "detail"))
+    elif event == "annaprasanam":
+        hero_h = 0.42 + d0 * 0.03
+        hero_w = 0.62 + d2 * 0.1
+        frames.append(Frame(0.04, 0.04, hero_w, hero_h, "hero"))
+        frames.append(Frame(0.08 + hero_w if hero_w < 0.8 else 0.66, 0.06, 0.28, 0.30, "detail"))
+        y = 0.08 + hero_h
+        frames += _hsplit(0.04, y, 0.92, 0.92 - y, 2, gutter, "group", [1.0 + d1 * 0.06, 0.9])
+    else:
+        raise KeyError(event)
+    return _clamp(frames)
+
+
+def _mixed(event: str, variant: int, aspect: float, orientation: str) -> list[Frame]:
+    """Formal block and candid block. The split is fixed per event so events cannot collapse."""
+    d0, d1, d2 = digits(variant, (5, 5, 2))
+    gutter = 0.016
+    margin = 0.03
+    splits = {
+        "wedding": 0.57,
+        "reception": 0.47,
+        "engagement": 0.63,
+        "baby_shower": 0.51,
+        "valaikappu": 0.43,
+        "birthday": 0.39,
+        "corporate": 0.67,
+        "maternity": 0.71,
+        "retirement": 0.53,
+        "upanayanam": 0.59,
+        "housewarming": 0.45,
+        "anniversary": 0.61,
+        "annaprasanam": 0.37,
+    }
+    split = splits[event]
+    extra = _extra_col(aspect) if orientation == "landscape" else _extra_row(aspect)
+    if orientation == "portrait":
+        frames: list[Frame] = []
+        hero_h = split - margin - (0.0 if d2 == 0 else 0.0)
+        # Inner ratio changes with the variant; the outer split stays on the event.
+        formal_h = split * (0.62 + d0 * 0.04)
+        frames.append(Frame(margin, margin, 1 - 2 * margin, formal_h, "hero"))
+        if event in {"wedding", "valaikappu", "upanayanam", "engagement", "housewarming"}:
+            frames.append(Frame(margin, margin + formal_h + gutter, 1 - 2 * margin, split - (margin + formal_h + gutter), "ritual"))
+        y = split + gutter
+        n = 2 + (d1 % 3) + extra
+        remain = 1 - margin - y
+        if event == "corporate":
+            frames += _hsplit(margin, y, 1 - 2 * margin, remain * 0.55, min(3, n), gutter, "portrait")
+            frames.append(Frame(margin, y + remain * 0.55 + gutter, 1 - 2 * margin, remain * 0.45 - gutter, "candid"))
+        elif event == "birthday":
+            frames.append(Frame(margin, 1 - margin - remain * 0.6, 1 - 2 * margin, remain * 0.6, "hero"))
+        else:
+            weights = [1.0 + d1 * 0.05, 0.85, 1.1, 0.9][:n]
+            frames += _hsplit(margin, y, 1 - 2 * margin, remain, min(n, 3), gutter, "candid", weights[: min(n, 3)])
+        return _clamp(frames)
+
+    left_w = split - margin
+    right_x = split + gutter
+    right_w = 1 - margin - right_x
+    formal = 0.58 + d0 * 0.05
+    frames = [Frame(margin, margin, left_w - gutter, formal, "hero")]
+    left_kind = "ritual" if event in {"wedding", "valaikappu", "upanayanam", "engagement", "housewarming"} else "portrait"
+    if event not in {"maternity"}:
+        frames.append(
+            Frame(
+                margin,
+                margin + formal + gutter,
+                left_w - gutter,
+                1 - margin - (margin + formal + gutter),
+                left_kind,
+            )
+        )
+    n_right = 2 + (d1 % 3) + d2 + (extra if event == "corporate" else 0)
+    n_right = min(4, max(2, n_right))
+    weights = [1.15 + (0.2 if i == (d1 % n_right) else 0) for i in range(n_right)]
+    if n_right <= 3 and event != "corporate":
+        frames += _vsplit(right_x, margin, right_w, 1 - 2 * margin, n_right, gutter, "candid", weights)
+    else:
+        mid = 0.42 + d0 * 0.02
+        frames += _hsplit(right_x, margin, right_w, mid, 2, gutter, "candid")
+        frames += _hsplit(right_x, margin + mid + gutter, right_w, 1 - margin - (margin + mid + gutter), 2, gutter, "portrait")
+    return _clamp(frames)
+
+
+def _stamp_variant(frames: list[Frame], variant: int, orientation: str) -> list[Frame]:
+    """Scale the whole spread so each of the 50 indexes is a different drawing.
+
+    The step stays large enough to survive a 12 px snap on a 12-inch side.
+    Every frame moves together, so a symmetrical mandap stays symmetrical.
+    """
+    if not frames:
+        return frames
+    column = variant % 8
+    row = variant // 8
+    # Steps are coarser than the pixel snap so neighboring indexes cannot collapse.
+    inset_x = 0.02 + row * 0.018
+    inset_y = 0.02 + row * 0.016
+    shrink = 1.0 - column * 0.04
+    span_x = max(0.48, (1.0 - 2 * inset_x) * shrink)
+    span_y = max(0.48, (1.0 - 2 * inset_y) * shrink)
+    stamped = [
+        Frame(
+            inset_x + frame.x * span_x,
+            inset_y + frame.y * span_y,
+            frame.w * span_x,
+            frame.h * span_y,
+            frame.kind,
+        )
+        for frame in frames
+    ]
+    return _clamp(stamped)
+
+
+def build_frames(
+    event: str,
+    look: str,
+    orientation: str,
+    aspect: float,
+    index: int,
+) -> list[Frame]:
+    if event not in CONFIRMED_EVENTS:
+        raise KeyError(event)
+    variant = index - 1
+    if look == "traditional_candid":
+        frames = _mixed(event, variant, aspect, orientation)
+    elif orientation == "portrait" and look == "candid":
+        frames = _portrait_candid(event, variant, aspect)
+    elif orientation == "portrait":
+        frames = _portrait_traditional(event, variant, aspect)
+    elif look == "candid":
+        frames = _landscape_candid(event, variant, aspect)
+    else:
+        frames = _landscape_traditional(event, variant, aspect)
+    return _stamp_variant(frames, variant, orientation)
+
+
+def frames_to_pixels(
+    frames: list[Frame],
+    width: int,
+    height: int,
+) -> list[tuple[int, int, int, int, str]]:
+    """Snap frames onto the print canvas. Minimum slot side is 240 px."""
+    grid = 48
+    placed: list[tuple[int, int, int, int, str]] = []
+    seen: set[tuple[int, int, int, int]] = set()
+    for frame in frames:
+        x = int(round(frame.x * width))
+        y = int(round(frame.y * height))
+        w = int(round(frame.w * width))
+        h = int(round(frame.h * height))
+        x = max(0, min(x, width - 240))
+        y = max(0, min(y, height - 240))
+        w = max(240, w)
+        h = max(240, h)
+        x = (x // grid) * grid
+        y = (y // grid) * grid
+        w = max(240, (w // grid) * grid)
+        h = max(240, (h // grid) * grid)
+        if x + w > width:
+            w = max(240, ((width - x) // grid) * grid)
+        if y + h > height:
+            h = max(240, ((height - y) // grid) * grid)
+        if x + w > width:
+            x = max(0, width - w)
+        if y + h > height:
+            y = max(0, height - h)
+        key = (x, y, w, h)
+        nudge = 0
+        while key in seen and nudge < 8:
+            nudge += 1
+            x = min(x + grid, max(0, width - w))
+            key = (x, y, w, h)
+        seen.add(key)
+        placed.append((x, y, w, h, frame.kind))
+    return placed

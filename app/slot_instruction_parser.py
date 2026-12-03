@@ -23,6 +23,7 @@ Supported layer-name forms (case-insensitive):
 """
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field, asdict
 from typing import Any
@@ -136,6 +137,30 @@ ROLE_ALIASES: dict[str, str] = {
     "relative": "relative",
 }
 
+REQUIREMENT_ALIASES: dict[str, str] = {
+    "required": "required",
+    "require": "required",
+    "must": "required",
+    "yes": "required",
+    "optional": "optional",
+    "opt": "optional",
+}
+
+SHOT_ALIASES: dict[str, str] = {
+    "portrait": "portrait",
+    "formal": "portrait",
+    "posed": "portrait",
+    "candid": "candid",
+    "lifestyle": "candid",
+    "ritual": "ritual",
+    "ritual-moment": "ritual",
+    "ritual_moment": "ritual",
+    "ceremony": "ritual",
+    "detail": "detail",
+    "object": "detail",
+    "still": "detail",
+}
+
 POSE_ALIASES: dict[str, str] = {
     "full": "full_body",
     "full-body": "full_body",
@@ -171,13 +196,17 @@ SLOT_PREFIX_RE = re.compile(r"^slot[-_]", re.IGNORECASE)
 INSTR_PREFIX_RE = re.compile(r"^(?:instr|instruction|note|brief)[-_]", re.IGNORECASE)
 # Photo-candidate filter: exclude tiny accent bars under Bride/Groom labels.
 DEFAULT_SHAPE_FRAME_MIN_SIDE_PX = 200
+_TAG_KEYS = (
+    r"scene|roles?|include|exclude|faces?|count|pose|objects?|obj|chapter|note|text|"
+    r"req|requirement|shot|shot_type"
+)
 KV_UNDERSCORE_RE = re.compile(
-    r"__(scene|roles?|include|exclude|faces?|count|pose|objects?|obj|chapter|note|text)="
+    rf"__({_TAG_KEYS})="
     r"((?:(?!__).)+?)(?=__|$|\|)",
     re.IGNORECASE,
 )
 KV_PIPE_RE = re.compile(
-    r"(?:^|\|)\s*(scene|roles?|include|exclude|faces?|count|pose|objects?|obj|chapter|note|text)\s*[:=]\s*([^|]+)",
+    rf"(?:^|\|)\s*({_TAG_KEYS})\s*[:=]\s*([^|]+)",
     re.IGNORECASE,
 )
 FACES_RANGE_RE = re.compile(r"^\s*(\d+)\s*(?:-|to|–|—)\s*(\d+)\s*$", re.IGNORECASE)
@@ -198,6 +227,8 @@ class SlotBrief:
     raw_layer_name: str | None = None
     source: str = "layer_name"
     needs_briefing: bool | None = None
+    requirement: str | None = None  # required | optional
+    shot_type: str | None = None  # portrait | candid | ritual | detail
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
@@ -247,6 +278,20 @@ def _normalize_pose(value: str | None) -> str | None:
         return None
     key = _norm_token(value)
     return POSE_ALIASES.get(key) or POSE_ALIASES.get(key.replace("-", "_"))
+
+
+def _normalize_requirement(value: str | None) -> str | None:
+    if not value:
+        return None
+    key = _norm_token(value).replace("-", "_")
+    return REQUIREMENT_ALIASES.get(key)
+
+
+def _normalize_shot(value: str | None) -> str | None:
+    if not value:
+        return None
+    key = _norm_token(value)
+    return SHOT_ALIASES.get(key) or SHOT_ALIASES.get(key.replace("-", "_"))
 
 
 def _parse_faces(value: str) -> tuple[int | None, int | None]:
@@ -343,7 +388,7 @@ def _extract_kv_pairs(name: str) -> tuple[dict[str, str], str | None]:
         segments = [s.strip() for s in name.split("|") if s.strip()]
         for seg in reversed(segments[1:]):
             if re.match(
-                r"^(scene|roles?|include|exclude|faces?|count|pose|objects?|obj|chapter|note|text)\s*[:=]",
+                rf"^({_TAG_KEYS})\s*[:=]",
                 seg,
                 re.IGNORECASE,
             ):
@@ -414,6 +459,8 @@ def parse_slot_layer_name(
     pose = _normalize_pose(pairs.get("pose"))
     faces_raw = pairs.get("faces") or pairs.get("face") or pairs.get("count")
     min_faces, max_faces = _parse_faces(faces_raw) if faces_raw else (None, None)
+    requirement = _normalize_requirement(pairs.get("req") or pairs.get("requirement"))
+    shot_type = _normalize_shot(pairs.get("shot") or pairs.get("shot_type"))
 
     free_parts = [p for p in (free_from_name, extra_free_text) if p]
     free_text = " ".join(free_parts).strip() or None
@@ -430,6 +477,8 @@ def parse_slot_layer_name(
         free_text=free_text,
         raw_layer_name=raw,
         source="layer_name",
+        requirement=requirement,
+        shot_type=shot_type,
     )
     instruction = compose_instruction_text(brief, fallback_slug=slot_name)
     return slot_name, instruction, brief
@@ -468,6 +517,10 @@ def compose_instruction_text(brief: SlotBrief, *, fallback_slug: str) -> str:
             clauses.append(f"≤{brief.max_faces} faces")
     if brief.pose_type:
         clauses.append(brief.pose_type.replace("_", " "))
+    if brief.requirement:
+        clauses.append("required" if brief.requirement == "required" else "optional")
+    if brief.shot_type:
+        clauses.append("ritual moment" if brief.shot_type == "ritual" else brief.shot_type)
     if brief.required_objects:
         clauses.append("objects: " + ", ".join(brief.required_objects))
     return "; ".join(clauses) + "."
@@ -498,3 +551,52 @@ def harvest_instruction_text_from_layer(layer: Any) -> str | None:
                 pass
     merged = " ".join(dict.fromkeys(texts)).strip()
     return merged or None
+
+
+def metadata_from_layer(layer: Any) -> dict[str, Any] | None:
+    """Read the AGIb JSON block stored on a generated spread layer."""
+    record = getattr(layer, "_record", None)
+    blocks = getattr(record, "tagged_blocks", None) if record is not None else None
+    if not blocks:
+        return None
+    for key in blocks:
+        token = key if isinstance(key, (bytes, bytearray)) else getattr(key, "value", None)
+        if token != b"AGIb":
+            continue
+        data = blocks[key].data
+        if not isinstance(data, (bytes, bytearray)):
+            continue
+        try:
+            parsed = json.loads(bytes(data).decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return None
+        return parsed if isinstance(parsed, dict) else None
+    return None
+
+
+def brief_from_metadata(payload: dict[str, Any], raw_layer_name: str) -> SlotBrief:
+    """Structured brief authored inside the PSD layer, not inferred from geometry."""
+    roles = _normalize_roles([str(role) for role in (payload.get("roles") or [])])
+    exclude = _normalize_roles([str(role) for role in (payload.get("exclude") or [])])
+    objects = [
+        _norm_token(str(item)).replace("-", "_")
+        for item in (payload.get("objects") or [])
+        if str(item).strip()
+    ]
+    min_faces = payload.get("min_faces")
+    max_faces = payload.get("max_faces")
+    return SlotBrief(
+        scene_type=_normalize_scene(payload.get("scene_type")),
+        chapter=(str(payload.get("chapter")).replace("-", "_") if payload.get("chapter") else None),
+        must_include_roles=roles,
+        must_exclude_roles=exclude,
+        min_faces=int(min_faces) if min_faces is not None else None,
+        max_faces=int(max_faces) if max_faces is not None else None,
+        pose_type=_normalize_pose(payload.get("pose_type")),
+        required_objects=objects,
+        free_text=(str(payload["instruction"]).strip() if payload.get("instruction") else None),
+        raw_layer_name=raw_layer_name,
+        source="layer_metadata",
+        requirement=_normalize_requirement(payload.get("requirement")),
+        shot_type=_normalize_shot(payload.get("shot_type")),
+    )

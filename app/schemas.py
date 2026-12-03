@@ -42,6 +42,8 @@ class SlotBrief(BaseModel):
     sheet_index: int | None = None
     sheet_kind: str | None = None
     needs_briefing: bool | None = None
+    requirement: str | None = None  # required | optional
+    shot_type: str | None = None  # portrait | candid | ritual | detail
 
 
 class BlueprintSlot(BaseModel):
@@ -88,7 +90,7 @@ class BlueprintData(BaseModel):
     library_key: str | None = None
     sheet_count: int | None = None
     # Catalog filters after event type: Traditional|Candid → size → dpi → bit depth.
-    style_family: str | None = None  # traditional | candid
+    style_family: str | None = None  # traditional | candid | traditional_candid
     resolution_dpi: int | None = None
     color_mode: str | None = None  # RGB | CMYK | …
     bit_depth: int | None = None  # 8 | 16

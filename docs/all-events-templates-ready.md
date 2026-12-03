@@ -1,5 +1,7 @@
 # All events — templates ready (Traditional | Candid)
 
+The Gambit library is the spread PSD catalog in [spread-print-spec.md](./spread-print-spec.md): 50 unique templates for each of 13 events × 3 looks × 2 orientations × 4 sizes. The five original Drive PSDs remain. Cloning those five geometries across events is not the library.
+
 **Date:** 2026-12-02 (Asia/Calcutta)  
 **Style family:** `traditional` \| `candid` (**Candid**, not Candy)  
 **Task:** AAAP-31 — ready packs for every product event type

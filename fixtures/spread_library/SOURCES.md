@@ -1,0 +1,32 @@
+# Sample photograph sources
+
+These files are original images generated for Album Generation Intelligence preview renders on 2026-12-03. They are not third-party photographs. No photographer credit applies. They may be used inside this product's previews and demos.
+
+They are not embedded in print template PSDs. Those slots stay empty placeholders. The filled previews composite these files on top of the slot geometry.
+
+| File | Use |
+| --- | --- |
+| bride-traditional.jpg | Bride, traditional portrait |
+| groom-traditional.jpg | Groom, traditional portrait |
+| couple-muhurtham.jpg | Wedding couple, formal / ritual |
+| couple-candid.jpg | Couple, candid |
+| parents-formal.jpg | Parents, formal group |
+| family-group.jpg | Family group |
+| friends-candid.jpg | Friends, candid |
+| priest-ritual.jpg | Priest, ritual moment |
+| thaali-detail.jpg | Thaali / jewelry detail |
+| reception-stage.jpg | Reception stage |
+| engagement-rings.jpg | Engagement ring exchange |
+| mother-maternity.jpg | Expectant mother, baby shower and maternity |
+| valaikappu-bangles.jpg | Valaikappu bangle ceremony |
+| birthday-cake.jpg | Birthday cake |
+| birthday-portrait.jpg | Birthday person |
+| corporate-stage.jpg | Corporate keynote |
+| corporate-team.jpg | Corporate team |
+| retirement-honor.jpg | Retirement felicitation |
+| upanayanam-family.jpg | Upanayanam, family ceremony |
+| housewarming-door.jpg | Housewarming entrance |
+| anniversary-couple.jpg | Anniversary couple |
+| annaprasanam-rice.jpg | Annaprasanam first rice |
+| baby-portrait.jpg | Infant portrait |
+| mandap-decor.jpg | Mandap / décor detail, no people |
