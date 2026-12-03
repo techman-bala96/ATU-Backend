@@ -4836,5 +4836,274 @@
   "note": "",
   "source": "synthetic",
   "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-bride-dip-1.jpg",
+  "category": "bride",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "bride_arrival",
+    "portraits"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-bride-dip-2.jpg",
+  "category": "bride",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits",
+    "bride_arrival"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-couple-dip-1.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits",
+    "groom_arrival"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-couple-dip-2.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits",
+    "sendoff"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-portraits-sq-1.jpg",
+  "category": "bride",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-portraits-sq-2.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-portraits-sq-3.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-portraits-sq-4.jpg",
+  "category": "bride",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-details-dip-1.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "kalasam"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-details-dip-2.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "welcome"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-sendoff-hero-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "sendoff"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wc-mandap-hero-1.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "mandap",
+    "venue"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
  }
 ]

@@ -2,7 +2,7 @@
 and add them to fixtures/spread_library/sample_manifest_v2.json.
 
 python -m scripts.split_sample_grid --queue grid_queue.json
-Each queue entry: {"source": path, "grid": 2|3, "event": "...", "looks": [...],
+Each queue entry: {"source": path, "grid": 2|3 (or "cols"/"rows" for a diptych), "event": "...", "looks": [...],
 "panels": [{"chapter": "...", "kind": "people|detail", "category": "...", "roles": [...], "note": "..."}]}
 Panels are listed row by row. A panel marked "skip" is not kept.
 """
@@ -47,11 +47,11 @@ def _cuts(profile: np.ndarray, parts: int) -> list[tuple[int, int]]:
     return spans
 
 
-def split(path: Path, grid: int) -> list[Image.Image]:
+def split(path: Path, grid: int, cols_n: int | None = None, rows_n: int | None = None) -> list[Image.Image]:
     image = Image.open(path).convert("RGB")
     gray = np.asarray(image.convert("L")).astype(float)
-    cols = _cuts(np.percentile(gray, 20, axis=0), grid)
-    rows = _cuts(np.percentile(gray, 20, axis=1), grid)
+    cols = _cuts(np.percentile(gray, 20, axis=0), cols_n or grid)
+    rows = _cuts(np.percentile(gray, 20, axis=1), rows_n or grid)
     tiles = []
     for y0, y1 in rows:
         for x0, x1 in cols:
@@ -89,7 +89,7 @@ def main() -> None:
     known = {row["file"] for row in manifest}
     added = 0
     for entry in queue:
-        tiles = split(Path(entry["source"]), entry["grid"])
+        tiles = split(Path(entry["source"]), entry["grid"], entry.get("cols"), entry.get("rows"))
         if len(tiles) != len(entry["panels"]):
             raise SystemExit(f"{entry['source']}: {len(tiles)} tiles, {len(entry['panels'])} panels")
         for number, (tile, panel) in enumerate(zip(tiles, entry["panels"]), start=1):
