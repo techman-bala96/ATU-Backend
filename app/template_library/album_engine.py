@@ -618,21 +618,108 @@ def person_mask(file: str):
     return np.unpackbits(store[f"{file}|bits"])[: shape[0] * shape[1]].reshape(shape).astype(bool)
 
 
+# A person fragment touching a window edge is fine only when the person is whole in the
+# window or entirely outside it. A fragment smaller than this share of the window is ignored
+# (mask noise, a blur of fabric); anything bigger must go.
+FRAGMENT_AREA_SHARE = 0.03
+FRAGMENT_EDGE_SHARE = 0.06
+# Where a standing or seated person may be cut at the bottom edge, in face heights below the
+# chin: waist to mid-thigh. Chest and shoulders are too high; knees and shins too low.
+BOTTOM_CUT_FROM = 2.3
+BOTTOM_CUT_TO = 4.9
+EDGE_MARGIN_SHARE = 0.015
+# Half the width of a person's shoulders-to-elbows, in face widths from the face centre.
+BODY_HALF_WIDTH = 1.8
+
+
+def _person_fragments(mask, x0, y0, x1, y1):
+    """Pieces of people inside the window that run on past one of its edges.
+    Yields (edge, area_share, touch_share, sub_mask_bool, label_image, label_id, y1)."""
+    import cv2
+    import numpy as np
+
+    rows_n, cols_n = mask.shape
+    sub = mask[y0:y1, x0:x1].astype(np.uint8)
+    n, labels = cv2.connectedComponents(sub, connectivity=8)
+    if n <= 1:
+        return
+    win_area = sub.shape[0] * sub.shape[1]
+    margin_x = max(2, round(EDGE_MARGIN_SHARE * cols_n))
+    margin_y = max(2, round(EDGE_MARGIN_SHARE * rows_n))
+    sides = {
+        "left": (x0 > margin_x, labels[:, :2], mask[max(0, y0 - 1):y1 + 1, x0 - 1] if x0 > 0 else None),
+        "right": (cols_n - x1 > margin_x, labels[:, -2:], mask[max(0, y0 - 1):y1 + 1, x1] if x1 < cols_n else None),
+        "top": (y0 > margin_y, labels[:2, :], mask[y0 - 1, max(0, x0 - 1):x1 + 1] if y0 > 0 else None),
+        "bottom": (rows_n - y1 > margin_y, labels[-2:, :], mask[y1, max(0, x0 - 1):x1 + 1] if y1 < rows_n else None),
+    }
+    for edge, (interior, strip, beyond) in sides.items():
+        if not interior or beyond is None or not beyond.any():
+            continue
+        length = sub.shape[0] if edge in ("left", "right") else sub.shape[1]
+        for lab in set(int(v) for v in np.unique(strip)) - {0}:
+            part = labels == lab
+            if edge == "left":
+                touch, runs_on = part[:, 0].sum(), mask[y0:y1, x0 - 1][part[:, 0]].any()
+            elif edge == "right":
+                touch, runs_on = part[:, -1].sum(), mask[y0:y1, x1][part[:, -1]].any()
+            elif edge == "top":
+                touch, runs_on = part[0, :].sum(), mask[y0 - 1, x0:x1][part[0, :]].any()
+            else:
+                touch, runs_on = part[-1, :].sum(), mask[y1, x0:x1][part[-1, :]].any()
+            if not runs_on:
+                continue
+            yield edge, part.sum() / win_area, touch / length, part
+
+
 def edge_cuts_person(row: dict, crop, heads) -> bool:
-    """True when a window edge runs through a person the face detector may have missed:
-    a side edge through anyone's head-and-shoulders band, or the top edge through anyone."""
+    """True when a window edge leaves a visible person fragment: any person (face found or
+    not) running through a side or top edge, or through the bottom edge anywhere but between
+    waist and mid-thigh, when the visible piece is more than a few percent of the frame."""
     if row.get("kind") != "people":
         return False
     mask = person_mask(row["file"])
     if mask is None:
         return False
+    import numpy as np
+
     rows_n, cols_n = mask.shape
     sx, sy = cols_n / row["width"], rows_n / row["height"]
     cx, cy, cw, ch = crop
-    x0, x1 = int(cx * sx), int(min(cols_n, round((cx + cw) * sx)))
-    y0, y1 = int(cy * sy), int(min(rows_n, round((cy + ch) * sy)))
+    x0, x1 = int(round(cx * sx)), int(min(cols_n, round((cx + cw) * sx)))
+    y0, y1 = int(round(cy * sy)), int(min(rows_n, round((cy + ch) * sy)))
     if x1 - x0 < 6 or y1 - y0 < 6:
         return False
+    for edge, area, touch, part in _person_fragments(mask, x0, y0, x1, y1):
+        if area < FRAGMENT_AREA_SHARE and touch < FRAGMENT_EDGE_SHARE:
+            continue
+        if edge != "bottom":
+            return True
+        # Bottom cut: only a face-bearing figure cut between waist and mid-thigh is fine.
+        faces = []
+        for h in heads:
+            fx, fy = int((h.fx + h.fw / 2) * sx) - x0, int((h.chin - 0.3 * h.fh) * sy) - y0
+            if 0 <= fy < part.shape[0] and 0 <= fx < part.shape[1] and part[fy, fx]:
+                faces.append(h)
+        if not faces:
+            return True
+        # Touching columns that belong to nobody with a found face are a faceless person
+        # (bowed head, turned away): cut through the body, so the window must go.
+        touched = part[-1, :]
+        owned = np.zeros_like(touched)
+        for h in heads:
+            lo = int((h.fx + h.fw / 2 - BODY_HALF_WIDTH * h.fw) * sx) - x0
+            hi = int((h.fx + h.fw / 2 + BODY_HALF_WIDTH * h.fw) * sx) - x0 + 1
+            owned[max(0, lo):max(0, hi)] = True
+        if (touched & ~owned).sum() / part.shape[1] >= FRAGMENT_EDGE_SHARE:
+            return True
+        biggest = max(h.fh for h in faces)
+        for h in faces:
+            if h.fh < 0.6 * biggest:
+                continue
+            ratio = (cy + ch - h.chin) / max(1.0, h.fh)
+            if not BOTTOM_CUT_FROM <= ratio <= BOTTOM_CUT_TO:
+                return True
+    # Legacy rules: a side edge through anyone's head-and-shoulders band.
     if heads:
         top = min(h.top for h in heads)
         bottom = max(h.chin + 0.8 * h.fh for h in heads)
@@ -645,6 +732,7 @@ def edge_cuts_person(row: dict, crop, heads) -> bool:
                 return True
     top_row = mask[y0 + 1, x0:x1]
     return bool(top_row.sum() >= 2 and top_row.mean() > 0.02)
+
 
 def fit(row: dict, slot, spread, zoom: float) -> Placed | None:
     """A head-safe window for this slot, or None. Never stretched, never centre-cut."""
@@ -673,8 +761,32 @@ def fit(row: dict, slot, spread, zoom: float) -> Placed | None:
         if crop_problems(crop, heads, subset):
             continue
         if edge_cuts_person(row, crop, heads):
-            continue
+            crop = _slide_off_people(row, slot, spread, crop, heads, subset)
+            if crop is None:
+                continue
+            upscale = preview_w / max(1, crop[2])
+            report = window_report(crop, heads) if heads else report
         return Placed(row["file"], crop, report["headroom_face"], round(upscale, 2))
+    return None
+
+
+def _slide_off_people(row, slot, spread, crop, heads, subset):
+    """The nearest same-size window, slid sideways or down/up inside the photograph, whose edges
+    leave no person fragment and which keeps every head rule and the fold clear."""
+    cx, cy, cw, ch = crop
+    bx, by, bw, bh = row.get("content_box") or (0, 0, row["width"], row["height"])
+    for step in range(1, 21):
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)):
+            nx = cx + dx * step * cw * 0.025
+            ny = cy + dy * step * ch * 0.025
+            if nx < bx or ny < by or nx + cw > bx + bw or ny + ch > by + bh:
+                continue
+            moved = (int(nx), int(ny), cw, ch)
+            if crop_problems(moved, heads, subset) or edge_cuts_person(row, moved, heads):
+                continue
+            if not _fold_clear(slot, spread, moved, heads):
+                continue
+            return moved
     return None
 
 
