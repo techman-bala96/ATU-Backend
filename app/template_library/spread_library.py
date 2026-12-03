@@ -314,7 +314,11 @@ def build_spread(
     used_photos: set[str] = set()
     for order, ((x, y, w, h, _kind), photo) in enumerate(zip(pixels, cast)):
         scene_key = photo["scenes"][event_key]
-        scene = next(item for item in pack.scenes if item.key == scene_key)
+        scene = (
+            next((item for item in pack.scenes if item.key == scene_key), None)
+            or next((item for item in pack.scenes if scene_key in item.key), None)
+            or pack.scenes[0]
+        )
         kind = kind_for(photo["spec"].category, look)
         requirement = _requirement(kind, scene, look)
         shot_type = _shot_type(kind, scene, look)

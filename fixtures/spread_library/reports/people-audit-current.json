@@ -1,0 +1,2716 @@
+{
+ "placement": "current",
+ "totals": {
+  "filled_spreads": 3013,
+  "placed_slots": 5624,
+  "people_windows": 4230
+ },
+ "cells": [
+  {
+   "event": "wedding",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 44,
+   "placed_slots": 100,
+   "people_windows": 59
+  },
+  {
+   "event": "wedding",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 43,
+   "placed_slots": 98,
+   "people_windows": 57
+  },
+  {
+   "event": "wedding",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 42,
+   "placed_slots": 96,
+   "people_windows": 56
+  },
+  {
+   "event": "wedding",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 45,
+   "placed_slots": 100,
+   "people_windows": 59
+  },
+  {
+   "event": "wedding",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 48,
+   "placed_slots": 102,
+   "people_windows": 61
+  },
+  {
+   "event": "wedding",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 47,
+   "placed_slots": 101,
+   "people_windows": 56
+  },
+  {
+   "event": "wedding",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 46,
+   "placed_slots": 99,
+   "people_windows": 57
+  },
+  {
+   "event": "wedding",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 48,
+   "placed_slots": 102,
+   "people_windows": 62
+  },
+  {
+   "event": "wedding",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 47,
+   "placed_slots": 112,
+   "people_windows": 63
+  },
+  {
+   "event": "wedding",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 47,
+   "placed_slots": 110,
+   "people_windows": 62
+  },
+  {
+   "event": "wedding",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 47,
+   "placed_slots": 110,
+   "people_windows": 63
+  },
+  {
+   "event": "wedding",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 46,
+   "placed_slots": 104,
+   "people_windows": 61
+  },
+  {
+   "event": "wedding",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 49,
+   "placed_slots": 108,
+   "people_windows": 66
+  },
+  {
+   "event": "wedding",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 48,
+   "placed_slots": 104,
+   "people_windows": 62
+  },
+  {
+   "event": "wedding",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 47,
+   "placed_slots": 103,
+   "people_windows": 61
+  },
+  {
+   "event": "wedding",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 49,
+   "placed_slots": 108,
+   "people_windows": 66
+  },
+  {
+   "event": "wedding",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 47,
+   "placed_slots": 104,
+   "people_windows": 68
+  },
+  {
+   "event": "wedding",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 46,
+   "placed_slots": 102,
+   "people_windows": 67
+  },
+  {
+   "event": "wedding",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 47,
+   "placed_slots": 105,
+   "people_windows": 69
+  },
+  {
+   "event": "wedding",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 47,
+   "placed_slots": 101,
+   "people_windows": 65
+  },
+  {
+   "event": "wedding",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 50,
+   "placed_slots": 111,
+   "people_windows": 77
+  },
+  {
+   "event": "wedding",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 50,
+   "placed_slots": 111,
+   "people_windows": 75
+  },
+  {
+   "event": "wedding",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 50,
+   "placed_slots": 111,
+   "people_windows": 75
+  },
+  {
+   "event": "wedding",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 50,
+   "placed_slots": 109,
+   "people_windows": 74
+  },
+  {
+   "event": "reception",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 12,
+   "placed_slots": 17,
+   "people_windows": 16
+  },
+  {
+   "event": "reception",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 11,
+   "placed_slots": 16,
+   "people_windows": 15
+  },
+  {
+   "event": "reception",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 11,
+   "placed_slots": 17,
+   "people_windows": 16
+  },
+  {
+   "event": "reception",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 11,
+   "placed_slots": 17,
+   "people_windows": 15
+  },
+  {
+   "event": "reception",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 12,
+   "placed_slots": 14,
+   "people_windows": 14
+  },
+  {
+   "event": "reception",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 10,
+   "placed_slots": 14,
+   "people_windows": 14
+  },
+  {
+   "event": "reception",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 11,
+   "placed_slots": 15,
+   "people_windows": 15
+  },
+  {
+   "event": "reception",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 12,
+   "placed_slots": 14,
+   "people_windows": 14
+  },
+  {
+   "event": "reception",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 1,
+   "placed_slots": 2,
+   "people_windows": 2
+  },
+  {
+   "event": "reception",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 1,
+   "placed_slots": 2,
+   "people_windows": 2
+  },
+  {
+   "event": "reception",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 1,
+   "placed_slots": 2,
+   "people_windows": 2
+  },
+  {
+   "event": "reception",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 1,
+   "placed_slots": 2,
+   "people_windows": 2
+  },
+  {
+   "event": "reception",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 2,
+   "placed_slots": 2,
+   "people_windows": 2
+  },
+  {
+   "event": "reception",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 2,
+   "placed_slots": 3,
+   "people_windows": 3
+  },
+  {
+   "event": "reception",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 2,
+   "placed_slots": 3,
+   "people_windows": 3
+  },
+  {
+   "event": "reception",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 2,
+   "placed_slots": 2,
+   "people_windows": 2
+  },
+  {
+   "event": "reception",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 10,
+   "placed_slots": 16,
+   "people_windows": 15
+  },
+  {
+   "event": "reception",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 10,
+   "placed_slots": 16,
+   "people_windows": 15
+  },
+  {
+   "event": "reception",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 10,
+   "placed_slots": 16,
+   "people_windows": 15
+  },
+  {
+   "event": "reception",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 12,
+   "placed_slots": 14,
+   "people_windows": 14
+  },
+  {
+   "event": "reception",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 12,
+   "placed_slots": 16,
+   "people_windows": 15
+  },
+  {
+   "event": "reception",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 12,
+   "placed_slots": 16,
+   "people_windows": 15
+  },
+  {
+   "event": "reception",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 11,
+   "placed_slots": 15,
+   "people_windows": 14
+  },
+  {
+   "event": "reception",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 13,
+   "placed_slots": 18,
+   "people_windows": 16
+  },
+  {
+   "event": "engagement",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 10,
+   "placed_slots": 14,
+   "people_windows": 14
+  },
+  {
+   "event": "engagement",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 8,
+   "placed_slots": 13,
+   "people_windows": 13
+  },
+  {
+   "event": "engagement",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 8,
+   "placed_slots": 13,
+   "people_windows": 13
+  },
+  {
+   "event": "engagement",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 10,
+   "placed_slots": 16,
+   "people_windows": 16
+  },
+  {
+   "event": "engagement",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 10,
+   "placed_slots": 16,
+   "people_windows": 15
+  },
+  {
+   "event": "engagement",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 9,
+   "placed_slots": 15,
+   "people_windows": 15
+  },
+  {
+   "event": "engagement",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 10,
+   "placed_slots": 15,
+   "people_windows": 15
+  },
+  {
+   "event": "engagement",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 10,
+   "placed_slots": 16,
+   "people_windows": 15
+  },
+  {
+   "event": "engagement",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "engagement",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "engagement",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "engagement",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 2,
+   "placed_slots": 2,
+   "people_windows": 2
+  },
+  {
+   "event": "engagement",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 2,
+   "placed_slots": 2,
+   "people_windows": 2
+  },
+  {
+   "event": "engagement",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 2,
+   "placed_slots": 2,
+   "people_windows": 2
+  },
+  {
+   "event": "engagement",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 3,
+   "placed_slots": 3,
+   "people_windows": 3
+  },
+  {
+   "event": "engagement",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 2,
+   "placed_slots": 2,
+   "people_windows": 2
+  },
+  {
+   "event": "engagement",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 9,
+   "placed_slots": 16,
+   "people_windows": 16
+  },
+  {
+   "event": "engagement",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 8,
+   "placed_slots": 15,
+   "people_windows": 15
+  },
+  {
+   "event": "engagement",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 7,
+   "placed_slots": 12,
+   "people_windows": 12
+  },
+  {
+   "event": "engagement",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 9,
+   "placed_slots": 14,
+   "people_windows": 14
+  },
+  {
+   "event": "engagement",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 8,
+   "placed_slots": 15,
+   "people_windows": 15
+  },
+  {
+   "event": "engagement",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 8,
+   "placed_slots": 13,
+   "people_windows": 13
+  },
+  {
+   "event": "engagement",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 10,
+   "placed_slots": 16,
+   "people_windows": 16
+  },
+  {
+   "event": "engagement",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 8,
+   "placed_slots": 13,
+   "people_windows": 13
+  },
+  {
+   "event": "baby_shower",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 6,
+   "placed_slots": 12,
+   "people_windows": 11
+  },
+  {
+   "event": "baby_shower",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 3,
+   "placed_slots": 7,
+   "people_windows": 6
+  },
+  {
+   "event": "baby_shower",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 2,
+   "placed_slots": 6,
+   "people_windows": 6
+  },
+  {
+   "event": "baby_shower",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 6,
+   "placed_slots": 11,
+   "people_windows": 11
+  },
+  {
+   "event": "baby_shower",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 6,
+   "placed_slots": 12,
+   "people_windows": 12
+  },
+  {
+   "event": "baby_shower",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 7,
+   "placed_slots": 14,
+   "people_windows": 13
+  },
+  {
+   "event": "baby_shower",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 7,
+   "placed_slots": 12,
+   "people_windows": 12
+  },
+  {
+   "event": "baby_shower",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 6,
+   "placed_slots": 12,
+   "people_windows": 12
+  },
+  {
+   "event": "baby_shower",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 0
+  },
+  {
+   "event": "baby_shower",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 0
+  },
+  {
+   "event": "baby_shower",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 0
+  },
+  {
+   "event": "baby_shower",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "baby_shower",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "baby_shower",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "baby_shower",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "baby_shower",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "baby_shower",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 5,
+   "placed_slots": 10,
+   "people_windows": 10
+  },
+  {
+   "event": "baby_shower",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 4,
+   "placed_slots": 8,
+   "people_windows": 8
+  },
+  {
+   "event": "baby_shower",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 2,
+   "placed_slots": 6,
+   "people_windows": 6
+  },
+  {
+   "event": "baby_shower",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 6,
+   "placed_slots": 11,
+   "people_windows": 11
+  },
+  {
+   "event": "baby_shower",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 6,
+   "placed_slots": 10,
+   "people_windows": 10
+  },
+  {
+   "event": "baby_shower",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 6,
+   "placed_slots": 9,
+   "people_windows": 9
+  },
+  {
+   "event": "baby_shower",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 7,
+   "placed_slots": 10,
+   "people_windows": 10
+  },
+  {
+   "event": "baby_shower",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 7,
+   "placed_slots": 13,
+   "people_windows": 12
+  },
+  {
+   "event": "valaikappu",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 6,
+   "placed_slots": 8,
+   "people_windows": 8
+  },
+  {
+   "event": "valaikappu",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 7,
+   "placed_slots": 11,
+   "people_windows": 11
+  },
+  {
+   "event": "valaikappu",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 7,
+   "placed_slots": 11,
+   "people_windows": 11
+  },
+  {
+   "event": "valaikappu",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 7,
+   "placed_slots": 8,
+   "people_windows": 8
+  },
+  {
+   "event": "valaikappu",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 7,
+   "placed_slots": 10,
+   "people_windows": 10
+  },
+  {
+   "event": "valaikappu",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 6,
+   "placed_slots": 8,
+   "people_windows": 8
+  },
+  {
+   "event": "valaikappu",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 6,
+   "placed_slots": 8,
+   "people_windows": 8
+  },
+  {
+   "event": "valaikappu",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 7,
+   "placed_slots": 10,
+   "people_windows": 10
+  },
+  {
+   "event": "valaikappu",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "valaikappu",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "valaikappu",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "valaikappu",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "valaikappu",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "valaikappu",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "valaikappu",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "valaikappu",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "valaikappu",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 7,
+   "placed_slots": 11,
+   "people_windows": 11
+  },
+  {
+   "event": "valaikappu",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 6,
+   "placed_slots": 8,
+   "people_windows": 8
+  },
+  {
+   "event": "valaikappu",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 7,
+   "placed_slots": 11,
+   "people_windows": 11
+  },
+  {
+   "event": "valaikappu",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 7,
+   "placed_slots": 10,
+   "people_windows": 10
+  },
+  {
+   "event": "valaikappu",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 6,
+   "placed_slots": 10,
+   "people_windows": 10
+  },
+  {
+   "event": "valaikappu",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 6,
+   "placed_slots": 10,
+   "people_windows": 10
+  },
+  {
+   "event": "valaikappu",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 6,
+   "placed_slots": 10,
+   "people_windows": 10
+  },
+  {
+   "event": "valaikappu",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 6,
+   "placed_slots": 8,
+   "people_windows": 8
+  },
+  {
+   "event": "birthday",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 33,
+   "placed_slots": 68,
+   "people_windows": 67
+  },
+  {
+   "event": "birthday",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 27,
+   "placed_slots": 55,
+   "people_windows": 52
+  },
+  {
+   "event": "birthday",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 25,
+   "placed_slots": 51,
+   "people_windows": 47
+  },
+  {
+   "event": "birthday",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 33,
+   "placed_slots": 70,
+   "people_windows": 67
+  },
+  {
+   "event": "birthday",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 33,
+   "placed_slots": 71,
+   "people_windows": 67
+  },
+  {
+   "event": "birthday",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 35,
+   "placed_slots": 79,
+   "people_windows": 70
+  },
+  {
+   "event": "birthday",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 33,
+   "placed_slots": 68,
+   "people_windows": 66
+  },
+  {
+   "event": "birthday",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 33,
+   "placed_slots": 68,
+   "people_windows": 64
+  },
+  {
+   "event": "birthday",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 5,
+   "placed_slots": 15,
+   "people_windows": 13
+  },
+  {
+   "event": "birthday",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 2,
+   "placed_slots": 7,
+   "people_windows": 7
+  },
+  {
+   "event": "birthday",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 2,
+   "placed_slots": 7,
+   "people_windows": 7
+  },
+  {
+   "event": "birthday",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 4,
+   "placed_slots": 14,
+   "people_windows": 13
+  },
+  {
+   "event": "birthday",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 4,
+   "placed_slots": 13,
+   "people_windows": 13
+  },
+  {
+   "event": "birthday",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 6,
+   "placed_slots": 17,
+   "people_windows": 14
+  },
+  {
+   "event": "birthday",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 7,
+   "placed_slots": 16,
+   "people_windows": 16
+  },
+  {
+   "event": "birthday",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 4,
+   "placed_slots": 13,
+   "people_windows": 12
+  },
+  {
+   "event": "birthday",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 31,
+   "placed_slots": 65,
+   "people_windows": 61
+  },
+  {
+   "event": "birthday",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 29,
+   "placed_slots": 60,
+   "people_windows": 56
+  },
+  {
+   "event": "birthday",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 26,
+   "placed_slots": 54,
+   "people_windows": 50
+  },
+  {
+   "event": "birthday",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 32,
+   "placed_slots": 68,
+   "people_windows": 64
+  },
+  {
+   "event": "birthday",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 33,
+   "placed_slots": 71,
+   "people_windows": 65
+  },
+  {
+   "event": "birthday",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 34,
+   "placed_slots": 76,
+   "people_windows": 68
+  },
+  {
+   "event": "birthday",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 33,
+   "placed_slots": 70,
+   "people_windows": 66
+  },
+  {
+   "event": "birthday",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 34,
+   "placed_slots": 66,
+   "people_windows": 64
+  },
+  {
+   "event": "corporate",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 5,
+   "placed_slots": 8,
+   "people_windows": 8
+  },
+  {
+   "event": "corporate",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 5,
+   "placed_slots": 8,
+   "people_windows": 8
+  },
+  {
+   "event": "corporate",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 4,
+   "placed_slots": 6,
+   "people_windows": 6
+  },
+  {
+   "event": "corporate",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 5,
+   "placed_slots": 8,
+   "people_windows": 8
+  },
+  {
+   "event": "corporate",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 3,
+   "placed_slots": 4,
+   "people_windows": 4
+  },
+  {
+   "event": "corporate",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 4,
+   "placed_slots": 6,
+   "people_windows": 6
+  },
+  {
+   "event": "corporate",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 4,
+   "placed_slots": 6,
+   "people_windows": 6
+  },
+  {
+   "event": "corporate",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 4,
+   "placed_slots": 6,
+   "people_windows": 6
+  },
+  {
+   "event": "corporate",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 0
+  },
+  {
+   "event": "corporate",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 0
+  },
+  {
+   "event": "corporate",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 0
+  },
+  {
+   "event": "corporate",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 0
+  },
+  {
+   "event": "corporate",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 0
+  },
+  {
+   "event": "corporate",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 0
+  },
+  {
+   "event": "corporate",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 0
+  },
+  {
+   "event": "corporate",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 0
+  },
+  {
+   "event": "corporate",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 5,
+   "placed_slots": 8,
+   "people_windows": 8
+  },
+  {
+   "event": "corporate",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 5,
+   "placed_slots": 8,
+   "people_windows": 8
+  },
+  {
+   "event": "corporate",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 4,
+   "placed_slots": 6,
+   "people_windows": 6
+  },
+  {
+   "event": "corporate",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 5,
+   "placed_slots": 8,
+   "people_windows": 8
+  },
+  {
+   "event": "corporate",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 4,
+   "placed_slots": 5,
+   "people_windows": 5
+  },
+  {
+   "event": "corporate",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 5,
+   "placed_slots": 7,
+   "people_windows": 7
+  },
+  {
+   "event": "corporate",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 5,
+   "placed_slots": 7,
+   "people_windows": 7
+  },
+  {
+   "event": "corporate",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 4,
+   "placed_slots": 5,
+   "people_windows": 5
+  },
+  {
+   "event": "maternity",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 10,
+   "placed_slots": 13,
+   "people_windows": 12
+  },
+  {
+   "event": "maternity",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 10,
+   "placed_slots": 13,
+   "people_windows": 12
+  },
+  {
+   "event": "maternity",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 10,
+   "placed_slots": 13,
+   "people_windows": 12
+  },
+  {
+   "event": "maternity",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 11,
+   "placed_slots": 12,
+   "people_windows": 11
+  },
+  {
+   "event": "maternity",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 10,
+   "placed_slots": 12,
+   "people_windows": 11
+  },
+  {
+   "event": "maternity",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 9,
+   "placed_slots": 12,
+   "people_windows": 11
+  },
+  {
+   "event": "maternity",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 9,
+   "placed_slots": 12,
+   "people_windows": 11
+  },
+  {
+   "event": "maternity",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 10,
+   "placed_slots": 12,
+   "people_windows": 11
+  },
+  {
+   "event": "maternity",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "maternity",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "maternity",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "maternity",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "maternity",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "maternity",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "maternity",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "maternity",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 1,
+   "placed_slots": 1,
+   "people_windows": 1
+  },
+  {
+   "event": "maternity",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 10,
+   "placed_slots": 13,
+   "people_windows": 12
+  },
+  {
+   "event": "maternity",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 10,
+   "placed_slots": 13,
+   "people_windows": 12
+  },
+  {
+   "event": "maternity",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 10,
+   "placed_slots": 13,
+   "people_windows": 12
+  },
+  {
+   "event": "maternity",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 11,
+   "placed_slots": 13,
+   "people_windows": 12
+  },
+  {
+   "event": "maternity",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 11,
+   "placed_slots": 13,
+   "people_windows": 12
+  },
+  {
+   "event": "maternity",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 10,
+   "placed_slots": 13,
+   "people_windows": 12
+  },
+  {
+   "event": "maternity",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 10,
+   "placed_slots": 13,
+   "people_windows": 12
+  },
+  {
+   "event": "maternity",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 10,
+   "placed_slots": 12,
+   "people_windows": 11
+  },
+  {
+   "event": "retirement",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 6,
+   "placed_slots": 7,
+   "people_windows": 6
+  },
+  {
+   "event": "retirement",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 6,
+   "placed_slots": 8,
+   "people_windows": 7
+  },
+  {
+   "event": "retirement",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 5,
+   "placed_slots": 6,
+   "people_windows": 5
+  },
+  {
+   "event": "retirement",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 6,
+   "placed_slots": 7,
+   "people_windows": 6
+  },
+  {
+   "event": "retirement",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 5,
+   "placed_slots": 6,
+   "people_windows": 5
+  },
+  {
+   "event": "retirement",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 5,
+   "placed_slots": 7,
+   "people_windows": 6
+  },
+  {
+   "event": "retirement",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 6,
+   "placed_slots": 8,
+   "people_windows": 7
+  },
+  {
+   "event": "retirement",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 5,
+   "placed_slots": 6,
+   "people_windows": 5
+  },
+  {
+   "event": "retirement",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 0
+  },
+  {
+   "event": "retirement",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 0
+  },
+  {
+   "event": "retirement",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 0
+  },
+  {
+   "event": "retirement",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 0
+  },
+  {
+   "event": "retirement",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 0
+  },
+  {
+   "event": "retirement",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 0
+  },
+  {
+   "event": "retirement",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 0
+  },
+  {
+   "event": "retirement",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 0
+  },
+  {
+   "event": "retirement",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 6,
+   "placed_slots": 8,
+   "people_windows": 7
+  },
+  {
+   "event": "retirement",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 6,
+   "placed_slots": 8,
+   "people_windows": 7
+  },
+  {
+   "event": "retirement",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 5,
+   "placed_slots": 6,
+   "people_windows": 5
+  },
+  {
+   "event": "retirement",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 6,
+   "placed_slots": 7,
+   "people_windows": 6
+  },
+  {
+   "event": "retirement",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 4,
+   "placed_slots": 6,
+   "people_windows": 5
+  },
+  {
+   "event": "retirement",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 5,
+   "placed_slots": 6,
+   "people_windows": 5
+  },
+  {
+   "event": "retirement",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 6,
+   "placed_slots": 7,
+   "people_windows": 6
+  },
+  {
+   "event": "retirement",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 5,
+   "placed_slots": 7,
+   "people_windows": 6
+  },
+  {
+   "event": "upanayanam",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 10,
+   "placed_slots": 13,
+   "people_windows": 7
+  },
+  {
+   "event": "upanayanam",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 10,
+   "placed_slots": 14,
+   "people_windows": 8
+  },
+  {
+   "event": "upanayanam",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 9,
+   "placed_slots": 13,
+   "people_windows": 7
+  },
+  {
+   "event": "upanayanam",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 11,
+   "placed_slots": 14,
+   "people_windows": 8
+  },
+  {
+   "event": "upanayanam",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 11,
+   "placed_slots": 14,
+   "people_windows": 8
+  },
+  {
+   "event": "upanayanam",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 10,
+   "placed_slots": 14,
+   "people_windows": 8
+  },
+  {
+   "event": "upanayanam",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 10,
+   "placed_slots": 13,
+   "people_windows": 7
+  },
+  {
+   "event": "upanayanam",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 11,
+   "placed_slots": 14,
+   "people_windows": 8
+  },
+  {
+   "event": "upanayanam",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 0
+  },
+  {
+   "event": "upanayanam",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 0
+  },
+  {
+   "event": "upanayanam",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 0
+  },
+  {
+   "event": "upanayanam",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 0
+  },
+  {
+   "event": "upanayanam",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 0
+  },
+  {
+   "event": "upanayanam",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 0
+  },
+  {
+   "event": "upanayanam",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 0
+  },
+  {
+   "event": "upanayanam",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 0
+  },
+  {
+   "event": "upanayanam",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 11,
+   "placed_slots": 14,
+   "people_windows": 8
+  },
+  {
+   "event": "upanayanam",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 11,
+   "placed_slots": 14,
+   "people_windows": 8
+  },
+  {
+   "event": "upanayanam",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 10,
+   "placed_slots": 13,
+   "people_windows": 7
+  },
+  {
+   "event": "upanayanam",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 12,
+   "placed_slots": 14,
+   "people_windows": 8
+  },
+  {
+   "event": "upanayanam",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 10,
+   "placed_slots": 13,
+   "people_windows": 7
+  },
+  {
+   "event": "upanayanam",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 11,
+   "placed_slots": 14,
+   "people_windows": 8
+  },
+  {
+   "event": "upanayanam",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 11,
+   "placed_slots": 14,
+   "people_windows": 8
+  },
+  {
+   "event": "upanayanam",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 11,
+   "placed_slots": 14,
+   "people_windows": 8
+  },
+  {
+   "event": "housewarming",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 11,
+   "placed_slots": 18,
+   "people_windows": 5
+  },
+  {
+   "event": "housewarming",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 11,
+   "placed_slots": 19,
+   "people_windows": 6
+  },
+  {
+   "event": "housewarming",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 10,
+   "placed_slots": 18,
+   "people_windows": 5
+  },
+  {
+   "event": "housewarming",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 12,
+   "placed_slots": 19,
+   "people_windows": 6
+  },
+  {
+   "event": "housewarming",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 13,
+   "placed_slots": 20,
+   "people_windows": 7
+  },
+  {
+   "event": "housewarming",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 13,
+   "placed_slots": 20,
+   "people_windows": 7
+  },
+  {
+   "event": "housewarming",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 13,
+   "placed_slots": 20,
+   "people_windows": 7
+  },
+  {
+   "event": "housewarming",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 13,
+   "placed_slots": 20,
+   "people_windows": 7
+  },
+  {
+   "event": "housewarming",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 0
+  },
+  {
+   "event": "housewarming",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 0
+  },
+  {
+   "event": "housewarming",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 0
+  },
+  {
+   "event": "housewarming",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 0
+  },
+  {
+   "event": "housewarming",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 0
+  },
+  {
+   "event": "housewarming",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 0
+  },
+  {
+   "event": "housewarming",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 0
+  },
+  {
+   "event": "housewarming",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 0
+  },
+  {
+   "event": "housewarming",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 10,
+   "placed_slots": 18,
+   "people_windows": 7
+  },
+  {
+   "event": "housewarming",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 10,
+   "placed_slots": 17,
+   "people_windows": 6
+  },
+  {
+   "event": "housewarming",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 10,
+   "placed_slots": 20,
+   "people_windows": 7
+  },
+  {
+   "event": "housewarming",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 11,
+   "placed_slots": 17,
+   "people_windows": 6
+  },
+  {
+   "event": "housewarming",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 11,
+   "placed_slots": 20,
+   "people_windows": 7
+  },
+  {
+   "event": "housewarming",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 12,
+   "placed_slots": 18,
+   "people_windows": 7
+  },
+  {
+   "event": "housewarming",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 12,
+   "placed_slots": 18,
+   "people_windows": 7
+  },
+  {
+   "event": "housewarming",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 11,
+   "placed_slots": 20,
+   "people_windows": 7
+  },
+  {
+   "event": "anniversary",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 5,
+   "placed_slots": 8,
+   "people_windows": 7
+  },
+  {
+   "event": "anniversary",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 4,
+   "placed_slots": 7,
+   "people_windows": 7
+  },
+  {
+   "event": "anniversary",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 4,
+   "placed_slots": 6,
+   "people_windows": 6
+  },
+  {
+   "event": "anniversary",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 5,
+   "placed_slots": 8,
+   "people_windows": 7
+  },
+  {
+   "event": "anniversary",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 5,
+   "placed_slots": 8,
+   "people_windows": 7
+  },
+  {
+   "event": "anniversary",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 4,
+   "placed_slots": 6,
+   "people_windows": 6
+  },
+  {
+   "event": "anniversary",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 4,
+   "placed_slots": 6,
+   "people_windows": 6
+  },
+  {
+   "event": "anniversary",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 5,
+   "placed_slots": 8,
+   "people_windows": 7
+  },
+  {
+   "event": "anniversary",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 0
+  },
+  {
+   "event": "anniversary",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 0
+  },
+  {
+   "event": "anniversary",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 0
+  },
+  {
+   "event": "anniversary",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 0
+  },
+  {
+   "event": "anniversary",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 0
+  },
+  {
+   "event": "anniversary",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 0
+  },
+  {
+   "event": "anniversary",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 0
+  },
+  {
+   "event": "anniversary",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 0
+  },
+  {
+   "event": "anniversary",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 4,
+   "placed_slots": 6,
+   "people_windows": 6
+  },
+  {
+   "event": "anniversary",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 4,
+   "placed_slots": 6,
+   "people_windows": 6
+  },
+  {
+   "event": "anniversary",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 5,
+   "placed_slots": 8,
+   "people_windows": 7
+  },
+  {
+   "event": "anniversary",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 6,
+   "placed_slots": 7,
+   "people_windows": 7
+  },
+  {
+   "event": "anniversary",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 4,
+   "placed_slots": 7,
+   "people_windows": 7
+  },
+  {
+   "event": "anniversary",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 4,
+   "placed_slots": 6,
+   "people_windows": 6
+  },
+  {
+   "event": "anniversary",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 4,
+   "placed_slots": 6,
+   "people_windows": 6
+  },
+  {
+   "event": "anniversary",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 5,
+   "placed_slots": 7,
+   "people_windows": 6
+  },
+  {
+   "event": "annaprasanam",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 3,
+   "placed_slots": 3,
+   "people_windows": 3
+  },
+  {
+   "event": "annaprasanam",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 3,
+   "placed_slots": 3,
+   "people_windows": 3
+  },
+  {
+   "event": "annaprasanam",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 2,
+   "placed_slots": 4,
+   "people_windows": 4
+  },
+  {
+   "event": "annaprasanam",
+   "look": "traditional",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 4,
+   "placed_slots": 4,
+   "people_windows": 4
+  },
+  {
+   "event": "annaprasanam",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 2,
+   "placed_slots": 2,
+   "people_windows": 2
+  },
+  {
+   "event": "annaprasanam",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 3,
+   "placed_slots": 3,
+   "people_windows": 3
+  },
+  {
+   "event": "annaprasanam",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 3,
+   "placed_slots": 4,
+   "people_windows": 4
+  },
+  {
+   "event": "annaprasanam",
+   "look": "traditional",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 2,
+   "placed_slots": 2,
+   "people_windows": 2
+  },
+  {
+   "event": "annaprasanam",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 0
+  },
+  {
+   "event": "annaprasanam",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 0
+  },
+  {
+   "event": "annaprasanam",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 0
+  },
+  {
+   "event": "annaprasanam",
+   "look": "candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 0
+  },
+  {
+   "event": "annaprasanam",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 0
+  },
+  {
+   "event": "annaprasanam",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 0
+  },
+  {
+   "event": "annaprasanam",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 0
+  },
+  {
+   "event": "annaprasanam",
+   "look": "candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 0
+  },
+  {
+   "event": "annaprasanam",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x24",
+   "filled_spreads": 2,
+   "placed_slots": 2,
+   "people_windows": 2
+  },
+  {
+   "event": "annaprasanam",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x30",
+   "filled_spreads": 3,
+   "placed_slots": 4,
+   "people_windows": 4
+  },
+  {
+   "event": "annaprasanam",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "12x36",
+   "filled_spreads": 2,
+   "placed_slots": 4,
+   "people_windows": 4
+  },
+  {
+   "event": "annaprasanam",
+   "look": "traditional_candid",
+   "orientation": "portrait",
+   "size": "15x28",
+   "filled_spreads": 4,
+   "placed_slots": 5,
+   "people_windows": 5
+  },
+  {
+   "event": "annaprasanam",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x24",
+   "filled_spreads": 2,
+   "placed_slots": 2,
+   "people_windows": 2
+  },
+  {
+   "event": "annaprasanam",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x30",
+   "filled_spreads": 3,
+   "placed_slots": 3,
+   "people_windows": 3
+  },
+  {
+   "event": "annaprasanam",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "12x36",
+   "filled_spreads": 3,
+   "placed_slots": 4,
+   "people_windows": 4
+  },
+  {
+   "event": "annaprasanam",
+   "look": "traditional_candid",
+   "orientation": "landscape",
+   "size": "15x28",
+   "filled_spreads": 2,
+   "placed_slots": 2,
+   "people_windows": 2
+  }
+ ]
+}

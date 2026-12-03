@@ -24,6 +24,14 @@ MIN_HEAD_ABOVE_FACE = 0.40
 FALLBACK_HEAD_ABOVE_FACE = 0.60
 MAIN_FACE_SHARE = 0.10
 SUBJECT_FACE_SHARE = 0.30
+# Shoulders reach about half a face width past each side of the face box. A person
+# whose face is in the window keeps both shoulders' width inside it.
+SHOULDER_FACE = 0.50
+# A narrow window cannot carry a crowd: at most this many people per unit of aspect
+# (width / height), never fewer than two, for windows narrower than square.
+PEOPLE_PER_ASPECT = 4.0
+# The audit sets this False to measure the library as it was before the people gate.
+STRICT_PEOPLE = True
 
 
 @dataclass(frozen=True)
@@ -186,8 +194,13 @@ def window_report(crop: tuple[float, float, float, float], heads: list[Head]) ->
     problems: list[str] = []
     for head in heads:
         if not head.subject:
-            inside = head.fx >= cx and head.fx + head.fw <= cx + cw and head.top >= cy and head.chin <= cy + ch
-            outside = head.fx + head.fw <= cx or head.fx >= cx + cw or head.chin <= cy or head.fy >= cy + ch
+            outside = head.right <= cx or head.left >= cx + cw or head.chin <= cy or head.top >= cy + ch
+            if STRICT_PEOPLE:
+                # A guest whose head shows at all is in the picture: the whole head must be in.
+                inside = head.left >= cx and head.right <= cx + cw and head.top >= cy and head.chin <= cy + ch
+            else:
+                outside = head.fx + head.fw <= cx or head.fx >= cx + cw or head.chin <= cy or head.fy >= cy + ch
+                inside = head.fx >= cx and head.fx + head.fw <= cx + cw and head.top >= cy and head.chin <= cy + ch
             if not inside and not outside:
                 problems.append("background_face_cut")
             continue
@@ -203,12 +216,27 @@ def window_report(crop: tuple[float, float, float, float], heads: list[Head]) ->
             problems.append("headroom_low")
         if (cy + ch) - head.chin < CHIN_FACE * head.fh:
             problems.append("chin_tight")
-        side = SIDE_FACE * head.fw
+        side = (max(SIDE_FACE, SHOULDER_FACE) if STRICT_PEOPLE else SIDE_FACE) * head.fw
         if head.left < cx or head.right > cx + cw:
             problems.append("side_cut")
         elif (head.fx - cx) < side or (cx + cw) - (head.fx + head.fw) < side:
-            problems.append("side_tight")
+            problems.append("shoulder_cut" if STRICT_PEOPLE else "side_tight")
+    if STRICT_PEOPLE:
+        shown = [h for h in heads if h.subject and h.fx >= cx and h.fx + h.fw <= cx + cw]
+        if len(shown) > people_cap(cw / max(1.0, ch)):
+            problems.append("too_many_people")
     return {"headroom_face": None if worst_headroom is None else round(worst_headroom, 3), "problems": sorted(set(problems))}
+
+
+def people_cap(aspect: float) -> int:
+    """How many people a window of this shape may be asked to hold whole."""
+    if aspect >= 1.0:
+        return 10**6
+    return max(2, int(aspect * PEOPLE_PER_ASPECT))
+
+
+def side_margin() -> float:
+    return max(SIDE_FACE, SHOULDER_FACE) if STRICT_PEOPLE else SIDE_FACE
 
 
 def head_safe_crop(
@@ -249,8 +277,9 @@ def head_safe_crop(
         return int((width - cw) / 2), int((height - ch) / 2), int(cw), int(ch)
     top_need = min(h.top - HEADROOM_FACE * h.fh * 1.6 for h in heads)
     bottom_need = max(h.chin + CHIN_FACE * h.fh * 1.6 for h in heads)
-    left_need = min(h.fx - SIDE_FACE * h.fw * 1.6 for h in heads)
-    right_need = max(h.fx + h.fw + SIDE_FACE * h.fw * 1.6 for h in heads)
+    pad = side_margin() * (1.25 if STRICT_PEOPLE else 1.6)
+    left_need = min(h.fx - pad * h.fw for h in heads)
+    right_need = max(h.fx + h.fw + pad * h.fw for h in heads)
     need_w = right_need - left_need
     need_h = bottom_need - top_need
     min_scale = max(need_w / full_w, need_h / full_h)
@@ -296,8 +325,9 @@ def _subset_crop(width, height, everyone, aspect, zoom):
             if crop is None:
                 continue
             x0, x1 = crop[0], crop[0] + crop[2]
+            m = side_margin()
             clear = all(
-                h.fx + h.fw * (1 + SIDE_FACE) <= x0 or h.fx - h.fw * SIDE_FACE >= x1
+                h.fx + h.fw * (1 + m) <= x0 or h.fx - h.fw * m >= x1
                 for h in drop
             )
             if clear and not window_report(crop, trial)["problems"]:
@@ -318,7 +348,7 @@ def crop_problems(crop, heads: list[Head], allow_subset: bool = False) -> list[s
             outside = {
                 id(h)
                 for h in subjects
-                if h is not main and (h.fx + h.fw * (1 + SIDE_FACE) <= x0 or h.fx - h.fw * SIDE_FACE >= x1)
+                if h is not main and (h.fx + h.fw * (1 + side_margin()) <= x0 or h.fx - h.fw * side_margin() >= x1)
             }
             heads = [Head(h.fx, h.fy, h.fw, h.fh, h.top, h.measured, h.subject and id(h) not in outside) for h in heads]
     return list(window_report(crop, heads)["problems"])
