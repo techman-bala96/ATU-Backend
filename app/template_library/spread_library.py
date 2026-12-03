@@ -327,57 +327,58 @@ def build_spread(
         metadata = _metadata(event_key, slot_name, scene, requirement, shot_type, instruction)
         metadata["category"] = photo["spec"].category
         metadata["preview_photo"] = photo["id"]
-        from app.template_library.stories import chapter_for
+        metadata["role"] = photo.get("role") or kind
+        metadata["archetype"] = photo.get("archetype")
+        metadata["fill_score"] = photo.get("fill_score")
+        metadata["subject_gaps"] = list(photo.get("subject_gaps") or [])
+        if photo.get("chapter_key"):
+            from app.template_library.stories import STORIES
 
-        used_chapters = {slot.metadata.get("chapter") for slot in slots}
-        chapter = chapter_for(
-            event_key,
-            index,
-            photo["spec"].category,
-            len(photo["faces"]),
-            {key for key in used_chapters if key},
-        )
-        from app.template_library.stories import content_for
-
-        metadata["chapter"] = chapter.key
-        metadata["chapter_label"] = chapter.label
-        # The photograph decides the content type. A chapter is attached only
-        # when it asks for the same kind of subject.
-        metadata["content_type"] = content_for(photo["spec"].category, len(photo["faces"]))
-        if chapter.content_type != metadata["content_type"]:
-            metadata["chapter_label"] = chapter.label
-        subjects = tuple(chapter.subjects)
-        if subjects:
-            from app.template_library.subject_tags import covers, detected_tags
-
-            metadata["required_subjects"] = list(subjects)
-            fold_ratio = (width / 2 - x) / w if orientation == "landscape" and x < width / 2 < x + w else None
-            kept = _matching_still(
-                event_key,
-                subjects,
-                (x, y, w, h),
-                photo.get("shape") or "rect",
-                used_photos,
-                fold_ratio,
+            chapter_obj = next(
+                (item for item in STORIES[event_key] if item.key == photo["chapter_key"]),
                 None,
             )
-            if kept is None and not photo["faces"] and covers(photo["id"], subjects) and photo["id"] not in used_photos:
-                kept = photo
-            if kept is None:
-                # Do not keep a near-subject photograph. The frame stays empty.
-                metadata["needs_photo"] = list(subjects)
-                metadata["preview_photo"] = None
-                metadata["subject_match"] = "fail"
-                metadata["rejected_asset"] = photo["id"]
+            metadata["chapter"] = photo["chapter_key"]
+            metadata["chapter_label"] = photo.get("chapter_label") or photo["chapter_key"]
+            metadata["content_type"] = chapter_obj.content_type if chapter_obj else photo["spec"].category
+            subjects = tuple(photo.get("required_subjects") or (chapter_obj.subjects if chapter_obj else ()))
+            if subjects:
+                from app.template_library.subject_tags import covers, detected_tags
+
+                metadata["required_subjects"] = list(subjects)
                 metadata["detected_subjects"] = list(detected_tags(photo["id"]))
-            else:
-                photo = kept
-                metadata["preview_photo"] = photo["id"]
-                metadata["subject_match"] = "pass"
-                metadata["detected_subjects"] = list(detected_tags(photo["id"]))
-                used_photos.add(photo["id"])
-        else:
+                metadata["subject_match"] = "pass" if covers(photo["id"], subjects) else "fail"
             used_photos.add(photo["id"])
+        else:
+            from app.template_library.stories import chapter_for, content_for
+
+            used_chapters = {slot.metadata.get("chapter") for slot in slots}
+            chapter = chapter_for(
+                event_key,
+                index,
+                photo["spec"].category,
+                len(photo["faces"]),
+                {key for key in used_chapters if key},
+            )
+            metadata["chapter"] = chapter.key
+            metadata["chapter_label"] = chapter.label
+            metadata["content_type"] = content_for(photo["spec"].category, len(photo["faces"]))
+            subjects = tuple(chapter.subjects)
+            if subjects:
+                from app.template_library.subject_tags import covers, detected_tags
+
+                metadata["required_subjects"] = list(subjects)
+                if covers(photo["id"], subjects) and not photo["faces"]:
+                    metadata["subject_match"] = "pass"
+                    metadata["detected_subjects"] = list(detected_tags(photo["id"]))
+                    used_photos.add(photo["id"])
+                else:
+                    metadata["subject_gaps"] = list(metadata.get("subject_gaps") or []) + [
+                        {"chapter": chapter.key, "required_subjects": list(subjects)}
+                    ]
+                    continue
+            else:
+                used_photos.add(photo["id"])
         fold = width / 2 if orientation == "landscape" else None
         crosses = bool(fold is not None and x < fold < x + w)
         metadata["crosses_gutter"] = crosses

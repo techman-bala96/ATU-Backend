@@ -5327,6 +5327,55 @@
         "balloons": 0.1676
       },
       "negative": 0.238
+    },
+    "fit-metti-still.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "metti"
+      ],
+      "visual": {
+        "note": "two gold toe rings on red silk, looked at before tagging"
+      },
+      "scores": {},
+      "negative": null
+    },
+    "fit-plaque-flowers.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "plaque",
+        "flowers"
+      ],
+      "visual": {
+        "note": "engraved retirement plaque beside white roses, looked at before tagging"
+      },
+      "scores": {},
+      "negative": null
+    },
+    "fit-kolam-vilakku-2.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "kolam",
+        "vilakku",
+        "flowers"
+      ],
+      "visual": {
+        "note": "kolam, lit brass lamp, marigolds, looked at before tagging"
+      },
+      "scores": {},
+      "negative": null
+    },
+    "fit-thread-vilakku-2.jpg": {
+      "source": "synthetic",
+      "tags": [
+        "sacred_thread",
+        "vilakku",
+        "flowers"
+      ],
+      "visual": {
+        "note": "cotton thread, lit brass lamp, marigolds, looked at before tagging"
+      },
+      "scores": {},
+      "negative": null
     }
   },
   "visual_policy": "clip_tags are the model output. visual.add/remove were applied only after the file was looked at."

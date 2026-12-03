@@ -1279,7 +1279,7 @@ def _catalog(width: int, height: int) -> tuple[tuple[tuple[int, int, int, int], 
                     return padded
         return padded
 
-    from app.template_library.drive_families import styled_catalog
+    from app.template_library.archetypes import styled_catalog
 
     styled = styled_catalog(width, height)
     even = [item[0] for item in styled[:650]]
@@ -1501,7 +1501,7 @@ def layout_rect(width: int, height: int, code: int) -> tuple[tuple[int, int, int
 
 
 def layout_shapes(width: int, height: int, code: int) -> tuple[str, ...]:
-    from app.template_library.drive_families import styled_catalog
+    from app.template_library.archetypes import styled_catalog
 
     styled = styled_catalog(width, height)
     if code < 0 or code >= len(styled):

@@ -132,6 +132,46 @@ async def template_slot_rules(
     return payload
 
 
+@router.get("/{template_id}/album-edit")
+async def album_edit(template_id: str) -> dict:
+    """Editor hooks: cycle the look's layouts, swap a photo, pin a role. Masks stay."""
+    from app.template_library.quality_gate import LOOK_PALETTES
+    from app.template_library.spread_library import get_spread
+
+    spread = get_spread(template_id)
+    if spread is None:
+        raise HTTPException(status_code=404, detail="Template not found.")
+    gaps = []
+    for slot in spread.slots:
+        gaps.extend(slot.metadata.get("subject_gaps") or [])
+    return {
+        "template_id": template_id,
+        "event": spread.event_key,
+        "look": spread.look,
+        "index": spread.index,
+        "chapter": spread.slots[0].metadata.get("chapter") if spread.slots else None,
+        "archetype": spread.slots[0].metadata.get("archetype") if spread.slots else None,
+        "archetype_cycle": list(LOOK_PALETTES.get(spread.look, ())),
+        "subject_gaps": gaps,
+        "swap_keeps_mask": True,
+        "pin_role": True,
+        "reflow_from_cut": True,
+        "safe_mm": 10,
+        "bleed_mm": 3,
+        "slots": [
+            {
+                "slot_name": slot.slot_name,
+                "role": slot.metadata.get("role"),
+                "preview_photo": slot.metadata.get("preview_photo"),
+                "mask": (slot.metadata.get("mask") or {}).get("shape"),
+                "required_subjects": slot.metadata.get("required_subjects") or [],
+                "pinned": False,
+            }
+            for slot in spread.slots
+        ],
+    }
+
+
 @router.get("/{template_id}/filled-preview")
 async def filled_preview(template_id: str) -> Response:
     """Album-page preview. Print PSDs stay empty; this view uses sample photos."""

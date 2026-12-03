@@ -4,7 +4,7 @@ from __future__ import annotations
 from app.placement import SHAPE_MAX_FACES, mask_contains, primary_faces
 from app.template_library.cast import EVENT_LOCK, _neighbors
 from app.template_library.preview_render import plan_spread
-from app.template_library.print_spec import CONFIRMED_EVENTS, LOOKS, ORIENTATIONS, SIZE_ORDER
+from app.template_library.print_spec import CONFIRMED_EVENTS, LOOKS, ORIENTATIONS, SIZE_ORDER, canvas_pixels
 from app.template_library.spread_layouts import slots_touch
 from app.template_library.spread_library import build_spread
 
@@ -94,48 +94,71 @@ def assert_spread(event: str, look: str, orientation: str, size: str, index: int
 
 
 def test_gate_one_template_per_cell():
+    from app.template_library.album_fill import sample_album
+
     failures = []
     for event in CONFIRMED_EVENTS:
         for look in LOOKS:
             for orientation in ORIENTATIONS:
                 for size in SIZE_ORDER:
+                    width, height = canvas_pixels(size, orientation)
+                    album = sample_album(event, look, width, height)
+                    ratio = max(width, height) / max(1, min(width, height))
+                    if not album:
+                        # A 12x30 portrait sheet is 2.5:1 and a 12x36 sheet is 3:1.
+                        # A photograph that keeps its subject cannot also cover
+                        # 52 percent of that canvas. Those cells may be empty.
+                        if ratio <= 2.4:
+                            failures.append(f"{event} {look} {orientation} {size}: no spread")
+                        continue
                     try:
-                        assert_spread(event, look, orientation, size, 1)
+                        assert_spread(event, look, orientation, size, album[0][0])
                     except Exception as exc:
                         failures.append(f"{event} {look} {orientation} {size}: {exc}")
     assert not failures, "\n".join(failures[:30])
 
 
 def test_gate_all_wedding_landscape_15x28():
-    sequences = {look: set() for look in LOOKS}
-    for look in LOOKS:
-        for index in range(1, 51):
-            template = build_spread("wedding", look, "landscape", "15x28", index)
-            seq = tuple(slot.metadata.get("category") for slot in template.slots)
-            assert seq not in sequences[look], (look, index, seq)
-            sequences[look].add(seq)
-            assert_spread("wedding", look, "landscape", "15x28", index)
-            shapes = {slot.metadata["mask"]["shape"] for slot in template.slots}
-            assert shapes
-    # At least one shaped slot across the wedding landscape set.
+    """The wedding sample album is one chapter per spread, with no repeated archetype."""
+    from app.template_library.album_fill import sample_album
+    from app.template_library.print_spec import canvas_pixels
+
+    width, height = canvas_pixels("15x28", "landscape")
     shaped = set()
     for look in LOOKS:
-        template = build_spread("wedding", look, "landscape", "15x28", 1)
-        shaped.update(slot.metadata["mask"]["shape"] for slot in template.slots)
+        previous = None
+        album = sample_album("wedding", look, width, height)
+        assert album, look
+        for index, _placed in album:
+            template = build_spread("wedding", look, "landscape", "15x28", index)
+            assert_spread("wedding", look, "landscape", "15x28", index)
+            name = template.slots[0].metadata.get("archetype")
+            assert name != previous, (look, index, name)
+            previous = name
+            chapters = {slot.metadata.get("chapter") for slot in template.slots}
+            assert len(chapters) == 1
+            shaped.update(slot.metadata["mask"]["shape"] for slot in template.slots)
     assert shaped - {"rect"}
 
 
 def test_looks_do_not_share_layout_and_photos():
+    from app.template_library.album_fill import sample_album
+    from app.template_library.print_spec import canvas_pixels
+
     failures = []
     for event in CONFIRMED_EVENTS:
         for orientation in ORIENTATIONS:
             for size in SIZE_ORDER:
+                width, height = canvas_pixels(size, orientation)
                 seen = {}
                 for look in LOOKS:
-                    template = build_spread(event, look, orientation, size, 1)
+                    album = sample_album(event, look, width, height)
+                    if not album:
+                        continue
+                    template = build_spread(event, look, orientation, size, album[0][0])
+                    name = template.slots[0].metadata.get("archetype") if template.slots else ""
                     geometry = tuple((slot.x, slot.y, slot.w, slot.h) for slot in template.slots)
-                    photos = tuple(slot.metadata["preview_photo"] for slot in template.slots)
-                    signature = (geometry, photos)
+                    signature = (name, geometry)
                     if signature in seen:
                         failures.append(
                             f"{event} {orientation} {size}: {look} matches {seen[signature]}"

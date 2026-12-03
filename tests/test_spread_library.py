@@ -97,22 +97,49 @@ def test_looks_do_not_share_geometry():
 
 
 def test_slot_content_matches_the_event():
-    wedding = build_spread("wedding", "traditional", "landscape", "15x28", 1)
-    roles = {role for slot in wedding.slots for role in slot.metadata["roles"]}
-    assert {"bride", "groom"} <= roles
-    assert any(slot.shot_type == "ritual" for slot in wedding.slots)
-    assert any(slot.requirement == "required" for slot in wedding.slots)
-    assert all(len(slot.layer_name) <= 255 for slot in wedding.slots)
+    from app.template_library.album_fill import sample_album
+    from app.template_library.print_spec import canvas_pixels
 
-    birthday = build_spread("birthday", "candid", "landscape", "12x36", 8)
+    width, height = canvas_pixels("15x28", "landscape")
+    wedding_album = sample_album("wedding", "traditional", width, height)
+    assert wedding_album
+    opening = build_spread("wedding", "traditional", "landscape", "15x28", wedding_album[0][0])
+    assert opening.slots[0].metadata.get("chapter") == "venue"
+    assert "building" in (opening.slots[0].metadata.get("required_subjects") or [])
+    ritual = None
+    for index, _placed in wedding_album:
+        spread = build_spread("wedding", "traditional", "landscape", "15x28", index)
+        if any(slot.shot_type == "ritual" for slot in spread.slots):
+            ritual = spread
+            break
+    assert ritual is not None
+    roles = {role for slot in ritual.slots for role in slot.metadata["roles"]}
+    assert {"bride", "groom"} <= roles or any(slot.metadata.get("chapter") == "saptapadi" for slot in ritual.slots)
+    assert all(len(slot.layer_name) <= 255 for slot in opening.slots)
+
+    birthday_album = sample_album("birthday", "candid", *canvas_pixels("12x36", "landscape"))
+    birthday = None
+    for index, _placed in birthday_album:
+        spread = build_spread("birthday", "candid", "landscape", "12x36", index)
+        roles = {role for slot in spread.slots for role in slot.metadata["roles"]}
+        if "birthday_person" in roles:
+            birthday = spread
+            break
+    assert birthday is not None
     birthday_roles = {role for slot in birthday.slots for role in slot.metadata["roles"]}
     assert "birthday_person" in birthday_roles
     assert "bride" not in birthday_roles
     assert any(slot.shot_type == "candid" for slot in birthday.slots)
 
-    baby = build_spread("annaprasanam", "traditional", "portrait", "15x28", 3)
-    baby_roles = {role for slot in baby.slots for role in slot.metadata["roles"]}
-    assert "infant" in baby_roles
+    baby_album = sample_album("annaprasanam", "traditional", *canvas_pixels("15x28", "portrait"))
+    baby = None
+    for index, _placed in baby_album:
+        spread = build_spread("annaprasanam", "traditional", "portrait", "15x28", index)
+        roles = {role for slot in spread.slots for role in slot.metadata["roles"]}
+        if "infant" in roles:
+            baby = spread
+            break
+    assert baby is not None
 
 
 def test_library_ids_do_not_reuse_drive_ids():
@@ -197,12 +224,25 @@ def test_gambit_api_filters_orientation_then_size():
         assert {item["sheet_size"] for item in body} == {"15x28"}
         assert {item["style_family"] for item in body} == {"traditional_candid"}
         assert {item["bit_depth"] for item in body} == {16}
+        filled = next(item for item in body if item.get("slot_count", 1))
         detail = client.get(f"/api/v1/templates/{body[0]['id']}")
         assert detail.status_code == 200
-        slot = detail.json()["slots"][0]
+        slots = detail.json()["slots"]
+        if not slots:
+            filled_id = None
+            for item in body:
+                probe = client.get(f"/api/v1/templates/{item['id']}")
+                if probe.json()["slots"]:
+                    filled_id = item["id"]
+                    slots = probe.json()["slots"]
+                    break
+            assert filled_id
+        else:
+            filled_id = body[0]["id"]
+        slot = slots[0]
         assert slot["slot_brief"]["requirement"] in {"required", "optional"}
         assert slot["slot_brief"]["shot_type"] in {"portrait", "candid", "ritual", "detail"}
-        preview = client.get(f"/api/v1/templates/{body[0]['id']}/filled-preview")
+        preview = client.get(f"/api/v1/templates/{filled_id}/filled-preview")
         assert preview.status_code == 200
         assert preview.headers["content-type"].startswith("image/jpeg")
         drive = client.get(

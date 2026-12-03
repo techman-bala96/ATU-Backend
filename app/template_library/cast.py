@@ -337,6 +337,10 @@ SAMPLES: tuple[Sample, ...] = (
     Sample("fit-coconut-kalasam.jpg", "ritual_item", (), ("wedding", "housewarming"), (
         _scene("wedding", "decor-details"), _scene("housewarming", "rooms"),
     )),
+    Sample("fit-metti-still.jpg", "ritual_item", (), ("wedding",), (_scene("wedding", "decor-details"),)),
+    Sample("fit-plaque-flowers.jpg", "detail", (), ("retirement",), (_scene("retirement", "decor"),)),
+    Sample("fit-kolam-vilakku-2.jpg", "detail", (), ("housewarming",), (_scene("housewarming", "rooms"),)),
+    Sample("fit-thread-vilakku-2.jpg", "ritual_item", (), ("upanayanam",), (_scene("upanayanam", "detail"),)),
     Sample("fit-babyshower-couple-wide.jpg", "couple", ("expectant_mother", "partner"), ("baby_shower",), (_scene("baby_shower", "couple"),)),
     Sample("fit-babyshower-friends-wide.jpg", "group", ("expectant_mother", "friend_of_mother"), ("baby_shower",), (_scene("baby_shower", "friends"),)),
     Sample("fit-valaikappu-couple-wide.jpg", "couple", ("expectant_mother", "partner"), ("valaikappu",), (_scene("valaikappu", "partner"),)),
@@ -943,153 +947,12 @@ def _search(event: str, rects, photos: list[dict], seed: int, banned: set[tuple[
 
 @lru_cache(maxsize=None)
 def assign_cell(event: str, look: str, width: int, height: int) -> tuple[tuple[dict, ...], ...]:
-    """One photograph list per template index (1..50) for this page."""
-    from app.template_library.spread_layouts import layout_rect, _layout_code
+    """One photograph list per template index. One chapter per spread."""
+    from app.template_library.album_fill import fill_cell
 
-    photos = [
-        photo
-        for photo in _pool()
-        if event in photo["events"] and _look_allows(photo["id"], look) and _scene_ok(photo, event)
-    ]
-    categories = _categories(event)
-    banned: set[tuple[str, ...]] = set()
-    banned_shapes: set[tuple[tuple[str, str], ...]] = set()
-    layouts = [layout_rect(width, height, _layout_code(event, look, index)) for index in range(1, 51)]
-    # Template 1 is filled first so the ceremony picture is not spent on a later page.
-    order = list(range(50))
-    chosen_rows: list[tuple[dict, ...] | None] = [None] * 50
-    required = _must_include(event)
-    for index in order:
-        rects = layouts[index]
-        sheet_shapes = layout_shapes(width, height, _layout_code(event, look, index + 1))
-        neigh = _neighbors(rects)
-        can_require = False
-        if required:
-            can_require = any(
-                photo["spec"].category == required and _fits(photo, rect)
-                for photo in photos
-                for rect in rects
-            )
-        placed = None
-        copies = {}
-        usable = []
-        for category in categories:
-            fitting = [
-                photo
-                for photo in photos
-                if photo["spec"].category == category and any(_fit_shape(photo, rect, index) for rect in rects)
-            ]
-            if not fitting:
-                continue
-            copies[category] = len(fitting)
-            usable.append(category)
-        look_i = LOOKS.index(look) if look in LOOKS else 0
-        if usable and look_i:
-            usable = usable[look_i:] + usable[:look_i]
-        from app.template_library.stories import spread_chapters
+    return fill_cell(event, look, width, height)
 
-        story_map = {
-            "building": ("building", "detail"),
-            "decor": ("detail", "building", "ritual_item"),
-            "ritual_item": ("ritual_item", "detail"),
-            "person": ("bride", "groom", "solo", "mother", "honoree", "leader", "baby", "priest"),
-            "couple": ("couple", "pair"),
-            "group": ("family", "group"),
-            "ritual": ("ritual",),
-        }
-        ordered_cats: list[str] = []
-        for chapter in spread_chapters(event, index + 1, max(6, len(rects))):
-            for category in story_map.get(chapter.content_type, ()):
-                if category in usable and category not in ordered_cats:
-                    ordered_cats.append(category)
-        for category in usable:
-            if category not in ordered_cats:
-                ordered_cats.append(category)
-        usable = ordered_cats
-        per_slot = []
-        for slot, rect in enumerate(rects):
-            fold = fold_ratio_of(rect, width) if width > height else None
-            holes = cutouts_for(rects, slot)
-            per_slot.append(
-                [
-                    category
-                    for category in usable
-                    if any(
-                        photo["spec"].category == category
-                        and _fit_shape(photo, rect, slot, fold, holes) is not None
-                        for photo in photos
-                    )
-                ]
-            )
-        sequences = list(_iter_sequences(usable, len(rects), neigh, copies, per_slot))
-        people = {
-            "bride", "groom", "solo", "mother", "honoree", "leader", "baby", "priest",
-            "couple", "family", "group", "pair", "guest",
-        }
-        # A spread of only still lifes reads as unfinished. Prefer a sequence that
-        # includes a person when one fits, and keep the story order inside that.
-        sequences.sort(
-            key=lambda seq: (
-                0 if any(category in people for category in seq) else 1,
-                len(seq) - len(set(seq)),
-            )
-        )
-        salts = (
-            index + look_i * 23,
-            index + 19 + look_i * 23,
-            index + 47,
-            index + 91,
-            index + 130,
-            index + 177,
-        )
-        for salt_i, salt in enumerate(salts):
-            for seq in sequences:
-                # Wedding keeps every sequence distinct. Other events may repeat
-                # one on the last pass, because a small photograph pool cannot
-                # make fifty different orders.
-                if seq in banned and not (event != "wedding" and salt_i == len(salts) - 1):
-                    continue
-                # First pass keeps the required ceremony picture. Later passes
-                # may omit it so fifty templates do not repeat one sequence.
-                if can_require and required not in seq and salt_i == 0:
-                    continue
-                placed_list = _place_sequence(
-                    seq, rects, photos, neigh, salt=salt, page_w=width if width > height else 0, shapes=sheet_shapes
-                )
-                if placed_list is None or not _mix_ok(placed_list, look):
-                    continue
-                signature = tuple(
-                    (item["spec"].category, item["shape"], item["id"]) for item in placed_list
-                )
-                if signature in banned_shapes and not (event != "wedding" and salt_i == len(salts) - 1):
-                    continue
-                placed = placed_list
-                banned.add(seq)
-                banned_shapes.add(signature)
-                break
-            if placed is not None:
-                break
-        if placed is None:
-            for seq in sequences:
-                if seq in banned:
-                    continue
-                if not _seq_can_fit(seq, rects, photos, width if width > height else 0):
-                    continue
-                placed_list = _place_backtrack(
-                    seq, rects, photos, page_w=width if width > height else 0, look=look, shapes=sheet_shapes
-                )
-                if placed_list is None or not _mix_ok(placed_list, look):
-                    continue
-                placed = placed_list
-                banned.add(seq)
-                break
-        if placed is None:
-            raise RuntimeError(
-                f"No face-safe varied cast for {event} {look} {width}x{height} #{index + 1} "
-                f"slots={len(rects)}"
-            )
-        chosen_rows[index] = tuple(placed)
-    return tuple(chosen_rows)  # type: ignore[return-value]
+
 
 
 def _mix_ok(placed: list[dict], look: str) -> bool:

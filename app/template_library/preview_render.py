@@ -281,26 +281,6 @@ def render_filled_preview(template: SpreadTemplate, *, longest: int = 1400) -> b
     for placed in plan_spread(template):
         slot = placed["slot"]
         if placed.get("needs_photo"):
-            x = int(slot.x * scale)
-            y = int(slot.y * scale)
-            w = max(1, int(slot.w * scale))
-            h = max(1, int(slot.h * scale))
-            draw.rectangle((x, y, x + w - 1, y + h - 1), outline=_GOLD, width=1)
-            subjects = " + ".join(slot.metadata.get("needs_photo") or [])
-            try:
-                from PIL import ImageFont
-
-                note_font = ImageFont.truetype(_SERIF, max(11, int(min(w, h) * 0.07)))
-            except OSError:
-                note_font = ImageFont.load_default()
-            for index, line in enumerate(("NEEDS PHOTO", subjects)):
-                text_w = sum(note_font.getlength(ch) for ch in line)
-                draw.text(
-                    (x + max(4, (w - text_w) / 2), y + h / 2 + (index - 0.6) * note_font.size),
-                    line,
-                    font=note_font,
-                    fill=_INK,
-                )
             continue
         photo = placed["photo"]["image"]
         crop = placed["crop"]
