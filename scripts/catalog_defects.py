@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 
 from app.template_library.catalog_photos import assign_album, rejected_assets
 from app.template_library.head_gate import slot_is_narrow
-from app.template_library.premium_catalog import build_catalog_spread
+from app.template_library.premium_catalog import legacy_catalog_spread as build_catalog_spread
 from app.template_library.print_spec import CONFIRMED_EVENTS, LOOKS, ORIENTATIONS, SIZE_ORDER
 
 OUT = ROOT / "fixtures" / "spread_library" / "reports" / "catalog-defects.tsv"

@@ -167,6 +167,14 @@ def geometry_signature(spread: "CatalogSpread") -> tuple:
 
 
 def build_catalog_spread(event: str, look: str, orientation: str, size: str, index: int) -> CatalogSpread:
+    """One template of the library: chapter-correct, rhythm-paced, head-safe when filled."""
+    from app.template_library.album_engine import design_spread
+
+    return design_spread(event, look, orientation, size, index)
+
+
+def legacy_catalog_spread(event: str, look: str, orientation: str, size: str, index: int) -> CatalogSpread:
+    """The first catalog drawing (one photo per spread). Kept only so audits can compare."""
     if not 1 <= index <= TEMPLATES_PER_CELL:
         raise ValueError(f"index must be 1..{TEMPLATES_PER_CELL}")
     width, height = canvas_pixels(size, orientation)
@@ -245,7 +253,6 @@ def gate_catalog() -> dict:
         "near_empty_spread": 0,
         "distinct_photos": 0,
     }
-    from app.template_library.catalog_photos import assign_album
     from app.template_library.head_gate import slot_is_narrow
 
     by_cell_sigs: dict[tuple, list] = {}
@@ -282,24 +289,35 @@ def gate_catalog() -> dict:
             if slot.shot_type in {"venue", "details_props", "kolam_vilakku"} and not slot.subject_tags and slot.requirement == "required":
                 checks["object_slot_missing_subject_tags"] += 1
         checks["print_ready"] += spread.print_ready
-    for spreads in cell_spreads.values():
+    from app.template_library.album_engine import fill_cell, registry, subset_allowed
+    from app.template_library.head_region import Head, crop_problems
+
+    rows = {row["file"]: row for row in registry()}
+    checks["manual_review_spreads"] = 0
+    for key in cell_spreads:
+        cell = fill_cell(*key)
         seen_album: set[str] = set()
-        for placed in assign_album(spreads):
-            if all(photo is None for photo in placed):
+        for page in cell.pages:
+            if page.review:
+                checks["manual_review_spreads"] += 1
+            if all(photo is None for photo in page.placed):
                 checks["near_empty_spread"] += 1
             seen_files: set[str] = set()
-            for photo in placed:
+            for slot, photo in zip(page.spread.slots, page.placed):
                 if photo is None:
                     checks["slots_unfilled"] += 1
                     continue
                 checks["slots_filled"] += 1
-                if photo["file"] in seen_files:
+                if photo.file in seen_files:
                     checks["reuse_inside_spread"] += 1
-                if photo["file"] in seen_album:
+                if photo.file in seen_album:
                     checks["reuse_across_album"] += 1
-                seen_files.add(photo["file"])
-                seen_album.add(photo["file"])
-                files_used.add(photo["file"])
+                heads = [Head.from_list(h) for h in rows[photo.file]["heads"]]
+                if crop_problems(photo.crop, heads, subset_allowed(slot, page.spread)):
+                    checks["head_cut_placed"] += 1
+                seen_files.add(photo.file)
+                seen_album.add(photo.file)
+                files_used.add(photo.file)
     checks["cells"] = cells
     checks["fold_hero_missing"] = sum(1 for present in heroes.values() if not present)
     for sigs in by_cell_sigs.values():
@@ -331,20 +349,22 @@ def gate_catalog() -> dict:
 
 def cell_gate_rows() -> list[dict]:
     """One row per cell, measured across the whole catalog, not a sample."""
-    from app.template_library.catalog_photos import assign_album
+    from app.template_library.album_engine import fill_cell
 
     rows = []
     for event in CONFIRMED_EVENTS:
         for look in LOOKS:
             for orientation in ORIENTATIONS:
                 for size in SIZE_ORDER:
-                    spreads = [build_catalog_spread(event, look, orientation, size, index) for index in range(1, TEMPLATES_PER_CELL + 1)]
+                    cell = fill_cell(event, look, orientation, size)
+                    spreads = [page.spread for page in cell.pages]
                     signatures = [geometry_signature(spread) for spread in spreads]
                     filled = unfilled = 0
                     fold = False
-                    for spread, placed in zip(spreads, assign_album(spreads)):
+                    for page in cell.pages:
+                        spread = page.spread
                         fold = fold or any(slot.crosses_fold(spread.width, spread.height) for slot in spread.slots)
-                        for photo in placed:
+                        for photo in page.placed:
                             if photo is None:
                                 unfilled += 1
                             else:
@@ -361,6 +381,8 @@ def cell_gate_rows() -> list[dict]:
                             "fold_hero": int(fold),
                             "slots_filled": filled,
                             "slots_unfilled": unfilled,
+                            "filled_spreads": cell.filled,
+                            "manual_review_spreads": sum(1 for page in cell.pages if page.review),
                             "print_ready": 0,
                         }
                     )
