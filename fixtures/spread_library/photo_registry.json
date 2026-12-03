@@ -36335,5 +36335,3399 @@
    "luma": 122.4
   },
   "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-groom-sq-1.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "groom_arrival"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 501,
+  "height": 502,
+  "faces": [
+   [
+    298.6,
+    169.2,
+    26.6,
+    34.7
+   ],
+   [
+    195.9,
+    121.2,
+    33.4,
+    44.0
+   ],
+   [
+    381.0,
+    173.0,
+    23.7,
+    31.7
+   ],
+   [
+    410.4,
+    162.4,
+    30.8,
+    39.8
+   ],
+   [
+    53.2,
+    163.4,
+    28.6,
+    37.3
+   ],
+   [
+    12.5,
+    147.9,
+    23.6,
+    36.1
+   ]
+  ],
+  "heads": [
+   [
+    298.6,
+    169.2,
+    26.6,
+    34.7,
+    155.3,
+    1,
+    1
+   ],
+   [
+    195.9,
+    121.2,
+    33.4,
+    44.0,
+    103.6,
+    1,
+    1
+   ],
+   [
+    381.0,
+    173.0,
+    23.7,
+    31.7,
+    160.3,
+    1,
+    1
+   ],
+   [
+    410.4,
+    162.4,
+    30.8,
+    39.8,
+    146.5,
+    1,
+    1
+   ],
+   [
+    53.2,
+    163.4,
+    28.6,
+    37.3,
+    141.0,
+    0,
+    1
+   ],
+   [
+    12.5,
+    147.9,
+    23.6,
+    36.1,
+    126.3,
+    0,
+    1
+   ]
+  ],
+  "person_box": [
+   48,
+   107,
+   443,
+   394
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   501.0,
+   502.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 407.0,
+   "luma": 159.0
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-groom-sq-2.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "groom_arrival"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 504,
+  "height": 502,
+  "faces": [
+   [
+    206.3,
+    88.2,
+    55.7,
+    73.4
+   ],
+   [
+    386.4,
+    176.3,
+    42.1,
+    71.5
+   ]
+  ],
+  "heads": [
+   [
+    206.3,
+    88.2,
+    55.7,
+    73.4,
+    58.8,
+    1,
+    1
+   ],
+   [
+    386.4,
+    176.3,
+    42.1,
+    71.5,
+    147.8,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   104,
+   61,
+   399,
+   440
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   504.0,
+   502.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 364.2,
+   "luma": 104.3
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-groom-sq-3.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "groom_arrival"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 501,
+  "height": 503,
+  "faces": [
+   [
+    196.1,
+    33.6,
+    53.6,
+    67.5
+   ]
+  ],
+  "heads": [
+   [
+    196.1,
+    33.6,
+    53.6,
+    67.5,
+    6.6,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   105,
+   10,
+   214,
+   492
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   501.0,
+   503.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 292.3,
+   "luma": 138.0
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-groom-sq-4.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "groom_arrival"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 504,
+  "height": 503,
+  "faces": [
+   [
+    233.6,
+    90.2,
+    57.4,
+    68.1
+   ],
+   [
+    382.3,
+    133.5,
+    47.3,
+    68.4
+   ],
+   [
+    50.5,
+    92.8,
+    53.8,
+    77.1
+   ]
+  ],
+  "heads": [
+   [
+    233.6,
+    90.2,
+    57.4,
+    68.1,
+    45.0,
+    1,
+    1
+   ],
+   [
+    382.3,
+    133.5,
+    47.3,
+    68.4,
+    106.1,
+    1,
+    1
+   ],
+   [
+    50.5,
+    92.8,
+    53.8,
+    77.1,
+    58.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   0,
+   45,
+   503,
+   457
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   504.0,
+   503.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 365.6,
+   "luma": 143.1
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-portraits-wide-1.jpg",
+  "category": "bride",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits",
+    "bride_arrival"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 626,
+  "height": 347,
+  "faces": [
+   [
+    185.5,
+    34.7,
+    38.8,
+    52.6
+   ]
+  ],
+  "heads": [
+   [
+    185.5,
+    34.7,
+    38.8,
+    52.6,
+    13.7,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   132,
+   19,
+   231,
+   327
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   626.0,
+   347.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 733.2,
+   "luma": 83.0
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-portraits-wide-2.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits",
+    "groom_arrival"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 626,
+  "height": 347,
+  "faces": [
+   [
+    364.0,
+    22.3,
+    47.3,
+    59.7
+   ]
+  ],
+  "heads": [
+   [
+    364.0,
+    22.3,
+    47.3,
+    59.7,
+    -1.5,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   301,
+   2,
+   176,
+   344
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   626.0,
+   347.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 349.7,
+   "luma": 126.5
+  },
+  "problems": [
+   "source_cuts_head"
+  ]
+ },
+ {
+  "file": "v2-wedding-wt-portraits-wide-3.jpg",
+  "category": "bride",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 626,
+  "height": 347,
+  "faces": [
+   [
+    196.6,
+    25.1,
+    69.2,
+    91.0
+   ]
+  ],
+  "heads": [
+   [
+    196.6,
+    25.1,
+    69.2,
+    91.0,
+    -11.3,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   104,
+   0,
+   223,
+   346
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   626.0,
+   347.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 538.2,
+   "luma": 138.1
+  },
+  "problems": [
+   "source_cuts_head"
+  ]
+ },
+ {
+  "file": "v2-wedding-wt-portraits-wide-4.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits",
+    "muhurtham"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 626,
+  "height": 347,
+  "faces": [
+   [
+    352.4,
+    15.8,
+    39.9,
+    48.2
+   ],
+   [
+    197.7,
+    31.9,
+    36.1,
+    44.6
+   ]
+  ],
+  "heads": [
+   [
+    352.4,
+    15.8,
+    39.9,
+    48.2,
+    -3.5,
+    1,
+    1
+   ],
+   [
+    197.7,
+    31.9,
+    36.1,
+    44.6,
+    14.1,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   149,
+   1,
+   295,
+   345
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   626.0,
+   347.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 400.6,
+   "luma": 129.8
+  },
+  "problems": [
+   "source_cuts_head"
+  ]
+ },
+ {
+  "file": "v2-wedding-wt-kanya-grid-1.jpg",
+  "category": "ritual",
+  "roles": [
+   "bride",
+   "father"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "kanya_vara"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 568,
+  "height": 423,
+  "faces": [
+   [
+    166.7,
+    46.0,
+    65.9,
+    84.8
+   ],
+   [
+    273.3,
+    41.7,
+    60.4,
+    72.0
+   ]
+  ],
+  "heads": [
+   [
+    166.7,
+    46.0,
+    65.9,
+    84.8,
+    3.0,
+    1,
+    1
+   ],
+   [
+    273.3,
+    41.7,
+    60.4,
+    72.0,
+    3.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   64,
+   3,
+   370,
+   419
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   568.0,
+   423.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 483.7,
+   "luma": 124.1
+  },
+  "problems": [
+   "source_cuts_head"
+  ]
+ },
+ {
+  "file": "v2-wedding-wt-kanya-grid-2.jpg",
+  "category": "ritual",
+  "roles": [
+   "bride",
+   "father"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "kanya_vara"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 568,
+  "height": 423,
+  "faces": [
+   [
+    374.0,
+    58.1,
+    61.4,
+    73.3
+   ],
+   [
+    265.3,
+    75.5,
+    56.9,
+    68.9
+   ],
+   [
+    131.0,
+    62.5,
+    64.2,
+    82.3
+   ]
+  ],
+  "heads": [
+   [
+    374.0,
+    58.1,
+    61.4,
+    73.3,
+    2.0,
+    1,
+    1
+   ],
+   [
+    265.3,
+    75.5,
+    56.9,
+    68.9,
+    34.0,
+    1,
+    1
+   ],
+   [
+    131.0,
+    62.5,
+    64.2,
+    82.3,
+    11.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   0,
+   2,
+   567,
+   420
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   568.0,
+   423.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 561.1,
+   "luma": 140.0
+  },
+  "problems": [
+   "source_cuts_head"
+  ]
+ },
+ {
+  "file": "v2-wedding-wt-kanya-grid-3.jpg",
+  "category": "ritual",
+  "roles": [
+   "bride",
+   "father"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "kanya_vara"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 568,
+  "height": 428,
+  "faces": [
+   [
+    127.1,
+    61.5,
+    56.8,
+    75.0
+   ],
+   [
+    403.2,
+    41.1,
+    62.0,
+    81.4
+   ]
+  ],
+  "heads": [
+   [
+    127.1,
+    61.5,
+    56.8,
+    75.0,
+    20.0,
+    1,
+    1
+   ],
+   [
+    403.2,
+    41.1,
+    62.0,
+    81.4,
+    5.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   0,
+   5,
+   567,
+   422
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   568.0,
+   428.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 600.8,
+   "luma": 114.1
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-kanya-grid-4.jpg",
+  "category": "ritual",
+  "roles": [
+   "bride",
+   "father"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "kanya_vara"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 568,
+  "height": 428,
+  "faces": [
+   [
+    99.9,
+    112.3,
+    58.9,
+    75.4
+   ],
+   [
+    294.8,
+    42.0,
+    57.5,
+    76.0
+   ],
+   [
+    394.5,
+    126.0,
+    51.1,
+    63.7
+   ]
+  ],
+  "heads": [
+   [
+    99.9,
+    112.3,
+    58.9,
+    75.4,
+    60.0,
+    1,
+    1
+   ],
+   [
+    294.8,
+    42.0,
+    57.5,
+    76.0,
+    3.0,
+    1,
+    1
+   ],
+   [
+    394.5,
+    126.0,
+    51.1,
+    63.7,
+    84.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   0,
+   3,
+   567,
+   424
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   568.0,
+   428.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 544.1,
+   "luma": 142.6
+  },
+  "problems": [
+   "source_cuts_head"
+  ]
+ },
+ {
+  "file": "v2-wedding-wt-kalasam-hero-1.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "kalasam",
+    "vilakku"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1266,
+  "height": 712,
+  "faces": [],
+  "heads": [],
+  "person_box": [
+   121,
+   193,
+   1022,
+   308
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1266.0,
+   712.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 1821.2,
+   "luma": 92.1
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-candids-grid-1.jpg",
+  "category": "group",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "candids"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 567,
+  "height": 423,
+  "faces": [
+   [
+    269.9,
+    76.5,
+    58.4,
+    71.6
+   ],
+   [
+    104.7,
+    81.9,
+    51.2,
+    73.9
+   ],
+   [
+    408.2,
+    81.2,
+    53.1,
+    71.3
+   ],
+   [
+    216.2,
+    53.6,
+    25.6,
+    32.8
+   ]
+  ],
+  "heads": [
+   [
+    269.9,
+    76.5,
+    58.4,
+    71.6,
+    47.9,
+    1,
+    1
+   ],
+   [
+    104.7,
+    81.9,
+    51.2,
+    73.9,
+    52.3,
+    1,
+    1
+   ],
+   [
+    408.2,
+    81.2,
+    53.1,
+    71.3,
+    52.6,
+    1,
+    1
+   ],
+   [
+    216.2,
+    53.6,
+    25.6,
+    32.8,
+    34.0,
+    0,
+    0
+   ]
+  ],
+  "person_box": [
+   0,
+   48,
+   566,
+   374
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   567.0,
+   423.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 652.4,
+   "luma": 83.0
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-candids-grid-2.jpg",
+  "category": "group",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "candids"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 568,
+  "height": 423,
+  "faces": [
+   [
+    324.9,
+    112.5,
+    36.0,
+    45.0
+   ],
+   [
+    101.0,
+    119.4,
+    40.7,
+    50.8
+   ],
+   [
+    276.6,
+    148.7,
+    33.4,
+    41.0
+   ],
+   [
+    450.8,
+    106.6,
+    40.8,
+    48.1
+   ],
+   [
+    220.3,
+    131.7,
+    35.5,
+    44.0
+   ],
+   [
+    378.1,
+    148.7,
+    36.1,
+    41.3
+   ]
+  ],
+  "heads": [
+   [
+    324.9,
+    112.5,
+    36.0,
+    45.0,
+    94.5,
+    1,
+    1
+   ],
+   [
+    101.0,
+    119.4,
+    40.7,
+    50.8,
+    99.1,
+    1,
+    1
+   ],
+   [
+    276.6,
+    148.7,
+    33.4,
+    41.0,
+    132.3,
+    1,
+    1
+   ],
+   [
+    450.8,
+    106.6,
+    40.8,
+    48.1,
+    87.4,
+    1,
+    1
+   ],
+   [
+    220.3,
+    131.7,
+    35.5,
+    44.0,
+    114.0,
+    1,
+    1
+   ],
+   [
+    378.1,
+    148.7,
+    36.1,
+    41.3,
+    132.2,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   17,
+   90,
+   550,
+   332
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   568.0,
+   423.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 970.8,
+   "luma": 123.0
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-candids-grid-3.jpg",
+  "category": "group",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "candids"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 567,
+  "height": 428,
+  "faces": [
+   [
+    423.7,
+    56.8,
+    58.3,
+    78.6
+   ],
+   [
+    248.2,
+    72.5,
+    57.9,
+    73.9
+   ],
+   [
+    78.7,
+    75.0,
+    59.1,
+    82.3
+   ]
+  ],
+  "heads": [
+   [
+    423.7,
+    56.8,
+    58.3,
+    78.6,
+    25.4,
+    1,
+    1
+   ],
+   [
+    248.2,
+    72.5,
+    57.9,
+    73.9,
+    42.9,
+    1,
+    1
+   ],
+   [
+    78.7,
+    75.0,
+    59.1,
+    82.3,
+    42.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   0,
+   40,
+   566,
+   387
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   567.0,
+   428.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 557.2,
+   "luma": 117.5
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-candids-grid-4.jpg",
+  "category": "group",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "candids"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 568,
+  "height": 428,
+  "faces": [
+   [
+    332.0,
+    98.8,
+    48.9,
+    57.1
+   ],
+   [
+    96.3,
+    99.6,
+    46.8,
+    62.6
+   ],
+   [
+    213.3,
+    78.2,
+    49.9,
+    61.4
+   ],
+   [
+    426.5,
+    99.2,
+    46.7,
+    62.9
+   ]
+  ],
+  "heads": [
+   [
+    332.0,
+    98.8,
+    48.9,
+    57.1,
+    55.0,
+    1,
+    1
+   ],
+   [
+    96.3,
+    99.6,
+    46.8,
+    62.6,
+    64.0,
+    1,
+    1
+   ],
+   [
+    213.3,
+    78.2,
+    49.9,
+    61.4,
+    40.0,
+    1,
+    1
+   ],
+   [
+    426.5,
+    99.2,
+    46.7,
+    62.9,
+    64.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   0,
+   40,
+   567,
+   380
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   568.0,
+   428.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 908.5,
+   "luma": 96.2
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-kalasam-hero2-1.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "kalasam",
+    "vilakku"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1266,
+  "height": 712,
+  "faces": [],
+  "heads": [],
+  "person_box": [
+   661,
+   50,
+   531,
+   527
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1266.0,
+   712.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 1587.6,
+   "luma": 58.7
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-kanya-3-1.jpg",
+  "category": "ritual",
+  "roles": [
+   "bride",
+   "father"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "kanya_vara"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1266,
+  "height": 712,
+  "faces": [
+   [
+    386.3,
+    200.8,
+    71.7,
+    97.6
+   ],
+   [
+    616.0,
+    216.1,
+    65.9,
+    90.5
+   ],
+   [
+    949.7,
+    182.2,
+    74.4,
+    105.7
+   ],
+   [
+    209.5,
+    190.6,
+    80.5,
+    112.0
+   ]
+  ],
+  "heads": [
+   [
+    386.3,
+    200.8,
+    71.7,
+    97.6,
+    161.8,
+    1,
+    1
+   ],
+   [
+    616.0,
+    216.1,
+    65.9,
+    90.5,
+    177.0,
+    1,
+    1
+   ],
+   [
+    949.7,
+    182.2,
+    74.4,
+    105.7,
+    135.0,
+    1,
+    1
+   ],
+   [
+    209.5,
+    190.6,
+    80.5,
+    112.0,
+    145.8,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   0,
+   134,
+   1193,
+   555
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1266.0,
+   712.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 3210.2,
+   "luma": 152.2
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-bride-wide-1.jpg",
+  "category": "bride",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits",
+    "bride_arrival"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1266,
+  "height": 712,
+  "faces": [
+   [
+    348.0,
+    112.5,
+    121.6,
+    160.9
+   ]
+  ],
+  "heads": [
+   [
+    348.0,
+    112.5,
+    121.6,
+    160.9,
+    48.2,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   137,
+   65,
+   468,
+   646
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1266.0,
+   712.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 1337.9,
+   "luma": 122.6
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-groom-wide-1.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits",
+    "groom_arrival"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1266,
+  "height": 712,
+  "faces": [
+   [
+    794.8,
+    90.3,
+    126.6,
+    154.5
+   ]
+  ],
+  "heads": [
+   [
+    794.8,
+    90.3,
+    126.6,
+    154.5,
+    28.5,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   645,
+   40,
+   472,
+   671
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1266.0,
+   712.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 853.2,
+   "luma": 66.2
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-couple-wide-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits",
+    "muhurtham"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1266,
+  "height": 712,
+  "faces": [
+   [
+    218.0,
+    224.9,
+    113.1,
+    143.7
+   ],
+   [
+    457.0,
+    165.5,
+    112.8,
+    150.5
+   ]
+  ],
+  "heads": [
+   [
+    218.0,
+    224.9,
+    113.1,
+    143.7,
+    167.4,
+    1,
+    1
+   ],
+   [
+    457.0,
+    165.5,
+    112.8,
+    150.5,
+    105.3,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   63,
+   118,
+   715,
+   593
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1266.0,
+   712.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 2002.2,
+   "luma": 105.1
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-kanya-hero3-1.jpg",
+  "category": "ritual",
+  "roles": [
+   "bride",
+   "father"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "kanya_vara"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1266,
+  "height": 712,
+  "faces": [
+   [
+    104.5,
+    159.4,
+    45.8,
+    70.5
+   ],
+   [
+    286.2,
+    190.5,
+    42.8,
+    62.7
+   ]
+  ],
+  "heads": [
+   [
+    104.5,
+    159.4,
+    45.8,
+    70.5,
+    124.0,
+    1,
+    1
+   ],
+   [
+    286.2,
+    190.5,
+    42.8,
+    62.7,
+    150.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   0,
+   121,
+   1240,
+   395
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1266.0,
+   712.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 2056.4,
+   "luma": 157.9
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wt-bride-arrival-wide-1.jpg",
+  "category": "bride",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "bride_arrival"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 1266,
+  "height": 712,
+  "faces": [
+   [
+    604.7,
+    224.4,
+    48.1,
+    62.1
+   ],
+   [
+    411.8,
+    166.7,
+    52.8,
+    65.7
+   ],
+   [
+    267.3,
+    205.6,
+    52.7,
+    66.6
+   ]
+  ],
+  "heads": [
+   [
+    604.7,
+    224.4,
+    48.1,
+    62.1,
+    199.5,
+    1,
+    1
+   ],
+   [
+    411.8,
+    166.7,
+    52.8,
+    65.7,
+    140.5,
+    1,
+    1
+   ],
+   [
+    267.3,
+    205.6,
+    52.7,
+    66.6,
+    178.9,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   185,
+   146,
+   564,
+   565
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   1266.0,
+   712.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 2985.8,
+   "luma": 111.7
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-venue-sq-1.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "venue"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 498,
+  "height": 495,
+  "faces": [],
+  "heads": [],
+  "person_box": [
+   325,
+   154,
+   3,
+   4
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   498.0,
+   495.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 900.2,
+   "luma": 96.3
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-venue-sq-2.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "venue",
+    "welcome"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 497,
+  "height": 495,
+  "faces": [],
+  "heads": [],
+  "person_box": [
+   0,
+   240,
+   1,
+   5
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   497.0,
+   495.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 814.6,
+   "luma": 105.2
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-venue-sq-3.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "venue"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 498,
+  "height": 497,
+  "faces": [],
+  "heads": [],
+  "person_box": [
+   54,
+   377,
+   5,
+   6
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   498.0,
+   497.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 544.7,
+   "luma": 104.4
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-venue-sq-4.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "mandap",
+    "venue"
+   ]
+  },
+  "looks": [
+   "candid",
+   "traditional"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 497,
+  "height": 497,
+  "faces": [],
+  "heads": [],
+  "person_box": [
+   191,
+   148,
+   101,
+   22
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   497.0,
+   497.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 736.3,
+   "luma": 90.9
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-bride-v-1.jpg",
+  "category": "bride",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "bride_arrival",
+    "portraits"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 420,
+  "height": 566,
+  "faces": [
+   [
+    170.8,
+    109.6,
+    67.3,
+    86.8
+   ]
+  ],
+  "heads": [
+   [
+    170.8,
+    109.6,
+    67.3,
+    86.8,
+    74.9,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   48,
+   92,
+   293,
+   473
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   420.0,
+   566.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 249.6,
+   "luma": 75.2
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-bride-v-2.jpg",
+  "category": "bride",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits",
+    "bride_arrival"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 420,
+  "height": 566,
+  "faces": [
+   [
+    181.7,
+    108.7,
+    72.9,
+    97.5
+   ]
+  ],
+  "heads": [
+   [
+    181.7,
+    108.7,
+    72.9,
+    97.5,
+    69.7,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   113,
+   76,
+   238,
+   489
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   420.0,
+   566.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 181.5,
+   "luma": 70.9
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-bride-v-3.jpg",
+  "category": "bride",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "portraits"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 420,
+  "height": 563,
+  "faces": [
+   [
+    167.9,
+    110.4,
+    94.2,
+    126.7
+   ]
+  ],
+  "heads": [
+   [
+    167.9,
+    110.4,
+    94.2,
+    126.7,
+    51.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   18,
+   51,
+   401,
+   511
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   420.0,
+   563.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 209.5,
+   "luma": 95.4
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-bride-v-4.jpg",
+  "category": "bride",
+  "roles": [
+   "bride"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "bride_arrival",
+    "candids"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 420,
+  "height": 563,
+  "faces": [
+   [
+    84.3,
+    138.9,
+    85.0,
+    120.0
+   ],
+   [
+    256.7,
+    158.2,
+    68.3,
+    126.5
+   ]
+  ],
+  "heads": [
+   [
+    84.3,
+    138.9,
+    85.0,
+    120.0,
+    90.9,
+    1,
+    1
+   ],
+   [
+    256.7,
+    158.2,
+    68.3,
+    126.5,
+    107.6,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   0,
+   108,
+   419,
+   454
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   420.0,
+   563.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 202.1,
+   "luma": 106.6
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-groom-v-1.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "groom_arrival"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 349,
+  "height": 627,
+  "faces": [
+   [
+    166.4,
+    86.1,
+    47.9,
+    61.4
+   ],
+   [
+    1.1,
+    93.8,
+    18.4,
+    55.2
+   ]
+  ],
+  "heads": [
+   [
+    166.4,
+    86.1,
+    47.9,
+    61.4,
+    61.5,
+    1,
+    1
+   ],
+   [
+    1.1,
+    93.8,
+    18.4,
+    55.2,
+    71.7,
+    1,
+    0
+   ]
+  ],
+  "person_box": [
+   0,
+   67,
+   277,
+   551
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   349.0,
+   627.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 88.2,
+   "luma": 146.5
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-groom-v-2.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "groom_arrival"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 348,
+  "height": 627,
+  "faces": [
+   [
+    223.8,
+    140.7,
+    49.3,
+    61.6
+   ]
+  ],
+  "heads": [
+   [
+    223.8,
+    140.7,
+    49.3,
+    61.6,
+    95.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   0,
+   58,
+   330,
+   568
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   348.0,
+   627.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 61.2,
+   "luma": 127.7
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-groom-v-3.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "groom_arrival"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 349,
+  "height": 627,
+  "faces": [
+   [
+    154.0,
+    116.8,
+    46.5,
+    55.8
+   ]
+  ],
+  "heads": [
+   [
+    154.0,
+    116.8,
+    46.5,
+    55.8,
+    73.0,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   48,
+   73,
+   225,
+   553
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   349.0,
+   627.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 162.1,
+   "luma": 109.5
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-groom-v-4.jpg",
+  "category": "groom",
+  "roles": [
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "groom_arrival"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 347,
+  "height": 627,
+  "faces": [
+   [
+    153.5,
+    69.6,
+    43.7,
+    58.1
+   ]
+  ],
+  "heads": [
+   [
+    153.5,
+    69.6,
+    43.7,
+    58.1,
+    46.4,
+    1,
+    1
+   ]
+  ],
+  "person_box": [
+   0,
+   51,
+   314,
+   575
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   347.0,
+   627.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 187.2,
+   "luma": 156.6
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-rituals-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 561,
+  "height": 421,
+  "faces": [
+   [
+    192.1,
+    104.0,
+    82.6,
+    106.3
+   ],
+   [
+    -1.2,
+    112.5,
+    24.3,
+    54.1
+   ],
+   [
+    13.7,
+    70.1,
+    37.2,
+    42.3
+   ],
+   [
+    52.3,
+    99.7,
+    35.7,
+    44.4
+   ],
+   [
+    97.8,
+    131.9,
+    34.5,
+    52.0
+   ]
+  ],
+  "heads": [
+   [
+    192.1,
+    104.0,
+    82.6,
+    106.3,
+    61.5,
+    1,
+    1
+   ],
+   [
+    -1.2,
+    112.5,
+    24.3,
+    54.1,
+    80.1,
+    0,
+    0
+   ],
+   [
+    13.7,
+    70.1,
+    37.2,
+    42.3,
+    44.8,
+    0,
+    0
+   ],
+   [
+    52.3,
+    99.7,
+    35.7,
+    44.4,
+    73.0,
+    0,
+    0
+   ],
+   [
+    97.8,
+    131.9,
+    34.5,
+    52.0,
+    111.1,
+    1,
+    0
+   ]
+  ],
+  "person_box": [
+   70,
+   0,
+   490,
+   420
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   561.0,
+   421.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 785.0,
+   "luma": 107.4
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-rituals-2.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "saptapadi"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 562,
+  "height": 421,
+  "faces": [
+   [
+    269.6,
+    30.9,
+    40.1,
+    53.9
+   ],
+   [
+    146.2,
+    63.8,
+    37.9,
+    47.2
+   ],
+   [
+    22.5,
+    191.1,
+    21.1,
+    27.6
+   ],
+   [
+    498.5,
+    174.8,
+    22.0,
+    28.0
+   ],
+   [
+    431.1,
+    194.1,
+    19.5,
+    23.9
+   ],
+   [
+    410.8,
+    187.4,
+    17.6,
+    21.5
+   ]
+  ],
+  "heads": [
+   [
+    269.6,
+    30.9,
+    40.1,
+    53.9,
+    8.0,
+    1,
+    1
+   ],
+   [
+    146.2,
+    63.8,
+    37.9,
+    47.2,
+    37.0,
+    1,
+    1
+   ],
+   [
+    22.5,
+    191.1,
+    21.1,
+    27.6,
+    174.5,
+    0,
+    0
+   ],
+   [
+    498.5,
+    174.8,
+    22.0,
+    28.0,
+    158.0,
+    0,
+    0
+   ],
+   [
+    431.1,
+    194.1,
+    19.5,
+    23.9,
+    179.8,
+    0,
+    0
+   ],
+   [
+    410.8,
+    187.4,
+    17.6,
+    21.5,
+    174.5,
+    0,
+    0
+   ]
+  ],
+  "person_box": [
+   78,
+   8,
+   299,
+   412
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   562.0,
+   421.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 496.0,
+   "luma": 99.4
+  },
+  "problems": []
+ },
+ {
+  "file": "v2-wedding-wc-rituals-3.jpg",
+  "category": "ritual",
+  "roles": [
+   "groom",
+   "priest"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "first_rituals"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 561,
+  "height": 418,
+  "faces": [
+   [
+    405.0,
+    43.1,
+    61.7,
+    77.0
+   ],
+   [
+    0.1,
+    125.1,
+    23.7,
+    33.2
+   ],
+   [
+    59.2,
+    120.9,
+    25.0,
+    32.7
+   ],
+   [
+    213.7,
+    62.1,
+    62.9,
+    65.2
+   ],
+   [
+    333.3,
+    114.7,
+    27.6,
+    35.6
+   ],
+   [
+    288.2,
+    124.9,
+    25.6,
+    32.4
+   ]
+  ],
+  "heads": [
+   [
+    405.0,
+    43.1,
+    61.7,
+    77.0,
+    5.0,
+    1,
+    1
+   ],
+   [
+    0.1,
+    125.1,
+    23.7,
+    33.2,
+    105.2,
+    0,
+    0
+   ],
+   [
+    59.2,
+    120.9,
+    25.0,
+    32.7,
+    101.3,
+    0,
+    0
+   ],
+   [
+    213.7,
+    62.1,
+    62.9,
+    65.2,
+    3.0,
+    1,
+    1
+   ],
+   [
+    333.3,
+    114.7,
+    27.6,
+    35.6,
+    93.4,
+    0,
+    0
+   ],
+   [
+    288.2,
+    124.9,
+    25.6,
+    32.4,
+    105.5,
+    0,
+    0
+   ]
+  ],
+  "person_box": [
+   15,
+   2,
+   545,
+   415
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   561.0,
+   418.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 500.4,
+   "luma": 111.1
+  },
+  "problems": [
+   "source_cuts_head"
+  ]
+ },
+ {
+  "file": "v2-wedding-wc-rituals-4.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "candids",
+    "muhurtham",
+    "sendoff"
+   ]
+  },
+  "looks": [
+   "candid"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true,
+  "hard": false,
+  "origin": "library_v2",
+  "width": 562,
+  "height": 418,
+  "faces": [
+   [
+    439.6,
+    40.8,
+    37.0,
+    51.8
+   ],
+   [
+    406.8,
+    45.5,
+    31.0,
+    40.6
+   ],
+   [
+    159.8,
+    85.3,
+    45.8,
+    59.4
+   ],
+   [
+    483.5,
+    63.4,
+    42.9,
+    58.0
+   ],
+   [
+    11.3,
+    50.4,
+    32.7,
+    44.0
+   ],
+   [
+    306.0,
+    57.9,
+    45.9,
+    57.2
+   ],
+   [
+    6.4,
+    100.6,
+    38.8,
+    51.7
+   ],
+   [
+    73.2,
+    81.4,
+    40.3,
+    49.1
+   ],
+   [
+    101.7,
+    80.3,
+    31.8,
+    41.8
+   ],
+   [
+    91.7,
+    42.4,
+    28.9,
+    36.7
+   ],
+   [
+    197.3,
+    36.8,
+    23.4,
+    28.3
+   ],
+   [
+    23.2,
+    27.3,
+    23.0,
+    28.7
+   ],
+   [
+    534.1,
+    41.0,
+    27.6,
+    38.1
+   ]
+  ],
+  "heads": [
+   [
+    439.6,
+    40.8,
+    37.0,
+    51.8,
+    20.0,
+    1,
+    1
+   ],
+   [
+    406.8,
+    45.5,
+    31.0,
+    40.6,
+    21.1,
+    0,
+    1
+   ],
+   [
+    159.8,
+    85.3,
+    45.8,
+    59.4,
+    61.5,
+    1,
+    1
+   ],
+   [
+    483.5,
+    63.4,
+    42.9,
+    58.0,
+    40.2,
+    1,
+    1
+   ],
+   [
+    11.3,
+    50.4,
+    32.7,
+    44.0,
+    20.0,
+    1,
+    1
+   ],
+   [
+    306.0,
+    57.9,
+    45.9,
+    57.2,
+    29.0,
+    1,
+    1
+   ],
+   [
+    6.4,
+    100.6,
+    38.8,
+    51.7,
+    69.5,
+    0,
+    1
+   ],
+   [
+    73.2,
+    81.4,
+    40.3,
+    49.1,
+    61.8,
+    1,
+    1
+   ],
+   [
+    101.7,
+    80.3,
+    31.8,
+    41.8,
+    63.6,
+    1,
+    1
+   ],
+   [
+    91.7,
+    42.4,
+    28.9,
+    36.7,
+    20.4,
+    0,
+    1
+   ],
+   [
+    197.3,
+    36.8,
+    23.4,
+    28.3,
+    19.8,
+    0,
+    0
+   ],
+   [
+    23.2,
+    27.3,
+    23.0,
+    28.7,
+    15.8,
+    1,
+    0
+   ],
+   [
+    534.1,
+    41.0,
+    27.6,
+    38.1,
+    18.2,
+    0,
+    0
+   ]
+  ],
+  "person_box": [
+   0,
+   18,
+   561,
+   399
+  ],
+  "content_box": [
+   0.0,
+   0.0,
+   562.0,
+   418.0
+  ],
+  "mask_model": "u2net_human_seg",
+  "quality": {
+   "blur": 782.8,
+   "luma": 106.0
+  },
+  "problems": []
  }
 ]
