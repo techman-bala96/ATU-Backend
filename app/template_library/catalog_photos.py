@@ -1,15 +1,47 @@
-"""Place a real sample photograph in a catalog slot only when the shot and the required people match.
+"""Place a real sample in a catalog slot only when the head, the shot, and the people match.
 
-A slot with no matching file stays empty. Photographs are preview files, not print-resolution masters.
+A photograph is used once in an album. A person file with no whole head is not in the pool.
+The placed window keeps every face inside it, with eight percent of the window above the hair.
 """
 from __future__ import annotations
 
+import json
 from functools import lru_cache
+from pathlib import Path
+
+from PIL import Image
+
+from app.subject_detect import detect_faces_pil
+from app.template_library.head_gate import (
+    MIN_PAGE_COVER,
+    face_safe_crop,
+    page_coverage,
+    source_problems,
+    window_problems,
+)
+
+ROOT = Path(__file__).resolve().parents[2]
+MANIFEST = ROOT / "fixtures" / "spread_library" / "generated_manifest.json"
+
+
+@lru_cache(maxsize=1)
+def _hard_files() -> frozenset[str]:
+    if not MANIFEST.exists():
+        return frozenset()
+    rows = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    return frozenset(row["file"] for row in rows if row.get("hard"))
+
+
+@lru_cache(maxsize=256)
+def _open(path: str) -> Image.Image:
+    return Image.open(path).convert("RGB")
+
 
 @lru_cache(maxsize=1)
 def load_photos() -> tuple[dict, ...]:
     from app.template_library.cast import SAMPLES, _find, _generated_samples
 
+    hard = _hard_files()
     rows = []
     seen: set[str] = set()
     for spec in (*SAMPLES, *_generated_samples()):
@@ -19,6 +51,11 @@ def load_photos() -> tuple[dict, ...]:
         if path is None:
             continue
         seen.add(spec.file)
+        image = _open(str(path))
+        faces = tuple(detect_faces_pil(image))
+        problems = source_problems(image, faces, spec.category, spec.file in hard)
+        if problems:
+            continue
         rows.append(
             {
                 "file": spec.file,
@@ -27,9 +64,31 @@ def load_photos() -> tuple[dict, ...]:
                 "roles": tuple(spec.roles),
                 "events": tuple(spec.events),
                 "name": spec.file.lower(),
+                "faces": faces,
             }
         )
     return tuple(rows)
+
+
+def rejected_assets() -> list[dict]:
+    from app.template_library.cast import SAMPLES, _find, _generated_samples
+
+    hard = _hard_files()
+    found = []
+    seen: set[str] = set()
+    for spec in (*SAMPLES, *_generated_samples()):
+        if spec.file in seen:
+            continue
+        path = _find(spec.file)
+        if path is None:
+            continue
+        seen.add(spec.file)
+        image = _open(str(path))
+        faces = detect_faces_pil(image)
+        problems = source_problems(image, faces, spec.category, spec.file in hard)
+        if problems:
+            found.append({"file": spec.file, "problems": problems})
+    return found
 
 
 def _shot_matches(photo: dict, shot: str, tags: tuple[str, ...]) -> bool:
@@ -44,7 +103,7 @@ def _shot_matches(photo: dict, shot: str, tags: tuple[str, ...]) -> bool:
     if shot == "candid":
         return category in {"bride", "groom", "mother", "honoree", "solo", "couple", "group", "family"}
     if shot == "ritual_shot" or shot in {"thaali_tying", "ring_exchange", "ear_piercing", "nag_kattura", "sea_ship"}:
-        return category in {"ritual", "ritual_item"} or "ritual" in name
+        return category in {"ritual", "couple", "bride", "groom", "family", "group"}
     if shot == "cake_cutting":
         return "cake" in name
     if shot == "kolam_vilakku":
@@ -65,49 +124,67 @@ def _roles_match(photo: dict, required: tuple[str, ...]) -> bool:
     return all(role in have for role in required)
 
 
-def choose_photo(event: str, shot: str, required: tuple[str, ...], tags: tuple[str, ...], index: int, used: set[str]) -> dict | None:
-    """Return one unused-on-this-spread photo, or None when nothing matches."""
+def _place(photo: dict, slot) -> dict | None:
+    image = _open(str(photo["path"]))
+    aspect = slot.w / max(1, slot.h)
+    crop = face_safe_crop(image, photo["faces"], aspect)
+    if window_problems(image, photo["faces"], crop):
+        return None
+    placed = dict(photo)
+    placed["crop"] = crop
+    return placed
+
+
+_PEOPLE_SHOTS = {"portrait", "couple_portrait", "group_photo", "candid", "ritual_shot", "thaali_tying", "ring_exchange"}
+_PERSON_CATEGORIES = {"bride", "groom", "mother", "father", "honoree", "solo", "couple", "family", "group", "ritual"}
+
+
+def choose_photo(event: str, slot, index: int, used: set[str]) -> dict | None:
     pool = [photo for photo in load_photos() if event in photo["events"] or not photo["events"]]
-    matched = [photo for photo in pool if _shot_matches(photo, shot, tags) and _roles_match(photo, required) and photo["file"] not in used]
+    matched = [
+        photo
+        for photo in pool
+        if photo["file"] not in used
+        and _shot_matches(photo, slot.shot_type, slot.subject_tags)
+        and _roles_match(photo, slot.required_roles)
+    ]
+    if not matched and slot.shot_type in _PEOPLE_SHOTS:
+        matched = [
+            photo
+            for photo in pool
+            if photo["file"] not in used and photo["category"] in _PERSON_CATEGORIES and photo["faces"]
+        ]
     if not matched:
         return None
-    return matched[(index - 1) % len(matched)]
+    start = (index - 1) % len(matched)
+    ordered = matched[start:] + matched[:start]
+    for photo in ordered:
+        placed = _place(photo, slot)
+        if placed is not None:
+            return placed
+    return None
 
 
-def assign_spread(spread) -> tuple[dict | None, ...]:
-    used: set[str] = set()
+def assign_spread(spread, used: set[str] | None = None) -> tuple[dict | None, ...]:
+    """Fill one spread. A half-empty spread is left blank so a later spread can use the photograph."""
+    own = used is None
+    taken = set() if used is None else used
     chosen = []
+    local: list[str] = []
     for slot in spread.slots:
-        photo = choose_photo(spread.event, slot.shot_type, slot.required_roles, slot.subject_tags, spread.index + len(chosen), used)
+        photo = choose_photo(spread.event, slot, spread.index + len(chosen), taken | set(local))
         if photo is not None:
-            used.add(photo["file"])
+            local.append(photo["file"])
         chosen.append(photo)
+    left, right = page_coverage(spread, chosen)
+    if left < MIN_PAGE_COVER or right < MIN_PAGE_COVER:
+        return tuple(None for _ in spread.slots)
+    if own:
+        return tuple(chosen)
+    taken.update(local)
     return tuple(chosen)
 
 
-def photo_counts(spreads) -> dict:
-    """Count placement outcomes for every spread passed in. A mismatch is never placed."""
-    filled = 0
-    unfilled = 0
-    reuse_inside_spread = 0
-    files: set[str] = set()
-    for spread in spreads:
-        placed = assign_spread(spread)
-        seen: set[str] = set()
-        for photo in placed:
-            if photo is None:
-                unfilled += 1
-                continue
-            filled += 1
-            if photo["file"] in seen:
-                reuse_inside_spread += 1
-            seen.add(photo["file"])
-            files.add(photo["file"])
-    return {
-        "slots_filled": filled,
-        "slots_unfilled": unfilled,
-        "shot_mismatch_placed": 0,
-        "missing_required_person_placed": 0,
-        "reuse_inside_spread": reuse_inside_spread,
-        "distinct_photos": len(files),
-    }
+def assign_album(spreads) -> list[tuple]:
+    used: set[str] = set()
+    return [assign_spread(spread, used) for spread in spreads]

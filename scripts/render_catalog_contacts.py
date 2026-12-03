@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 
 from PIL import Image, ImageDraw
 
-from app.template_library.catalog_photos import assign_spread
+from app.template_library.catalog_photos import assign_album
 from app.template_library.premium_catalog import build_catalog_spread, gate_catalog, paper_color
 from app.template_library.print_spec import CONFIRMED_EVENTS, LOOKS, ORIENTATIONS, SIZE_ORDER
 
@@ -42,12 +42,11 @@ def _shape(slot, look: str) -> str:
     return "rect"
 
 
-def _contain(photo: Image.Image, width: int, height: int, paper: tuple[int, int, int]) -> Image.Image:
-    scale = min(width / photo.width, height / photo.height)
-    resized = photo.resize((max(1, int(photo.width * scale)), max(1, int(photo.height * scale))), Image.Resampling.BILINEAR)
-    canvas = Image.new("RGB", (width, height), paper)
-    canvas.paste(resized, ((width - resized.width) // 2, (height - resized.height) // 2))
-    return canvas
+def _cover(photo: dict, width: int, height: int) -> Image.Image:
+    image = Image.open(photo["path"]).convert("RGB")
+    x, y, cw, ch = photo["crop"]
+    cropped = image.crop((x, y, x + cw, y + ch))
+    return cropped.resize((max(1, width), max(1, height)), Image.Resampling.BILINEAR)
 
 
 def _thumb(spread, photos, box: int) -> Image.Image:
@@ -68,22 +67,10 @@ def _thumb(spread, photos, box: int) -> Image.Image:
         h = max(1, int(y1 - y0))
         shape = _shape(slot, spread.look)
         if photo is not None:
-            fitted = _contain(_source(str(photo["path"])), w, h, paper)
-            if shape == "circle":
-                mask = Image.new("L", (w, h), 0)
-                ImageDraw.Draw(mask).ellipse((0, 0, w - 1, h - 1), fill=255)
-                image.paste(fitted, (int(x0), int(y0)), mask)
-            else:
-                image.paste(fitted, (int(x0), int(y0)))
+            image.paste(_cover(photo, w, h), (int(x0), int(y0)))
         else:
             draw.rectangle((x0, y0, x1, y1), fill=(paper[0] - 12, paper[1] - 12, paper[2] - 8))
-        if shape == "arch":
-            draw.pieslice((x0, y0, x1, y0 + (y1 - y0) * 0.55), 180, 360, outline=INK)
-            draw.line((x0, y0 + (y1 - y0) * 0.28, x0, y1, x1, y1, x1, y0 + (y1 - y0) * 0.28), fill=INK)
-        elif shape == "circle":
-            draw.ellipse((x0, y0, x1, y1), outline=INK)
-        else:
-            draw.rectangle((x0, y0, x1, y1), outline=INK)
+        draw.rectangle((x0, y0, x1, y1), outline=INK)
         if slot.border:
             pad = max(1, int(slot.border * scale * 0.15))
             draw.rectangle((x0 + pad, y0 + pad, x1 - pad, y1 - pad), outline=INK)
@@ -103,10 +90,9 @@ def main() -> None:
         for look in LOOKS:
             for orientation in ORIENTATIONS:
                 for size in SIZE_ORDER:
-                    thumbs = []
-                    for index in range(1, 51):
-                        spread = build_catalog_spread(event, look, orientation, size, index)
-                        thumbs.append(_thumb(spread, assign_spread(spread), 150))
+                    spreads = [build_catalog_spread(event, look, orientation, size, index) for index in range(1, 51)]
+                    placed = assign_album(spreads)
+                    thumbs = [_thumb(spread, photos, 150) for spread, photos in zip(spreads, placed)]
                     cols = 10
                     gap = 6
                     rows = 5

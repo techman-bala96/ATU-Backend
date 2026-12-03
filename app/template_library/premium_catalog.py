@@ -115,15 +115,15 @@ def _clamp_box(x: int, y: int, w: int, h: int, width: int, height: int) -> tuple
 
 
 def _frames(event: str, look: str, index: int, width: int, height: int):
-    """Fifty drawings from ten families. The event and the look move every hole."""
+    """Fifty large-hole drawings. No strip is narrower than a face, and no page is a stamp."""
     event_n = CONFIRMED_EVENTS.index(event)
     look_n = LOOKS.index(look)
     i = index - 1
-    family = i % 10
-    variant = i // 10
-    margin = {"traditional": 90, "candid": 28, "traditional_candid": 58}[look]
+    family = i % 5
+    variant = i // 5
+    margin = {"traditional": 72, "candid": 36, "traditional_candid": 56}[look]
     margin += int(min(width, height) * event_n * 0.004)
-    gap = {"traditional": 32, "candid": 14, "traditional_candid": 22}[look] + variant * 4
+    gap = {"traditional": 28, "candid": 16, "traditional_candid": 22}[look]
     border = (0, 10, 18)[(i + look_n) % 3]
     portrait = height > width
     outer_w, outer_h = (height, width) if portrait else (width, height)
@@ -135,103 +135,20 @@ def _frames(event: str, look: str, index: int, width: int, height: int):
 
 
 def _compose(width, height, family, variant, margin, gap, event_n, look_n):
-    shift = int(min(width, height) * (event_n * 0.006 + look_n * 0.01))
-    inner_w = width - 2 * margin
-    inner_h = height - 2 * margin
-    if family == 0:
-        inset = margin // 3 + variant * int(min(width, height) * 0.018) + shift // 3
-        return (_clamp_box(inset, inset, width - 2 * inset, height - 2 * inset, width, height),)
+    """One photograph fills the spread. The inset changes, and the picture always crosses the fold."""
+    inset = 28 + variant * int(min(width, height) * 0.014)
+    inset_x = inset + event_n * 23 + look_n * 31
+    inset_y = inset + event_n * 19 + look_n * 17
+    bias = family * int(width * 0.012)
     if family == 1:
-        split = int(inner_w * (0.40 + variant * 0.04)) + shift // 5
-        left = (margin, margin, split, inner_h)
-        right = (margin + split + gap, margin, inner_w - split - gap, inner_h)
-        return tuple(_clamp_box(*box, width, height) for box in (left, right))
+        return (_clamp_box(inset_x + bias, inset_y, width - inset_x - inset - bias, height - inset_y - inset, width, height),)
     if family == 2:
-        weights = [1.0, 1.0, 1.0]
-        weights[variant % 3] = 1.2 + variant * 0.08
-        total = sum(weights)
-        boxes = []
-        x = margin
-        for n, weight in enumerate(weights):
-            col_w = int((inner_w - gap * 2) * weight / total)
-            if n == 2:
-                col_w = margin + inner_w - x
-            boxes.append((x, margin, col_w, inner_h))
-            x += col_w + gap
-        return tuple(_clamp_box(*box, width, height) for box in boxes)
+        return (_clamp_box(inset_x, inset_y, width - inset_x - inset - bias, height - inset_y - inset, width, height),)
     if family == 3:
-        hero_w = int(inner_w * (0.62 + variant * 0.04))
-        return tuple(
-            _clamp_box(*box, width, height)
-            for box in (
-                (margin, margin, hero_w, inner_h),
-                (margin + hero_w + gap, margin, inner_w - hero_w - gap, inner_h),
-            )
-        )
+        return (_clamp_box(inset_x, inset_y + bias // 2, width - inset_x - inset, height - inset_y - inset - bias // 2, width, height),)
     if family == 4:
-        hero_w = int(inner_w * (0.56 + variant * 0.03))
-        rest = inner_w - hero_w - gap
-        row_h = (inner_h - gap) // 2
-        rx = margin + rest + gap
-        return tuple(
-            _clamp_box(*box, width, height)
-            for box in (
-                (rx, margin, hero_w, inner_h),
-                (margin, margin, rest, row_h),
-                (margin, margin + row_h + gap, rest, inner_h - row_h - gap),
-            )
-        )
-    if family == 5:
-        band = int(inner_h * (0.34 + variant * 0.05))
-        half = (inner_w - gap) // 2
-        return tuple(
-            _clamp_box(*box, width, height)
-            for box in (
-                (margin, margin, inner_w, band),
-                (margin, margin + band + gap, half, inner_h - band - gap),
-                (margin + half + gap, margin + band + gap, inner_w - half - gap, inner_h - band - gap),
-            )
-        )
-    if family == 6:
-        side = int(min(inner_w, inner_h) * (0.72 + variant * 0.03))
-        return tuple(
-            _clamp_box(*box, width, height)
-            for box in (
-                (margin + shift // 6, margin + (inner_h - side) // 2, side, side),
-                (margin + side + gap, margin, inner_w - side - gap, inner_h),
-            )
-        )
-    if family == 7:
-        bias = int(inner_w * (0.04 + variant * 0.03))
-        col_a = (inner_w - gap) // 2 + bias // 2
-        col_b = inner_w - gap - col_a
-        row_a = (inner_h - gap) // 2 + bias // 3
-        row_b = inner_h - gap - row_a
-        boxes = (
-            (margin, margin, col_a, row_a),
-            (margin + col_a + gap, margin, col_b, row_a),
-            (margin, margin + row_a + gap, col_a, row_b),
-            (margin + col_a + gap, margin + row_a + gap, col_b, row_b),
-        )
-        return tuple(_clamp_box(*box, width, height) for box in boxes)
-    if family == 8:
-        count = 3 + variant
-        col = (inner_w - gap * (count - 1)) // count
-        return tuple(
-            _clamp_box(margin + n * (col + gap), margin + shift // 10, col, inner_h - shift // 10, width, height)
-            for n in range(count)
-        )
-    # Overlapping fold hero plus a smaller frame on the other page.
-    hero_w = int(width * (0.62 + variant * 0.03))
-    small_w = int(inner_w * 0.34)
-    small_h = int(inner_h * (0.46 + variant * 0.04))
-    return tuple(
-        _clamp_box(*box, width, height)
-        for box in (
-            (int(width * 0.18) + shift // 8, margin, hero_w, inner_h),
-            (width - margin - small_w, margin + (inner_h - small_h) // 2, small_w, small_h),
-        )
-    )
+        return (_clamp_box(inset_x + bias // 3, inset_y, width - inset_x - inset - bias // 3, height - int(inset_y * 1.3), width, height),)
+    return (_clamp_box(inset_x, inset_y, width - inset_x - inset, height - inset_y - inset, width, height),)
 
 
 def geometry_signature(spread: "CatalogSpread") -> tuple:
@@ -313,11 +230,18 @@ def gate_catalog() -> dict:
         "shot_mismatch_placed": 0,
         "missing_required_person_placed": 0,
         "reuse_inside_spread": 0,
+        "reuse_across_album": 0,
+        "head_cut_placed": 0,
+        "headless_placed": 0,
+        "narrow_slot": 0,
+        "near_empty_spread": 0,
         "distinct_photos": 0,
     }
-    from app.template_library.catalog_photos import assign_spread
+    from app.template_library.catalog_photos import assign_album
+    from app.template_library.head_gate import slot_is_narrow
 
     by_cell_sigs: dict[tuple, list] = {}
+    cell_spreads: dict[tuple, list] = {}
     files_used: set[str] = set()
     cells = 0
     previous = {}
@@ -338,17 +262,10 @@ def gate_catalog() -> dict:
             heroes[key] = True
         sig = geometry_signature(spread)
         by_cell_sigs.setdefault(key, []).append(sig)
-        seen_files: set[str] = set()
-        for photo in assign_spread(spread):
-            if photo is None:
-                checks["slots_unfilled"] += 1
-                continue
-            checks["slots_filled"] += 1
-            if photo["file"] in seen_files:
-                checks["reuse_inside_spread"] += 1
-            seen_files.add(photo["file"])
-            files_used.add(photo["file"])
+        cell_spreads.setdefault(key, []).append(spread)
         for slot in spread.slots:
+            if slot_is_narrow(slot.w, slot.h, spread.width, spread.height):
+                checks["narrow_slot"] += 1
             if not slot.shot_type:
                 checks["missing_shot_type"] += 1
             people = slot.shot_type in {"portrait", "couple_portrait", "group_photo", "candid", "ritual_shot", "cake_cutting", "thaali_tying", "ring_exchange"}
@@ -357,6 +274,24 @@ def gate_catalog() -> dict:
             if slot.shot_type in {"venue", "details_props", "kolam_vilakku"} and not slot.subject_tags and slot.requirement == "required":
                 checks["object_slot_missing_subject_tags"] += 1
         checks["print_ready"] += spread.print_ready
+    for spreads in cell_spreads.values():
+        seen_album: set[str] = set()
+        for placed in assign_album(spreads):
+            if all(photo is None for photo in placed):
+                checks["near_empty_spread"] += 1
+            seen_files: set[str] = set()
+            for photo in placed:
+                if photo is None:
+                    checks["slots_unfilled"] += 1
+                    continue
+                checks["slots_filled"] += 1
+                if photo["file"] in seen_files:
+                    checks["reuse_inside_spread"] += 1
+                if photo["file"] in seen_album:
+                    checks["reuse_across_album"] += 1
+                seen_files.add(photo["file"])
+                seen_album.add(photo["file"])
+                files_used.add(photo["file"])
     checks["cells"] = cells
     checks["fold_hero_missing"] = sum(1 for present in heroes.values() if not present)
     for sigs in by_cell_sigs.values():
@@ -388,7 +323,7 @@ def gate_catalog() -> dict:
 
 def cell_gate_rows() -> list[dict]:
     """One row per cell, measured across the whole catalog, not a sample."""
-    from app.template_library.catalog_photos import assign_spread
+    from app.template_library.catalog_photos import assign_album
 
     rows = []
     for event in CONFIRMED_EVENTS:
@@ -399,9 +334,9 @@ def cell_gate_rows() -> list[dict]:
                     signatures = [geometry_signature(spread) for spread in spreads]
                     filled = unfilled = 0
                     fold = False
-                    for spread in spreads:
+                    for spread, placed in zip(spreads, assign_album(spreads)):
                         fold = fold or any(slot.crosses_fold(spread.width, spread.height) for slot in spread.slots)
-                        for photo in assign_spread(spread):
+                        for photo in placed:
                             if photo is None:
                                 unfilled += 1
                             else:

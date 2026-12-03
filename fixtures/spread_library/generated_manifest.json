@@ -962,5 +962,420 @@
     "note": "preview-only, not print dpi",
     "source": "synthetic",
     "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-wedding-groom-tuxedo.jpg",
+    "category": "groom",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "gr-groom"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-wedding-groom-sherwani.jpg",
+    "category": "groom",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "gr-groom"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-wedding-groom-bandhgala.jpg",
+    "category": "groom",
+    "roles": [
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "gr-groom"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-wedding-bride-saree.jpg",
+    "category": "bride",
+    "roles": [
+      "bride"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "gr-bride"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-wedding-bride-portrait.jpg",
+    "category": "bride",
+    "roles": [
+      "bride"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "gr-bride"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-wedding-bride-green.jpg",
+    "category": "bride",
+    "roles": [
+      "bride"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "gr-bride"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-wedding-couple.jpg",
+    "category": "couple",
+    "roles": [
+      "bride",
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "muhurtham-couple"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-wedding-couple-walk.jpg",
+    "category": "couple",
+    "roles": [
+      "bride",
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "couple-outdoor"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-wedding-family.jpg",
+    "category": "family",
+    "roles": [
+      "bride",
+      "groom"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "family-both-sides"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-wedding-friends.jpg",
+    "category": "group",
+    "roles": [
+      "friend"
+    ],
+    "events": [
+      "wedding"
+    ],
+    "scenes": {
+      "wedding": "friends-group"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-birthday-friends-bright.jpg",
+    "category": "group",
+    "roles": [
+      "friend"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "friends"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-birthday-dinner.jpg",
+    "category": "group",
+    "roles": [
+      "friend"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "friends"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-birthday-honoree.jpg",
+    "category": "honoree",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "honoree"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-birthday-man.jpg",
+    "category": "honoree",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "honoree"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-birthday-elder.jpg",
+    "category": "honoree",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "honoree"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-birthday-family.jpg",
+    "category": "family",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "family"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-birthday-parents.jpg",
+    "category": "family",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "family"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-birthday-cake.jpg",
+    "category": "ritual",
+    "roles": [
+      "birthday_person"
+    ],
+    "events": [
+      "birthday"
+    ],
+    "scenes": {
+      "birthday": "cake"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-reception-couple.jpg",
+    "category": "couple",
+    "roles": [
+      "bride",
+      "groom"
+    ],
+    "events": [
+      "reception"
+    ],
+    "scenes": {
+      "reception": "stage-couple"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-engagement-couple.jpg",
+    "category": "couple",
+    "roles": [
+      "bride",
+      "groom"
+    ],
+    "events": [
+      "engagement"
+    ],
+    "scenes": {
+      "engagement": "couple"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-maternity-mother.jpg",
+    "category": "mother",
+    "roles": [
+      "expectant_mother"
+    ],
+    "events": [
+      "maternity",
+      "baby_shower"
+    ],
+    "scenes": {
+      "maternity": "mother",
+      "baby_shower": "mother"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-babyshower-friends.jpg",
+    "category": "group",
+    "roles": [
+      "friend"
+    ],
+    "events": [
+      "baby_shower"
+    ],
+    "scenes": {
+      "baby_shower": "friends"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-housewarming-couple.jpg",
+    "category": "couple",
+    "roles": [
+      "couple"
+    ],
+    "events": [
+      "housewarming"
+    ],
+    "scenes": {
+      "housewarming": "couple"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
+  },
+  {
+    "file": "gen-fullhead-corporate-speaker.jpg",
+    "category": "solo",
+    "roles": [
+      "emcee"
+    ],
+    "events": [
+      "corporate"
+    ],
+    "scenes": {
+      "corporate": "speaker"
+    },
+    "hard": false,
+    "note": "full head visible, preview-only, not print dpi",
+    "source": "synthetic",
+    "preview_only": true
   }
 ]
