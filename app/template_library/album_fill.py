@@ -313,6 +313,8 @@ def _usable(event: str, look: str) -> list[dict]:
             continue
         if photo["id"].startswith("gen-hard-"):
             continue
+        if "bangle-tray" in photo["id"] and photo["id"] != "gen-object-bangle-tray.jpg":
+            continue
         photos.append(photo)
 
     def key(photo):
@@ -366,6 +368,16 @@ def _chapter_for(event: str, photos: list[dict]):
     return found or story[0]
 
 
+def _seen_before(photo, used_ids: set[str], used_hashes: list[int], used_subjects: set[str]) -> bool:
+    """Album-wide: one file, one near-duplicate, and one named person."""
+    if photo["id"] in used_ids:
+        return True
+    subject = photo.get("subject")
+    if subject and subject in used_subjects:
+        return True
+    return any(visually_same(photo["hash"], prev, threshold=12) for prev in used_hashes)
+
+
 def _fold_ratio(rect, width: int, height: int):
     x, y, w, h = rect
     if width >= height and x < width / 2 < x + w:
@@ -375,7 +387,17 @@ def _fold_ratio(rect, width: int, height: int):
     return None
 
 
-def _compose_spread(event: str, kind: str, pool: list[dict], used: set[str], width: int, height: int, opener: bool):
+def _compose_spread(
+    event: str,
+    kind: str,
+    pool: list[dict],
+    used: set[str],
+    used_hashes: list[int],
+    used_subjects: set[str],
+    width: int,
+    height: int,
+    opener: bool,
+):
     built = spread_frames(kind, width, height, 4 if kind == "documentary" else 3)
     if built is None:
         return None
@@ -402,9 +424,12 @@ def _compose_spread(event: str, kind: str, pool: list[dict], used: set[str], wid
         pick = None
         for strict in (True, False):
             for photo in remaining:
-                if photo["id"] in {item["id"] for item in chosen}:
-                    continue
-                if any(visually_same(photo["hash"], prev) for prev in hashes):
+                if _seen_before(
+                    photo,
+                    {item["id"] for item in chosen} | used,
+                    hashes + used_hashes,
+                    used_subjects | {item.get("subject") for item in chosen if item.get("subject")},
+                ):
                     continue
                 if strict and any(
                     item["spec"].category == photo["spec"].category and slots_touch(rect, item["rect"])
@@ -464,6 +489,8 @@ def iter_album(event: str, look: str, width: int, height: int):
     pool = _usable(event, look)
     sequence = list(_PALETTE.get(look, ()))
     used: set[str] = set()
+    used_hashes: list[int] = []
+    used_subjects: set[str] = set()
     previous = None
     made = []
     guard = 0
@@ -473,11 +500,15 @@ def iter_album(event: str, look: str, width: int, height: int):
         for kind in sequence:
             if kind == previous:
                 continue
-            placed = _compose_spread(event, kind, pool, used, width, height, opener=not made)
+            placed = _compose_spread(
+                event, kind, pool, used, used_hashes, used_subjects, width, height, opener=not made
+            )
             if not placed:
                 continue
             made.append(placed)
             used.update(item["id"] for item in placed)
+            used_hashes.extend(item["hash"] for item in placed)
+            used_subjects.update(item["subject"] for item in placed if item.get("subject"))
             previous = placed[0]["archetype"]
             added = True
             break

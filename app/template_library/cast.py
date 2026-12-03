@@ -580,10 +580,20 @@ def shapes_for(category: str, face_count: int, salt: int) -> list[str]:
     return allowed[turn:] + allowed[:turn]
 
 
-# The podium portraits are the same woman. One spread may use her once.
+# The podium portraits are the same woman. The two valaikappu mother
+# files are the same sitting portrait with different padding. One album
+# may use each person once.
 SAME_SUBJECT = {
     "fit-corporate-speaker-landscape.jpg": "podium-speaker",
     "fit-corporate-ceo-wide.jpg": "podium-speaker",
+    "fit-valaikappu-mother-portrait.jpg": "valaikappu-mother",
+    "fit-valaikappu-mother-wide.jpg": "valaikappu-mother",
+    "fit-maternity-couple-portrait.jpg": "maternity-couple",
+    "fit-maternity-couple-wide.jpg": "maternity-couple",
+    "gen-maternity-mother-portrait.jpg": "generated-expectant-mother",
+    "gen-babyshower-mother-portrait.jpg": "generated-expectant-mother",
+    "gen-object-bangle-tray.jpg": "bangle-tray",
+    "gen-hard-lowres-tray.jpg": "bangle-tray",
 }
 
 

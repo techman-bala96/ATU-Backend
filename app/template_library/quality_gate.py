@@ -18,8 +18,9 @@ The archetype name has to match the frames that were drawn.
 """
 from __future__ import annotations
 
-from app.placement import hair_crown_y, mask_contains, primary_faces
+from app.placement import hair_crown_y, mask_contains, primary_faces, visually_same
 from app.template_library.album_fill import MIN_ALBUM, balanced, crop_cuts_person, page_fractions, sample_album
+from app.template_library.cast import SAME_SUBJECT, _pool
 from app.template_library.preview_render import plan_spread
 from app.template_library.print_spec import canvas_pixels
 from app.template_library.spread_library import build_spread
@@ -172,9 +173,12 @@ def album_report(event: str, look: str, orientation: str, size: str = "15x28") -
     width, height = canvas_pixels(size, orientation)
     rows = []
     seen: list[str] = []
+    seen_hashes: list[int] = []
+    seen_subjects: set[str] = set()
     previous = None
     album = sample_album(event, look, width, height)
     complete = len(album) >= MIN_ALBUM
+    hashes = {photo["id"]: photo["hash"] for photo in _pool()}
     for index, _placed in album:
         failures = evaluate_spread(event, look, orientation, size, index)
         template = build_spread(event, look, orientation, size, index)
@@ -182,8 +186,21 @@ def album_report(event: str, look: str, orientation: str, size: str = "15x28") -
         if previous is not None and name == previous:
             failures.append("adjacent archetype")
         ids = [slot.metadata.get("preview_photo") for slot in template.slots]
-        if any(photo and photo in seen for photo in ids):
+        if len([item for item in ids if item]) != len(set(item for item in ids if item)):
             failures.append("album duplicate")
+        for photo_id in ids:
+            if not photo_id:
+                continue
+            digest = hashes.get(photo_id)
+            if digest is not None and any(visually_same(digest, prev, threshold=12) for prev in seen_hashes):
+                failures.append("album duplicate")
+            subject = SAME_SUBJECT.get(photo_id)
+            if subject and subject in seen_subjects:
+                failures.append("album duplicate")
+            if digest is not None:
+                seen_hashes.append(digest)
+            if subject:
+                seen_subjects.add(subject)
         seen.extend(photo for photo in ids if photo)
         previous = name
         if not complete:
