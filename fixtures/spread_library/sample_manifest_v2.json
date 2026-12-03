@@ -3555,5 +3555,389 @@
   "note": "",
   "source": "synthetic",
   "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-rituals-v-1.jpg",
+  "category": "ritual",
+  "roles": [
+   "groom",
+   "priest"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "first_rituals"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-rituals-v-2.jpg",
+  "category": "ritual",
+  "roles": [
+   "groom",
+   "priest"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "first_rituals"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-rituals-v-3.jpg",
+  "category": "ritual",
+  "roles": [
+   "groom",
+   "priest"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "first_rituals"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-rituals-v-4.jpg",
+  "category": "ritual",
+  "roles": [
+   "groom",
+   "priest"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "first_rituals"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-thaali-v-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-thaali-v-2.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-thaali-v-3.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-thaali-v-4.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "thaali"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-saptapadi-v-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "saptapadi"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-saptapadi-v-2.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "saptapadi"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-saptapadi-v-4.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "saptapadi"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-details-v-1.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "metti"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-details-v-2.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "metti"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-details-v-3.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "kalasam"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-details-v-4.jpg",
+  "category": "detail",
+  "roles": [],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "kalasam",
+    "vilakku"
+   ]
+  },
+  "looks": [
+   "traditional",
+   "candid"
+  ],
+  "kind": "detail",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-kanya-hero-1.jpg",
+  "category": "ritual",
+  "roles": [
+   "bride",
+   "father"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "kanya_vara"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
+ },
+ {
+  "file": "v2-wedding-wt-muhurtham-hero-1.jpg",
+  "category": "couple",
+  "roles": [
+   "bride",
+   "groom"
+  ],
+  "events": [
+   "wedding"
+  ],
+  "chapters": {
+   "wedding": [
+    "muhurtham"
+   ]
+  },
+  "looks": [
+   "traditional"
+  ],
+  "kind": "people",
+  "note": "",
+  "source": "synthetic",
+  "preview_only": true
  }
 ]
