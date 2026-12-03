@@ -157,9 +157,9 @@ def spread_to_out(template: SpreadTemplate) -> TemplateOut:
 
 
 def spread_to_detail(template: SpreadTemplate) -> TemplateDetail:
+    # slots already come from spread_to_out; passing them again raises TypeError.
     return TemplateDetail(
         **spread_to_out(template).model_dump(),
-        slots=_slot_models(template),
         sheet_count=1,
         library_key=template.storage_key,
     )
