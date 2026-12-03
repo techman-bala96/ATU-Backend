@@ -1279,9 +1279,12 @@ def _catalog(width: int, height: int) -> tuple[tuple[tuple[int, int, int, int], 
                     return padded
         return padded
 
-    even = _pad(_collect_luxury(width, height, "traditional", 650), 650)
-    candid = _pad(_collect_luxury(width, height, "candid", 650), 650)
-    mixed = _pad(_collect_luxury(width, height, "mixed", 650), 650)
+    from app.template_library.drive_families import styled_catalog
+
+    styled = styled_catalog(width, height)
+    even = [item[0] for item in styled[:650]]
+    candid = [item[0] for item in styled[650:1300]]
+    mixed = [item[0] for item in styled[1300:1950]]
     families = (even, candid, mixed)
     short = [len(family) for family in families]
     if any(count < 650 for count in short):
@@ -1498,13 +1501,16 @@ def layout_rect(width: int, height: int, code: int) -> tuple[tuple[int, int, int
 
 
 def layout_shapes(width: int, height: int, code: int) -> tuple[str, ...]:
-    """Rectangles, plus one oval accent on a few formal sheets."""
-    rects = layout_rect(width, height, code)
-    shapes = ["rect"] * len(rects)
-    # Codes 0–649 are traditional. One oval, on the first slot, every twelfth sheet.
-    if code < 650 and code % 12 == 0 and rects:
-        shapes[0] = "oval"
-    return tuple(shapes)
+    from app.template_library.drive_families import styled_catalog
+
+    styled = styled_catalog(width, height)
+    if code < 0 or code >= len(styled):
+        return tuple(["rect"] * len(layout_rect(width, height, code)))
+    shapes = styled[code][1]
+    rects = styled[code][0]
+    if len(shapes) != len(rects):
+        return tuple(["rect"] * len(rects))
+    return shapes
 
 
 def slots_touch(a: tuple[int, int, int, int], b: tuple[int, int, int, int]) -> bool:

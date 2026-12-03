@@ -321,8 +321,8 @@ def build_spread(
         metadata["content_type"] = content_for(photo["spec"].category, len(photo["faces"]))
         if chapter.content_type != metadata["content_type"]:
             metadata["chapter_label"] = chapter.label
-        fold = width / 2
-        crosses = x < fold < x + w
+        fold = width / 2 if orientation == "landscape" else None
+        crosses = bool(fold is not None and x < fold < x + w)
         metadata["crosses_gutter"] = crosses
         metadata["fold_ratio"] = round((fold - x) / w, 4) if crosses else None
         from app.placement import mask_path

@@ -131,9 +131,9 @@ def orientation_compatible(image_w: int, image_h: int, slot_w: int, slot_h: int)
         return False
     image_ratio = image_w / image_h
     slot_ratio = slot_w / slot_h
-    if slot_ratio >= 1.12 and image_ratio < 0.95:
+    if slot_ratio >= 1.35 and image_ratio < 0.92:
         return False
-    if slot_ratio <= 0.88 and image_ratio > 1.05:
+    if slot_ratio <= 0.72 and image_ratio > 1.15:
         return False
     return True
 

@@ -588,7 +588,15 @@ def _fit_shape(
     forced: str | None = None,
 ):
     _x, _y, width, height = rect
-    shapes = [forced, "rect"] if forced and forced != "rect" else ["rect"]
+    one_person = len(primary_faces(photo["faces"])) == 1
+    if forced in {"arch", "oval", "circle"} and not one_person:
+        shapes = ["rect"]
+    elif forced == "capsule" and len(photo["faces"]) > 1:
+        shapes = ["rect"]
+    elif forced and forced != "rect":
+        shapes = [forced, "rect"]
+    else:
+        shapes = ["rect"]
     for shape in shapes:
         crop = fit_in_mask(
             photo["image"].width,
