@@ -448,9 +448,13 @@ def parse_slot_layer_name(
 
     scene = _normalize_scene(pairs.get("scene")) or scene_from_base
 
-    include_roles = _normalize_roles(
-        _split_list(pairs.get("roles") or pairs.get("role") or pairs.get("include") or "")
-    )
+    include_roles = [
+        role
+        for role in _normalize_roles(
+            _split_list(pairs.get("roles") or pairs.get("role") or pairs.get("include") or "")
+        )
+        if role != "none"
+    ]
     exclude_roles = _normalize_roles(_split_list(pairs.get("exclude") or ""))
     objects = [
         _norm_token(o).replace("-", "_")

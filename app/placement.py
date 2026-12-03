@@ -12,6 +12,12 @@ from dataclasses import dataclass
 
 HEADROOM = 0.30
 MIN_HEADROOM = 0.14
+# YuNet's box starts at the forehead. Hair sits above that box.
+# A source with less than SOURCE_MIN_HAIR of the face height above the box
+# has already cut the hair. The crop keeps up to HAIR_HEADROOM of that
+# height, and never asks for hair the file does not contain.
+SOURCE_MIN_HAIR = 0.18
+HAIR_HEADROOM = 0.38
 SIDE_PAD = 0.42
 BUST_BELOW = 1.15
 FULL_BODY_BELOW = 2.6
@@ -70,15 +76,23 @@ def primary_faces(faces: list[FaceBox]) -> list[FaceBox]:
     return kept or list(faces)
 
 
+def hair_crown_y(face: FaceBox) -> float | None:
+    """Y of the top of the hair. None when the file itself cuts the hair off."""
+    if face.h < 8 or face.y < SOURCE_MIN_HAIR * face.h:
+        return None
+    return face.y - min(HAIR_HEADROOM * face.h, face.y * 0.85)
+
+
 def _person_box(face: FaceBox, img_w: int, img_h: int) -> tuple[float, float, float, float] | None:
     """Visible person around one face. None when the source already cuts the head or a side."""
     if face.w < 8 or face.h < 8:
         return None
     if face.x < 2 or face.y < 2 or face.x2 > img_w - 2 or face.y2 > img_h - 2:
         return None
-    head = min(HEADROOM * face.h, face.y)
-    if head < MIN_HEADROOM * face.h:
+    crown = hair_crown_y(face)
+    if crown is None:
         return None
+    head = face.y - crown
     side_need = 0.16 * face.w
     if face.x < side_need or img_w - face.x2 < side_need:
         return None
@@ -162,8 +176,7 @@ def _balanced(crop: Crop, left: float, top: float, right: float, bottom: float, 
     if abs(pad_left - pad_right) > 0.18 * crop.w:
         return False
     highest = min(face.y for face in faces)
-    crown = highest - crop.y
-    if crown < 0.025 * crop.h:
+    if highest - crop.y < 0.025 * crop.h:
         return False
     if bottom > crop.y + crop.h + 1:
         return False
@@ -248,7 +261,25 @@ def fit_crop(
         return None
     if abs((crop.w / crop.h) - aspect) > 0.04:
         return None
-    return crop
+    return _lift_for_hair(crop, mains, image_h)
+
+
+def _lift_for_hair(crop: Crop, faces: list[FaceBox], image_h: int) -> Crop | None:
+    """Move the crop up so a little of the frame sits above the hair, when the file has those pixels."""
+    crowns = [hair_crown_y(face) for face in faces]
+    if any(crown is None for crown in crowns):
+        return None
+    need = 0.02 * crop.h
+    top = min(crown for crown in crowns if crown is not None)
+    if top - crop.y >= need:
+        return crop
+    y = top - need
+    if y < 0 or y + crop.h > image_h + 0.5:
+        return None
+    lifted = Crop(crop.x, max(0, int(round(y))), crop.w, crop.h)
+    if lifted.y + lifted.h > image_h:
+        return None
+    return lifted
 
 
 def _fit_empty(image_w: int, image_h: int, aspect: float) -> Crop | None:
@@ -275,6 +306,19 @@ def normalized_crop(crop: Crop, image_w: int, image_h: int) -> list[float]:
         crop.w / image_w,
         crop.h / image_h,
     ]
+
+
+def fold_hits_faces(crop: Crop, faces: list[FaceBox], fold_ratio: float, margin: float = 0.045) -> bool:
+    """True when a face sits on the spread fold. The fold is one continuous crop."""
+    if crop.w < 2:
+        return True
+    x0 = crop.x + (fold_ratio - margin) * crop.w
+    x1 = crop.x + (fold_ratio + margin) * crop.w
+    for face in faces:
+        if face.x2 < x0 or face.x > x1:
+            continue
+        return True
+    return False
 
 
 def crop_clips_faces(crop: Crop, faces: list[FaceBox]) -> bool:
@@ -307,7 +351,8 @@ def visually_same(left: int, right: int, *, threshold: int = 8) -> bool:
 SHAPE_MAX_FACES = {
     "circle": 1,
     "diamond": 1,
-    "oval": 2,
+    "oval": 1,
+    "capsule": 1,
     "arch": 2,
     "hexagon": 4,
     "rounded": 8,
@@ -324,8 +369,27 @@ _HEXAGON = (
 )
 
 
-def mask_path(shape: str) -> list[list[float]]:
+def _capsule_rx(aspect: float) -> float:
+    """Horizontal radius of a circular end, in slot-local units. aspect is width/height."""
+    return min(0.46, 0.47 / max(aspect, 0.35))
+
+
+def mask_path(shape: str, *, aspect: float = 1.6) -> list[list[float]]:
     """Slot-local polygon, each point in 0..1. The visible photo is inside this path."""
+    if shape == "capsule":
+        import math
+
+        rx = _capsule_rx(aspect)
+        ry = 0.47
+        left = [
+            [rx + rx * math.cos(math.pi / 2 + math.pi * i / 16), 0.5 + ry * math.sin(math.pi / 2 + math.pi * i / 16)]
+            for i in range(17)
+        ]
+        right = [
+            [1 - rx + rx * math.cos(-math.pi / 2 + math.pi * i / 16), 0.5 + ry * math.sin(-math.pi / 2 + math.pi * i / 16)]
+            for i in range(17)
+        ]
+        return left + right
     if shape == "rect":
         return [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]]
     if shape in {"circle", "oval"}:
@@ -377,8 +441,15 @@ def _in_polygon(x: float, y: float, polygon: tuple[tuple[float, float], ...]) ->
     return inside
 
 
-def mask_contains(shape: str, x: float, y: float) -> bool:
+def mask_contains(shape: str, x: float, y: float, *, aspect: float = 1.6) -> bool:
     """True when a slot-local point is inside the visible mask, with a small inset."""
+    if shape == "capsule":
+        rx = _capsule_rx(aspect)
+        ry = 0.46
+        if rx <= x <= 1 - rx:
+            return 0.04 <= y <= 0.96
+        cx = rx if x < rx else 1 - rx
+        return ((x - cx) / rx) ** 2 + ((y - 0.5) / ry) ** 2 <= 1
     if x < 0.012 or y < 0.012 or x > 0.988 or y > 0.988:
         return False
     if shape == "rect":
@@ -406,13 +477,18 @@ def mask_contains(shape: str, x: float, y: float) -> bool:
     return True
 
 
-def _critical_points(faces: list[FaceBox], image_h: int) -> list[tuple[float, float]]:
+def _critical_points(faces: list[FaceBox], image_w: int, image_h: int) -> list[tuple[float, float]]:
     points: list[tuple[float, float]] = []
     for face in faces:
-        crown = face.y - MIN_HEADROOM * face.h
-        side = 0.22 * face.w
-        below = min(BUST_BELOW * face.h, max(0.0, image_h - face.y2 - 1))
+        crown = hair_crown_y(face)
+        if crown is None:
+            continue
+        side = min(0.22 * face.w, face.x - 1, image_w - face.x2 - 1)
+        side = max(0.0, side)
+        below = min(0.35 * face.h, max(0.0, image_h - face.y2 - 2))
         cx = face.x + face.w / 2
+        ear_y = face.y + 0.25 * face.h
+        shoulder_y = min(image_h - 2, face.y2 + below)
         points.extend(
             (
                 (face.x, face.y),
@@ -420,15 +496,34 @@ def _critical_points(faces: list[FaceBox], image_h: int) -> list[tuple[float, fl
                 (face.x, face.y2),
                 (face.x2, face.y2),
                 (cx, crown),
-                (face.x - side, face.y + face.h / 2),
-                (face.x2 + side, face.y + face.h / 2),
+                (face.x - side, ear_y),
+                (face.x2 + side, ear_y),
                 (cx, face.y2 + below),
+                (face.x, shoulder_y),
+                (face.x2, shoulder_y),
             )
         )
     return points
 
 
-def _points_in_mask(crop: Crop, points: list[tuple[float, float]], shape: str) -> bool:
+def _in_cutout(sx: float, sy: float, cutouts: list[tuple[float, float, float, float]] | None) -> bool:
+    """True when a slot-local point falls in a hole cut by another slot, or on its edge."""
+    if not cutouts:
+        return False
+    for x, y, w, h in cutouts:
+        if x - 0.02 <= sx <= x + w + 0.02 and y - 0.02 <= sy <= y + h + 0.02:
+            return True
+    return False
+
+
+def _points_in_mask(
+    crop: Crop,
+    points: list[tuple[float, float]],
+    shape: str,
+    *,
+    aspect: float = 1.6,
+    cutouts: list[tuple[float, float, float, float]] | None = None,
+) -> bool:
     if crop.w < 2 or crop.h < 2:
         return False
     xs: list[float] = []
@@ -436,14 +531,40 @@ def _points_in_mask(crop: Crop, points: list[tuple[float, float]], shape: str) -
     for px, py in points:
         sx = (px - crop.x) / crop.w
         sy = (py - crop.y) / crop.h
-        if not mask_contains(shape, sx, sy):
+        if not mask_contains(shape, sx, sy, aspect=aspect) or _in_cutout(sx, sy, cutouts):
             return False
         xs.append(sx)
         ys.append(sy)
-    if shape != "rect" and xs:
+    if shape not in {"rect", "capsule"} and xs:
         if abs((min(xs) + max(xs)) / 2 - 0.5) > 0.12:
             return False
     return True
+
+
+def _clear_fold(
+    crop: Crop,
+    faces: list[FaceBox],
+    fold_ratio: float,
+    image_w: int,
+    points: list[tuple[float, float]],
+    shape: str,
+    aspect: float,
+    cutouts: list[tuple[float, float, float, float]] | None,
+) -> Crop | None:
+    """Slide the crop sideways until no face sits on the fold seam."""
+    mains = primary_faces(faces)
+    for step in (0.0, -0.08, 0.08, -0.16, 0.16, -0.24, 0.24, -0.32, 0.32):
+        x = int(round(crop.x + step * crop.w))
+        x = min(max(0, x), max(0, image_w - crop.w))
+        trial = Crop(x, crop.y, min(crop.w, image_w - x), crop.h)
+        if fold_hits_faces(trial, mains, fold_ratio):
+            continue
+        if mains and not all(trial.contains(face) for face in mains):
+            continue
+        if points and not _points_in_mask(trial, points, shape, aspect=aspect, cutouts=cutouts):
+            continue
+        return trial
+    return None
 
 
 def fit_in_mask(
@@ -453,6 +574,9 @@ def fit_in_mask(
     slot_w: int,
     slot_h: int,
     shape: str = "rect",
+    *,
+    fold_ratio: float | None = None,
+    cutouts: list[tuple[float, float, float, float]] | None = None,
 ) -> Crop | None:
     """Crop whose visible mask keeps every face, crown, and upper body inside the shape."""
     if len(primary_faces(faces)) > SHAPE_MAX_FACES.get(shape, 30):
@@ -460,35 +584,44 @@ def fit_in_mask(
     base = fit_crop(image_w, image_h, faces, slot_w, slot_h)
     if base is None:
         return None
-    if shape == "rect" or not faces:
-        return base
+    aspect = slot_w / max(1, slot_h)
     mains = primary_faces(faces)
-    points = _critical_points(mains, image_h)
-    if _points_in_mask(base, points, shape):
-        return base
-    aspect = slot_w / slot_h
-    left = min(px for px, _py in points)
-    right = max(px for px, _py in points)
-    top = min(py for _px, py in points)
-    bottom = max(py for _px, py in points)
-    cx = (left + right) / 2
-    cy = (top + bottom) / 2
-    sub_w = max(8.0, right - left)
-    sub_h = max(8.0, bottom - top)
-    # Zoom out until the subject sits inside the curved mask, still centred.
-    for scale in (1.15, 1.35, 1.6, 1.9, 2.2):
-        if sub_w / sub_h > aspect:
-            crop_w = sub_w * scale
-            crop_h = crop_w / aspect
-        else:
-            crop_h = sub_h * scale
-            crop_w = crop_h * aspect
-        if crop_w > image_w or crop_h > image_h:
-            continue
-        x = min(max(0.0, cx - crop_w / 2), image_w - crop_w)
-        y = min(max(0.0, cy - crop_h / 2), image_h - crop_h)
-        crop = Crop(int(round(x)), int(round(y)), int(round(crop_w)), int(round(crop_h)))
-        crop = Crop(crop.x, crop.y, min(image_w - crop.x, crop.w), min(image_h - crop.y, crop.h))
-        if _points_in_mask(crop, points, shape) and all(crop.contains(face) for face in mains):
-            return crop
-    return None
+    points = _critical_points(mains, image_w, image_h) if mains else []
+    if shape == "rect" and not cutouts:
+        crop = base
+    elif not mains:
+        crop = base
+    else:
+        crop = base if _points_in_mask(base, points, shape, aspect=aspect, cutouts=cutouts) else None
+        if crop is None:
+            left = min(px for px, _py in points)
+            right = max(px for px, _py in points)
+            top = min(py for _px, py in points)
+            bottom = max(py for _px, py in points)
+            cx = (left + right) / 2
+            cy = (top + bottom) / 2
+            sub_w = max(8.0, right - left)
+            sub_h = max(8.0, bottom - top)
+            for scale in (1.15, 1.35, 1.6, 1.9, 2.2, 2.6):
+                if sub_w / sub_h > aspect:
+                    crop_w = sub_w * scale
+                    crop_h = crop_w / aspect
+                else:
+                    crop_h = sub_h * scale
+                    crop_w = crop_h * aspect
+                if crop_w > image_w or crop_h > image_h:
+                    continue
+                x = min(max(0.0, cx - crop_w / 2), image_w - crop_w)
+                y = min(max(0.0, cy - crop_h / 2), image_h - crop_h)
+                trial = Crop(int(round(x)), int(round(y)), int(round(crop_w)), int(round(crop_h)))
+                trial = Crop(trial.x, trial.y, min(image_w - trial.x, trial.w), min(image_h - trial.y, trial.h))
+                if _points_in_mask(trial, points, shape, aspect=aspect, cutouts=cutouts) and all(
+                    trial.contains(face) for face in mains
+                ):
+                    crop = trial
+                    break
+        if crop is None:
+            return None
+    if fold_ratio is not None:
+        return _clear_fold(crop, faces, fold_ratio, image_w, points, shape, aspect, cutouts)
+    return crop

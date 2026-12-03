@@ -15,6 +15,7 @@ from app.placement import SHAPE_MAX_FACES, fit_in_mask, primary_faces, visual_dh
 from app.subject_detect import detect_faces_pil
 from app.template_library.events import EVENT_PACKS
 from app.template_library.print_spec import CONFIRMED_EVENTS, LOOKS
+from app.template_library.compound import cutouts_for, fold_ratio_of
 from app.template_library.spread_layouts import slots_touch
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -291,7 +292,123 @@ SAMPLES: tuple[Sample, ...] = (
     Sample("fit-corporate-speaker-landscape.jpg", "leader", ("ceo",), ("corporate",), (
         _scene("corporate", "keynote"),
     )),
+    Sample("fit-reception-stage-decor.jpg", "detail", (), ("reception",), (_scene("reception", "decor"),)),
+    Sample("fit-reception-dance-wide.jpg", "couple", ("bride", "groom"), ("reception",), (_scene("reception", "first-dance"),)),
+    Sample("fit-reception-bride-portrait.jpg", "bride", ("bride",), ("reception",), (_scene("reception", "bride-portrait"),)),
+    Sample("fit-reception-groom-portrait.jpg", "groom", ("groom",), ("reception",), (_scene("reception", "groom-portrait"),)),
+    Sample("fit-reception-bride-wide.jpg", "bride", ("bride",), ("reception",), (_scene("reception", "bride-portrait"),)),
+    Sample("fit-reception-groom-wide.jpg", "groom", ("groom",), ("reception",), (_scene("reception", "groom-portrait"),)),
+    Sample("fit-reception-friends-wide.jpg", "group", ("bride", "groom", "friend_group"), ("reception",), (_scene("reception", "friends"),)),
+    Sample("fit-reception-cake-wide.jpg", "ritual", ("bride", "groom"), ("reception",), (_scene("reception", "cake-cut"),)),
+    Sample("fit-engagement-ring-ceremony.jpg", "ritual", ("bride", "groom"), ("engagement",), (_scene("engagement", "ring"),)),
+    Sample("fit-engagement-bride-portrait.jpg", "bride", ("bride",), ("engagement",), (_scene("engagement", "bride-portrait"),)),
+    Sample("fit-engagement-groom-portrait.jpg", "groom", ("groom",), ("engagement",), (_scene("engagement", "groom-portrait"),)),
+    Sample("fit-engagement-bride-wide.jpg", "bride", ("bride",), ("engagement",), (_scene("engagement", "bride-portrait"),)),
+    Sample("fit-engagement-groom-wide.jpg", "groom", ("groom",), ("engagement",), (_scene("engagement", "groom-portrait"),)),
+    Sample("fit-engagement-walk-wide.jpg", "couple", ("bride", "groom"), ("engagement",), (_scene("engagement", "couple"),)),
+    Sample("fit-engagement-family-wide.jpg", "family", ("bride", "groom", "bride_mother"), ("engagement",), (_scene("engagement", "bride-side"),)),
+    Sample("fit-engagement-ring-still.jpg", "detail", (), ("engagement",), (_scene("engagement", "decor"),)),
+    Sample("fit-babyshower-balloon-decor.jpg", "detail", (), ("baby_shower",), (_scene("baby_shower", "decor"),)),
+    Sample("fit-valaikappu-bangle-ceremony.jpg", "ritual", ("expectant_mother",), ("valaikappu",), (_scene("valaikappu", "bangle"),)),
+    Sample("fit-valaikappu-bangle-tray.jpg", "detail", (), ("valaikappu",), (_scene("valaikappu", "decor"),)),
+    Sample("fit-birthday-party-decor.jpg", "detail", (), ("birthday",), (_scene("birthday", "decor"),)),
+    Sample("fit-corporate-stage-decor.jpg", "detail", (), ("corporate",), (_scene("corporate", "brand"),)),
+    Sample("fit-housewarming-kolam-decor.jpg", "detail", (), ("housewarming",), (_scene("housewarming", "rooms"),)),
+    Sample("fit-maternity-studio-decor.jpg", "detail", (), ("maternity",), (_scene("maternity", "detail"),)),
+    Sample("fit-retirement-plaque-decor.jpg", "detail", (), ("retirement",), (_scene("retirement", "decor"),)),
+    Sample("fit-anniversary-cake-decor.jpg", "detail", (), ("anniversary",), (_scene("anniversary", "decor"),)),
+    Sample("fit-upanayanam-thread-decor.jpg", "detail", (), ("upanayanam",), (_scene("upanayanam", "detail"),)),
+    Sample("fit-wedding-venue-building.jpg", "building", (), ("wedding",), (_scene("wedding", "decor-details"),)),
+    Sample("fit-wedding-thambalam-plate.jpg", "ritual_item", (), ("wedding",), (_scene("wedding", "decor-details"),)),
+    Sample("fit-babyshower-couple-wide.jpg", "couple", ("expectant_mother", "partner"), ("baby_shower",), (_scene("baby_shower", "couple"),)),
+    Sample("fit-babyshower-friends-wide.jpg", "group", ("expectant_mother", "friend_of_mother"), ("baby_shower",), (_scene("baby_shower", "friends"),)),
+    Sample("fit-valaikappu-couple-wide.jpg", "couple", ("expectant_mother", "partner"), ("valaikappu",), (_scene("valaikappu", "partner"),)),
+    Sample("fit-valaikappu-mother-wide.jpg", "mother", ("expectant_mother",), ("valaikappu",), (_scene("valaikappu", "hero-close"),)),
+    Sample("fit-maternity-mother-wide.jpg", "mother", ("expectant_mother",), ("maternity",), (_scene("maternity", "mother"),)),
+    Sample("fit-maternity-saree-wide.jpg", "mother", ("expectant_mother",), ("maternity",), (_scene("maternity", "cover"),)),
+    Sample("fit-maternity-couple-wide.jpg", "couple", ("expectant_mother", "partner"), ("maternity",), (_scene("maternity", "couple"),)),
+    Sample("fit-corporate-ceo-wide.jpg", "leader", ("ceo",), ("corporate",), (_scene("corporate", "keynote"),)),
+    Sample("fit-corporate-lobby-wide.jpg", "group", ("ceo", "employee", "team_lead"), ("corporate",), (_scene("corporate", "team"),)),
+    Sample("fit-housewarming-guests-wide.jpg", "group", ("homeowner_a",), ("housewarming",), (_scene("housewarming", "guests"),)),
+    Sample("fit-anniversary-husband-wide.jpg", "solo", ("spouse_b",), ("anniversary",), (_scene("anniversary", "spouse-b"),)),
 )
+
+
+# These three frames are wedding or annaprasanam stills. They must not be pasted onto other events.
+EVENT_LOCK = {
+    "square-mandap-decor.jpg": "wedding",
+    "square-thaali-detail.jpg": "wedding",
+    "square-rice-bowl-detail.jpg": "annaprasanam",
+    "fit-couple-candid.jpg": "wedding",
+    "fit-couple-walking.jpg": "wedding",
+    "fit-couple-portrait-headroom.jpg": "wedding",
+    "fit-bride-landscape-headroom.jpg": "wedding",
+    "fit-bride-traditional.jpg": "wedding",
+    "fit-groom-landscape-headroom.jpg": "wedding",
+    "fit-groom-traditional.jpg": "wedding",
+    "fit-couple-muhurtham.jpg": "wedding",
+    "fit-friends-candid.jpg": "wedding",
+    "fit-family-group.jpg": "wedding",
+    "fit-priest-ritual.jpg": "wedding",
+    "square-engagement-rings.jpg": "engagement",
+    "fit-emcee-one.jpg": "reception",
+    "fit-mother-maternity.jpg": "maternity",
+    "fit-babyshower-mother-landscape.jpg": "baby_shower",
+    "fit-valaikappu-mother-portrait.jpg": "valaikappu",
+    "fit-babyshower-friends-portrait.jpg": "baby_shower",
+    "fit-valaikappu-women-landscape.jpg": "valaikappu",
+    "fit-maternity-couple-portrait.jpg": "maternity",
+    "fit-maternity-walk-landscape.jpg": "maternity",
+    "fit-babyshower-family-landscape.jpg": "baby_shower",
+    "fit-corporate-team.jpg": "corporate",
+    "fit-reception-family-portrait.jpg": "reception",
+}
+
+# Traditional keeps ritual and formal portraits. Candid keeps movement and friends.
+LOOK_OF = {
+    "fit-couple-muhurtham.jpg": ("traditional",),
+    "fit-priest-ritual.jpg": ("traditional",),
+    "fit-family-group.jpg": ("traditional",),
+    "fit-bride-traditional.jpg": ("traditional",),
+    "fit-groom-traditional.jpg": ("traditional",),
+    "fit-couple-portrait-headroom.jpg": ("traditional",),
+    "square-mandap-decor.jpg": ("traditional",),
+    "fit-couple-walking.jpg": ("candid",),
+    "fit-couple-candid.jpg": ("candid",),
+    "fit-friends-candid.jpg": ("candid",),
+    "square-thaali-detail.jpg": ("candid",),
+    "fit-reception-stage.jpg": ("traditional",),
+    "fit-reception-family-portrait.jpg": ("traditional",),
+    "fit-reception-bride-portrait.jpg": ("traditional", "candid"),
+    "fit-reception-groom-portrait.jpg": ("traditional", "candid"),
+    "fit-reception-bride-wide.jpg": ("traditional", "candid"),
+    "fit-reception-groom-wide.jpg": ("traditional", "candid"),
+    "fit-reception-dance-wide.jpg": ("candid",),
+    "fit-reception-friends-wide.jpg": ("candid",),
+    "fit-reception-cake-wide.jpg": ("candid",),
+    "fit-engagement-ring-ceremony.jpg": ("traditional",),
+    "fit-engagement-family-wide.jpg": ("traditional",),
+    "fit-engagement-bride-portrait.jpg": ("traditional",),
+    "fit-engagement-groom-portrait.jpg": ("traditional",),
+    "fit-engagement-bride-wide.jpg": ("traditional", "candid"),
+    "fit-engagement-groom-wide.jpg": ("traditional", "candid"),
+    "fit-engagement-walk-wide.jpg": ("candid",),
+    "fit-engagement-ring-still.jpg": ("candid",),
+}
+
+
+def _home_events(spec: Sample) -> tuple[str, ...]:
+    locked = EVENT_LOCK.get(spec.file)
+    if locked:
+        return (locked,)
+    return tuple(spec.events)
+
+
+def _look_allows(file_name: str, look: str) -> bool:
+    allowed = LOOK_OF.get(file_name, ("traditional", "candid"))
+    if look == "traditional_candid":
+        return True
+    return look in allowed
 
 
 def _find(name: str) -> Path | None:
@@ -324,6 +441,7 @@ def _pool() -> tuple[dict, ...]:
             "faces": faces,
             "hash": _dhash(image),
             "scenes": dict(spec.scenes),
+            "events": _home_events(spec),
         })
     return tuple(loaded)
 
@@ -356,7 +474,7 @@ def _must_include(event: str) -> str | None:
 def _categories(event: str) -> list[str]:
     found = []
     for photo in _pool():
-        if event not in photo["spec"].events:
+        if event not in photo["events"]:
             continue
         if photo["spec"].category not in found:
             found.append(photo["spec"].category)
@@ -397,11 +515,13 @@ _SHAPE_MENU = {
     "leader": ("circle", "arch"),
     "priest": ("arch", "circle"),
     "baby": ("circle", "oval"),
-    "couple": ("oval", "arch", "rounded"),
-    "ritual": ("arch", "oval", "rounded"),
+    "couple": ("arch", "rounded", "rect"),
+    "ritual": ("arch", "rounded", "rect"),
     "family": ("rounded", "hexagon", "rect"),
     "group": ("rect", "hexagon"),
     "detail": ("diamond", "hexagon", "rounded"),
+    "building": ("rect",),
+    "ritual_item": ("diamond", "rounded", "rect"),
 }
 
 
@@ -417,10 +537,28 @@ def shapes_for(category: str, face_count: int, salt: int) -> list[str]:
     return allowed[turn:] + allowed[:turn]
 
 
-def _fit_shape(photo: dict, rect: tuple[int, int, int, int], salt: int):
+def _fit_shape(
+    photo: dict,
+    rect: tuple[int, int, int, int],
+    salt: int,
+    fold_ratio: float | None = None,
+    cutouts: list[tuple[float, float, float, float]] | None = None,
+):
     _x, _y, width, height = rect
-    for shape in shapes_for(photo["spec"].category, len(photo["faces"]), salt):
-        crop = fit_in_mask(photo["image"].width, photo["image"].height, photo["faces"], width, height, shape)
+    shapes = shapes_for(photo["spec"].category, len(photo["faces"]), salt)
+    if height > 0 and width / height >= 1.45 and len(primary_faces(photo["faces"])) == 1:
+        shapes = ["capsule", *[shape for shape in shapes if shape != "capsule"]]
+    for shape in shapes:
+        crop = fit_in_mask(
+            photo["image"].width,
+            photo["image"].height,
+            photo["faces"],
+            width,
+            height,
+            shape,
+            fold_ratio=fold_ratio,
+            cutouts=cutouts,
+        )
         if crop is not None:
             return shape, crop
     return None
@@ -453,6 +591,7 @@ def _iter_sequences(
     count: int,
     neigh: list[list[int]],
     copies: dict[str, int],
+    per_slot: list[list[str]] | None = None,
 ):
     """Distinct slot-type orders. Neighbours never share a type. Capped so a cell stays fast."""
     seen: set[tuple[str, ...]] = set()
@@ -461,9 +600,10 @@ def _iter_sequences(
         remaining = dict(copies)
         value = rank
         for slot in range(count):
+            allowed = per_slot[slot] if per_slot else categories
             options = [
                 category
-                for category in categories
+                for category in allowed
                 if remaining.get(category, 0) > 0
                 and all(seq[other] != category for other in neigh[slot] if other < len(seq))
             ]
@@ -485,7 +625,62 @@ def _iter_sequences(
             break
 
 
-def _place_sequence(seq, rects, photos, neigh, salt: int = 0) -> list[dict] | None:
+def _seq_can_fit(seq, rects, photos, page_w: int) -> bool:
+    for slot, category in enumerate(seq):
+        fold = fold_ratio_of(rects[slot], page_w) if page_w else None
+        holes = cutouts_for(rects, slot)
+        if not any(
+            photo["spec"].category == category
+            and _fit_shape(photo, rects[slot], slot, fold, holes) is not None
+            for photo in photos
+        ):
+            return False
+    return True
+
+
+def _place_backtrack(seq, rects, photos, page_w: int = 0, look: str = "") -> list[dict] | None:
+    """Try every fitting photograph, not only the first one, when a page is tight."""
+    chosen: list[dict | None] = [None] * len(rects)
+    used: set[str] = set()
+    hashes: list[int] = []
+    nodes = 0
+
+    def walk(slot: int) -> bool:
+        nonlocal nodes
+        nodes += 1
+        if nodes > 2500:
+            return False
+        if slot == len(rects):
+            return _mix_ok(list(chosen), look) if look == "traditional_candid" else True
+        for photo in photos:
+            if photo["spec"].category != seq[slot] or photo["id"] in used:
+                continue
+            fitted = _fit_shape(
+                photo,
+                rects[slot],
+                slot,
+                fold_ratio_of(rects[slot], page_w) if page_w else None,
+                cutouts_for(rects, slot),
+            )
+            if fitted is None or any(visually_same(photo["hash"], prev) for prev in hashes):
+                continue
+            shape, _crop = fitted
+            chosen[slot] = {**photo, "shape": shape, "rect": rects[slot]}
+            used.add(photo["id"])
+            hashes.append(photo["hash"])
+            if walk(slot + 1):
+                return True
+            hashes.pop()
+            used.remove(photo["id"])
+            chosen[slot] = None
+        return False
+
+    if not walk(0):
+        return None
+    return list(chosen)  # type: ignore[arg-type]
+
+
+def _place_sequence(seq, rects, photos, neigh, salt: int = 0, page_w: int = 0) -> list[dict] | None:
     chosen: list[dict | None] = [None] * len(rects)
     used: set[str] = set()
     hashes: list[int] = []
@@ -495,7 +690,13 @@ def _place_sequence(seq, rects, photos, neigh, salt: int = 0) -> list[dict] | No
         for photo in ordered:
             if photo["spec"].category != category or photo["id"] in used:
                 continue
-            fitted = _fit_shape(photo, rects[slot], salt + slot)
+            fitted = _fit_shape(
+                photo,
+                rects[slot],
+                salt + slot,
+                fold_ratio_of(rects[slot], page_w) if page_w else None,
+                cutouts_for(rects, slot),
+            )
             if fitted is None:
                 continue
             if any(visually_same(photo["hash"], prev) for prev in hashes):
@@ -503,7 +704,7 @@ def _place_sequence(seq, rects, photos, neigh, salt: int = 0) -> list[dict] | No
             if any(chosen[other] and chosen[other]["spec"].category == category for other in neigh[slot]):
                 continue
             shape, _crop = fitted
-            placed = {**photo, "shape": shape}
+            placed = {**photo, "shape": shape, "rect": rects[slot]}
             break
         if placed is None:
             return None
@@ -571,7 +772,11 @@ def assign_cell(event: str, look: str, width: int, height: int) -> tuple[tuple[d
     """One photograph list per template index (1..50) for this page."""
     from app.template_library.spread_layouts import layout_rect, _layout_code
 
-    photos = [photo for photo in _pool() if event in photo["spec"].events and _scene_ok(photo, event)]
+    photos = [
+        photo
+        for photo in _pool()
+        if event in photo["events"] and _look_allows(photo["id"], look) and _scene_ok(photo, event)
+    ]
     categories = _categories(event)
     banned: set[tuple[str, ...]] = set()
     banned_shapes: set[tuple[tuple[str, str], ...]] = set()
@@ -608,15 +813,40 @@ def assign_cell(event: str, look: str, width: int, height: int) -> tuple[tuple[d
                 continue
             copies[category] = len(fitting)
             usable.append(category)
-        sequences = list(_iter_sequences(usable, len(rects), neigh, copies))
-        for salt in (index, index + 19, index + 47, index + 91, index + 130, index + 177):
+        look_i = LOOKS.index(look) if look in LOOKS else 0
+        if usable and look_i:
+            usable = usable[look_i:] + usable[:look_i]
+        per_slot = []
+        for slot, rect in enumerate(rects):
+            fold = fold_ratio_of(rect, width)
+            holes = cutouts_for(rects, slot)
+            per_slot.append(
+                [
+                    category
+                    for category in usable
+                    if any(
+                        photo["spec"].category == category
+                        and _fit_shape(photo, rect, slot, fold, holes) is not None
+                        for photo in photos
+                    )
+                ]
+            )
+        sequences = list(_iter_sequences(usable, len(rects), neigh, copies, per_slot))
+        for salt in (
+            index + look_i * 23,
+            index + 19 + look_i * 23,
+            index + 47,
+            index + 91,
+            index + 130,
+            index + 177,
+        ):
             for seq in sequences:
                 if can_require and required not in seq:
                     continue
-                if salt == index and seq in banned:
+                if salt == index + look_i * 23 and seq in banned:
                     continue
-                placed_list = _place_sequence(seq, rects, photos, neigh, salt=salt)
-                if placed_list is None:
+                placed_list = _place_sequence(seq, rects, photos, neigh, salt=salt, page_w=width)
+                if placed_list is None or not _mix_ok(placed_list, look):
                     continue
                 signature = tuple(
                     (item["spec"].category, item["shape"], item["id"]) for item in placed_list
@@ -630,13 +860,68 @@ def assign_cell(event: str, look: str, width: int, height: int) -> tuple[tuple[d
             if placed is not None:
                 break
         if placed is None:
+            tried = 0
             for seq in sequences:
                 if can_require and required not in seq:
                     continue
-                placed_list = _place_sequence(seq, rects, photos, neigh, salt=index + 200)
+                if not _seq_can_fit(seq, rects, photos, width):
+                    continue
+                placed_list = _place_backtrack(seq, rects, photos, page_w=width, look=look)
+                tried += 1
                 if placed_list is not None:
                     placed = placed_list
                     break
+                if tried >= 8:
+                    break
+        if placed is None and len(rects) >= 4:
+            working = list(rects)
+            while placed is None and len(working) >= 3:
+                per2 = []
+                for slot, rect in enumerate(working):
+                    fold = fold_ratio_of(rect, width)
+                    holes = cutouts_for(working, slot)
+                    per2.append(
+                        [
+                            category
+                            for category in usable
+                            if any(
+                                photo["spec"].category == category
+                                and _fit_shape(photo, rect, slot, fold, holes) is not None
+                                for photo in photos
+                            )
+                        ]
+                    )
+                fit_copies: dict[str, int] = {}
+                for category in usable:
+                    fit_copies[category] = sum(
+                        1
+                        for photo in photos
+                        if photo["spec"].category == category
+                        and any(
+                            photo["spec"].category in opts and _fit_shape(
+                                photo,
+                                working[slot],
+                                slot,
+                                fold_ratio_of(working[slot], width),
+                                cutouts_for(working, slot),
+                            )
+                            for slot, opts in enumerate(per2)
+                            if category in opts
+                        )
+                    )
+                distinct = sum(fit_copies.values())
+                if distinct >= len(working) and all(per2):
+                    for seq in _iter_sequences(usable, len(working), _neighbors(tuple(working)), fit_copies, per2):
+                        if can_require and required and required not in seq and required in fit_copies:
+                            continue
+                        placed_list = _place_backtrack(seq, tuple(working), photos, page_w=width, look=look)
+                        if placed_list is not None:
+                            placed = placed_list
+                            break
+                if placed is not None:
+                    break
+                poorest = min(range(len(per2)), key=lambda slot: len(per2[slot]))
+                del working[poorest]
         if placed is None:
             raise RuntimeError(
                 f"No face-safe varied cast for {event} {look} {width}x{height} #{index + 1} "
@@ -644,6 +929,26 @@ def assign_cell(event: str, look: str, width: int, height: int) -> tuple[tuple[d
             )
         chosen_rows[index] = tuple(placed)
     return tuple(chosen_rows)  # type: ignore[return-value]
+
+
+def _mix_ok(placed: list[dict], look: str) -> bool:
+    """Traditional + Candid must show one formal frame and one candid frame when both exist."""
+    if look != "traditional_candid":
+        return True
+    saw_formal = saw_candid = False
+    tagged = False
+    for item in placed:
+        allowed = LOOK_OF.get(item["id"])
+        if not allowed or allowed == ("traditional", "candid"):
+            continue
+        tagged = True
+        if "traditional" in allowed and "candid" not in allowed:
+            saw_formal = True
+        if "candid" in allowed and "traditional" not in allowed:
+            saw_candid = True
+    if not tagged:
+        return True
+    return saw_formal and saw_candid
 
 
 def kind_for(category: str, look: str) -> str:

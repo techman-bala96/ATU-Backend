@@ -10,7 +10,7 @@ from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 from app.placement import fit_in_mask, mask_contains, mask_path, visually_same
 from app.subject_detect import detect_faces_pil
@@ -201,7 +201,17 @@ def plan_spread(template: SpreadTemplate, *, used_album: set[str] | None = None)
                 f"Visually duplicate photograph {photo['id']} on {template.event_key} "
                 f"{template.sheet_size} #{template.index}"
             )
-        crop = fit_in_mask(photo["image"].width, photo["image"].height, photo["faces"], slot.w, slot.h, shape)
+        holes = (slot.metadata or {}).get("cutouts") or []
+        crop = fit_in_mask(
+            photo["image"].width,
+            photo["image"].height,
+            photo["faces"],
+            slot.w,
+            slot.h,
+            shape,
+            fold_ratio=(slot.metadata or {}).get("fold_ratio"),
+            cutouts=[tuple(hole) for hole in holes] or None,
+        )
         if crop is None:
             raise RuntimeError(
                 f"Mask {shape} would cut a subject in {template.event_key} "
@@ -256,15 +266,30 @@ def render_filled_preview(template: SpreadTemplate, *, longest: int = 1400) -> b
             (w, h), Image.Resampling.LANCZOS
         ).convert("RGBA")
         shape = placed.get("shape") or "rect"
-        if shape != "rect":
-            alpha = Image.new("L", (w, h), 0)
-            mask_draw = ImageDraw.Draw(alpha)
-            polygon = [(point[0] * w, point[1] * h) for point in mask_path(shape)]
-            mask_draw.polygon(polygon, fill=255)
-            tile.putalpha(alpha)
-        page.paste(tile, (x, y), tile.split()[-1] if shape != "rect" else None)
+        holes = (slot.metadata or {}).get("cutouts") or []
+        aspect = slot.w / max(1, slot.h)
+        alpha = Image.new("L", (w, h), 0)
+        mask_draw = ImageDraw.Draw(alpha)
         if shape == "rect":
+            mask_draw.rectangle((0, 0, w - 1, h - 1), fill=255)
+        else:
+            polygon = [(point[0] * w, point[1] * h) for point in mask_path(shape, aspect=aspect)]
+            mask_draw.polygon(polygon, fill=255)
+        for hole in holes:
+            hx, hy, hw, hh = hole
+            mask_draw.rectangle(
+                (int(hx * w), int(hy * h), int((hx + hw) * w), int((hy + hh) * h)),
+                fill=0,
+            )
+        tile.putalpha(alpha)
+        shadow = alpha.filter(ImageFilter.GaussianBlur(max(2, margin // 2)))
+        page.paste((30, 18, 16), (x + max(2, margin // 3), y + max(3, margin // 2)), shadow)
+        page.paste(tile, (x, y), tile)
+        if shape == "rect" and not holes:
             draw.rectangle((x, y, x + w - 1, y + h - 1), outline=mat, width=max(1, margin // 5))
+    if template.orientation == "landscape":
+        gutter_x = width // 2
+        draw.line((gutter_x, 0, gutter_x, height), fill=(255, 252, 245), width=max(2, width // 500))
     buffer = BytesIO()
     page.save(buffer, format="JPEG", quality=86, optimize=True)
     return buffer.getvalue()

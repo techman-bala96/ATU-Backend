@@ -897,65 +897,453 @@ def _heights(rows: int, base: int, c: int, d: int) -> list[int] | None:
     return None
 
 
-@lru_cache(maxsize=8)
-def _catalog(width: int, height: int) -> tuple[tuple[tuple[int, int, int, int], ...], ...]:
+def _place_grid(
+    margin: int,
+    inner_w: int,
+    inner_h: int,
+    widths: list[int],
+    heights: list[int],
+    gutter: int,
+    page_area: int,
+    lo: float,
+    hi: float,
+) -> tuple[tuple[int, int, int, int], ...] | None:
+    if min(widths) < 320 or min(heights) < 320:
+        return None
+    if any(not (lo <= w / h <= hi) for w in widths for h in heights):
+        return None
+    if sum(widths) + (len(widths) - 1) * gutter > inner_w:
+        return None
+    if sum(heights) + (len(heights) - 1) * gutter > inner_h:
+        return None
+    x0 = ((margin + (inner_w - (sum(widths) + (len(widths) - 1) * gutter)) // 2) // _GRID) * _GRID
+    y = ((margin + (inner_h - (sum(heights) + (len(heights) - 1) * gutter)) // 2) // _GRID) * _GRID
+    rects: list[tuple[int, int, int, int]] = []
+    yy = y
+    for cell_h in heights:
+        x = x0
+        for cell_w in widths:
+            rects.append((x, yy, cell_w, cell_h))
+            x += cell_w + gutter
+        yy += cell_h + gutter
+    if sum(w * h for _, _, w, h in rects) / page_area < 0.78:
+        return None
+    return tuple(rects)
+
+
+def _collect_family(width: int, height: int, mode: str, limit: int) -> list[tuple[tuple[int, int, int, int], ...]]:
+    """One look gets one family so traditional, candid, and mixed are not the same grid."""
     spec = _PAGE_SPEC[(width, height)]
     lo, hi = spec["lo"], spec["hi"]
     found: list[tuple[tuple[int, int, int, int], ...]] = []
     seen: set[tuple] = set()
-    gutter = 32
-    for cols, rows in spec["topos"]:
-        for margin in (48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208):
+    gutter = 48 if mode == "gutter" else 32
+    page_area = width * height
+    topos = spec["topos"]
+    if mode == "stacked" and width > height:
+        topos = ((3, 2),)
+    for cols, rows in topos:
+        for margin in (48, 64, 80, 96, 112, 128, 144, 160, 176, 192):
             inner_w = width - 2 * margin
             inner_h = height - 2 * margin
             base_w = ((inner_w - (cols - 1) * gutter) // cols // _GRID) * _GRID
             base_h = ((inner_h - (rows - 1) * gutter) // rows // _GRID) * _GRID
             if base_w < 320 or base_h < 320:
                 continue
-            for a in range(-36, 37):
-                for b in range(-24, 25, 3):
+            for a in range(-28, 29, 2):
+                for b in range(-18, 19, 3):
                     widths = _widths(cols, base_w, a, b)
-                    if not widths or min(widths) < 320:
+                    if not widths:
                         continue
-                    for c in range(-28, 29):
-                        for d in range(-16, 17, 3):
+                    for c in range(-20, 21, 2):
+                        for d in range(-12, 13, 3):
                             heights = _heights(rows, base_h, c, d)
-                            if not heights or min(heights) < 320:
+                            if not heights:
                                 continue
-                            if any(not (lo <= w / h <= hi) for w in widths for h in heights):
+                            widths = list(widths)
+                            heights = list(heights)
+                            if mode == "gutter":
+                                pass
+                            elif mode == "wide_left" and len(widths) >= 2:
+                                shift = _GRID * (10 + (abs(a) % 6))
+                                if widths[-1] - shift >= 320:
+                                    widths[0] += shift
+                                    widths[-1] -= shift
+                                if len(heights) >= 2 and heights[-1] - _GRID * 8 >= 320:
+                                    heights[0] += _GRID * 8
+                                    heights[-1] -= _GRID * 8
+                            elif mode == "stacked" and len(widths) >= 2:
+                                widths = list(reversed(widths))
+                                if len(heights) >= 2 and heights[-1] - _GRID * 6 >= 320:
+                                    heights = list(heights)
+                                    heights[0] += _GRID * 6
+                                    heights[-1] -= _GRID * 6
+                            placed = _place_grid(
+                                margin, inner_w, inner_h, widths, heights, gutter, page_area, lo, hi
+                            )
+                            if placed is None or placed in seen:
                                 continue
-                            used_w = sum(widths) + (cols - 1) * gutter
-                            used_h = sum(heights) + (rows - 1) * gutter
-                            if used_w > inner_w or used_h > inner_h:
-                                continue
-                            x0 = ((margin + (inner_w - used_w) // 2) // _GRID) * _GRID
-                            y = ((margin + (inner_h - used_h) // 2) // _GRID) * _GRID
-                            rects: list[tuple[int, int, int, int]] = []
-                            yy = y
-                            for cell_h in heights:
-                                x = x0
-                                for cell_w in widths:
-                                    rects.append((x, yy, cell_w, cell_h))
-                                    x += cell_w + gutter
-                                yy += cell_h + gutter
-                            area = sum(w * h for _, _, w, h in rects)
-                            if area / (width * height) < 0.78:
-                                continue
-                            key = tuple(rects)
-                            if key in seen:
-                                continue
-                            seen.add(key)
-                            found.append(key)
-                            if len(found) >= 1950:
-                                return tuple(found)
-    raise RuntimeError(f"Only {len(found)} unique layouts for {width}x{height}")
+                            seen.add(placed)
+                            found.append(placed)
+                            if len(found) >= limit:
+                                return found
+    return found
+
+
+def _two_over_three(width: int, height: int, lo: float, hi: float, limit: int, short_top: bool = False):
+    """Formal pair on top, three candid frames below. Used for Traditional + Candid."""
+    gutter = 32
+    found: list[tuple[tuple[int, int, int, int], ...]] = []
+    seen: set[tuple] = set()
+    page_area = width * height
+    for margin in (64, 96, 128, 160, 192):
+        inner_w = width - 2 * margin
+        inner_h = height - 2 * margin
+        span = range(900, 1700, 32) if short_top else range(1600, 3000, 32)
+        for top_h in span:
+            bot_h = inner_h - gutter - top_h
+            if bot_h < 800 or top_h < 800:
+                continue
+            usable2 = inner_w - gutter
+            for split in range(-24, 25, 2):
+                left = ((usable2 // 2) // _GRID) * _GRID + split * _GRID
+                right = usable2 - left
+                if min(left, right) < 400:
+                    continue
+                if not (lo <= left / top_h <= hi and lo <= right / top_h <= hi):
+                    continue
+                usable3 = inner_w - 2 * gutter
+                base = (usable3 // 3 // _GRID) * _GRID
+                for nudge in range(-10, 11, 2):
+                    widths = [base + nudge * _GRID, base, usable3 - 2 * base - nudge * _GRID]
+                    if min(widths) < 340:
+                        continue
+                    if any(not (lo <= cell / bot_h <= hi) for cell in widths):
+                        continue
+                    x0 = margin
+                    y = margin
+                    rects = [
+                        (x0, y, left, top_h),
+                        (x0 + left + gutter, y, right, top_h),
+                    ]
+                    xx = x0
+                    for cell in widths:
+                        rects.append((xx, y + top_h + gutter, cell, bot_h))
+                        xx += cell + gutter
+                    key = tuple(rects)
+                    if key in seen:
+                        continue
+                    if sum(w * h for _, _, w, h in key) / page_area < 0.78:
+                        continue
+                    seen.add(key)
+                    found.append(key)
+                    if len(found) >= limit:
+                        return found
+    return found
+
+
+def _mirror_spread(family, width: int):
+    mirrored = []
+    for rects in family:
+        flipped = tuple(sorted(
+            ((width - x - w, y, w, h) for x, y, w, h in rects),
+            key=lambda item: (item[1], item[0]),
+        ))
+        mirrored.append(flipped)
+    return mirrored
+
+
+def _three_over_two(width: int, height: int, lo: float, hi: float, limit: int):
+    """Candid pages: three frames over a pair, the reverse of the formal pair."""
+    gutter = 32
+    found: list[tuple[tuple[int, int, int, int], ...]] = []
+    seen: set[tuple] = set()
+    page_area = width * height
+    for margin in (64, 96, 128, 160):
+        inner_w = width - 2 * margin
+        inner_h = height - 2 * margin
+        for top_h in range(900, 2200, 32):
+            bot_h = inner_h - gutter - top_h
+            if bot_h < 1000 or top_h < 700:
+                continue
+            usable3 = inner_w - 2 * gutter
+            base = (usable3 // 3 // _GRID) * _GRID
+            for nudge in range(-8, 9, 2):
+                widths = [base + nudge * _GRID, base, usable3 - 2 * base - nudge * _GRID]
+                if min(widths) < 340:
+                    continue
+                if any(not (lo <= cell / top_h <= hi) for cell in widths):
+                    continue
+                usable2 = inner_w - gutter
+                for split in range(-16, 17, 2):
+                    left = ((usable2 // 2) // _GRID) * _GRID + split * _GRID
+                    right = usable2 - left
+                    if min(left, right) < 400:
+                        continue
+                    if not (lo <= left / bot_h <= hi and lo <= right / bot_h <= hi):
+                        continue
+                    x0 = margin
+                    y = margin
+                    rects = []
+                    xx = x0
+                    for cell in widths:
+                        rects.append((xx, y, cell, top_h))
+                        xx += cell + gutter
+                    rects.append((x0, y + top_h + gutter, left, bot_h))
+                    rects.append((x0 + left + gutter, y + top_h + gutter, right, bot_h))
+                    key = tuple(rects)
+                    if key in seen:
+                        continue
+                    if sum(w * h for _, _, w, h in key) / page_area < 0.74:
+                        continue
+                    seen.add(key)
+                    found.append(key)
+                    if len(found) >= limit:
+                        return found
+    return found
+
+
+@lru_cache(maxsize=8)
+def _catalog(width: int, height: int) -> tuple[tuple[tuple[int, int, int, int], ...], ...]:
+    spec = _PAGE_SPEC[(width, height)]
+    if width > height:
+        # Traditional: pair over three. Candid: three over a pair.
+        # Mixed: the formal pair mirrored, so it is not the same drawing.
+        even = _two_over_three(width, height, spec["lo"], spec["hi"], 650)
+        candid = _three_over_two(width, height, spec["lo"], spec["hi"], 650)
+        if len(even) >= 650:
+            mixed = _mirror_spread(even[:650], width)
+        else:
+            even = _collect_family(width, height, "even", 650)
+            mixed = _collect_family(width, height, "gutter", 650)
+        if len(candid) < 650:
+            candid = _collect_family(width, height, "stacked", 650)
+    else:
+        even = _collect_family(width, height, "even", 650)
+        candid = _collect_family(width, height, "stacked", 650)
+        mixed = _collect_family(width, height, "gutter", 650)
+    families = (even, candid, mixed)
+    short = [len(family) for family in families]
+    if any(count < 650 for count in short):
+        raise RuntimeError(f"Look families for {width}x{height} are {short}, need 650 each")
+    seen: set[tuple] = set()
+    ordered: list[tuple[tuple[int, int, int, int], ...]] = []
+    for family in families:
+        for rects in family:
+            chosen = rects
+            if chosen in seen:
+                chosen = None
+                for step in range(1, 12):
+                    nudged = []
+                    ok = True
+                    for x, y, w, h in rects:
+                        nx = x + step * _GRID
+                        if nx + w > width - _GRID:
+                            ok = False
+                            break
+                        nudged.append((nx, y, w, h))
+                    if ok and tuple(nudged) not in seen:
+                        chosen = tuple(nudged)
+                        break
+            if chosen is None or chosen in seen:
+                continue
+            seen.add(chosen)
+            ordered.append(chosen)
+    if len(ordered) < 1950:
+        raise RuntimeError(f"Only {len(ordered)} look-distinct layouts for {width}x{height}")
+    return tuple(ordered[:1950])
+
+
+def _merge_across_gutter(
+    rects: tuple[tuple[int, int, int, int], ...],
+    width: int,
+    height: int,
+) -> tuple[tuple[int, int, int, int], ...]:
+    """Join the pair that meets at the fold into one continuous photograph."""
+    mid = width / 2
+    pair = None
+    for i, left in enumerate(rects):
+        for j in range(i + 1, len(rects)):
+            right = rects[j]
+            a, b = (left, right) if left[0] < right[0] else (right, left)
+            if abs(a[1] - b[1]) > 80:
+                continue
+            if a[0] + a[2] <= mid + 40 and b[0] >= mid - 120:
+                pair = (i, j, a, b)
+                break
+        if pair:
+            break
+    if pair is None:
+        return rects
+    i, j, left, right = pair
+    merged = (
+        left[0],
+        min(left[1], right[1]),
+        right[0] + right[2] - left[0],
+        max(left[3], right[3]),
+    )
+    kept = [merged]
+    for index, rect in enumerate(rects):
+        if index not in (i, j):
+            kept.append(rect)
+    spec = _PAGE_SPEC.get((width, height))
+    mw, mh = merged[2], merged[3]
+    if spec and mh > 0 and not (spec["lo"] * 0.9 <= mw / mh <= spec["hi"] * 1.15):
+        return rects
+    kept.sort(key=lambda item: (item[1], item[0]))
+    return tuple(kept)
+
+
+def _slide_off_fold(
+    rects: tuple[tuple[int, int, int, int], ...],
+    width: int,
+) -> tuple[tuple[int, int, int, int], ...]:
+    """Keep a slot on one page when it is not wider than a page.
+
+    A slot wider than one page is a real gutter-crossing photograph.
+    A narrower slot that merely straddles the centre is slid onto the page
+    that already holds most of it, so a face is not forced onto the fold.
+    """
+    mid = width / 2
+    slid = []
+    for x, y, w, h in rects:
+        if w < width / 2 and x < mid < x + w:
+            if (mid - x) >= (x + w - mid):
+                x = int(mid - 16 - w)
+            else:
+                x = int(mid + 16)
+            x = max(0, min(x, width - w))
+            x = (x // _GRID) * _GRID
+        slid.append((x, y, w, h))
+    return tuple(slid)
+
+
+def _ratio_ok(rect: tuple[int, int, int, int], lo: float, hi: float) -> bool:
+    _x, _y, w, h = rect
+    if w < 400 or h < 400:
+        return False
+    ratio = w / h
+    return lo * 0.92 <= ratio <= hi * 1.08
+
+
+def _stagger_column(
+    rects: tuple[tuple[int, int, int, int], ...],
+    width: int,
+    height: int,
+    code: int,
+) -> tuple[tuple[int, int, int, int], ...]:
+    """Step a vertical run the way sheet 1_9 steps its capsule column.
+
+    The right edge stays put. Each lower slot starts further right, so the
+    masks read as one stepped group. Each slot keeps its own photograph.
+    """
+    spec = _PAGE_SPEC.get((width, height))
+    if spec is None or width <= height or len(rects) < 3:
+        return rects
+    lo, hi = spec["lo"], spec["hi"]
+    items = [list(rect) for rect in rects]
+    best: list[int] | None = None
+    for index, (x, _y, w, _h) in enumerate(items):
+        column = [
+            other
+            for other, (ox, _oy, ow, _oh) in enumerate(items)
+            if abs(ox - x) <= 48 and abs(ow - w) <= 96
+        ]
+        if len(column) >= 3 and (best is None or len(column) > len(best)):
+            best = column
+    if not best:
+        return rects
+    best.sort(key=lambda index: items[index][1])
+    step = _GRID * (4 + code % 3)
+    changed = False
+    for number, index in enumerate(best):
+        x, y, w, h = items[index]
+        shift = number * step
+        nx = ((x + shift) // _GRID) * _GRID
+        nw = ((w - shift) // _GRID) * _GRID
+        if nx + nw > width:
+            nw = ((width - nx) // _GRID) * _GRID
+        trial = (nx, y, nw, h)
+        if not _ratio_ok(trial, lo, hi):
+            continue
+        items[index] = [nx, y, nw, h]
+        changed = True
+    if not changed:
+        return rects
+    return tuple(tuple(item) for item in items)
+
+
+def _overlap_window(
+    rects: tuple[tuple[int, int, int, int], ...],
+    width: int,
+    height: int,
+) -> tuple[tuple[int, int, int, int], ...]:
+    """Pull a neighbour into the largest frame, the way sheet 1_10's frames cut the panel.
+
+    The large frame is one photograph with a hole. The neighbour stays its own photograph.
+    """
+    spec = _PAGE_SPEC.get((width, height))
+    if spec is None or width <= height or len(rects) < 2:
+        return rects
+    lo, hi = spec["lo"], spec["hi"]
+    items = [list(rect) for rect in rects]
+    big = max(range(len(items)), key=lambda index: items[index][2] * items[index][3])
+    bx, by, bw, bh = items[big]
+    nearest: tuple[int, int] | None = None
+    for index, (x, y, w, h) in enumerate(items):
+        if index == big:
+            continue
+        overlap_y = min(by + bh, y + h) - max(by, y)
+        if overlap_y < 80:
+            continue
+        if x >= bx:
+            gap = x - (bx + bw)
+        else:
+            gap = bx - (x + w)
+        if gap < 0 or gap > 220:
+            continue
+        if nearest is None or gap < nearest[0]:
+            nearest = (gap, index)
+    if nearest is None:
+        return rects
+    gap, index = nearest
+    x, y, w, h = items[index]
+    overlap = max(_GRID * 8, (int(0.22 * w) // _GRID) * _GRID)
+    if x >= bx:
+        nx = x - (gap + overlap)
+    else:
+        nx = x + (gap + overlap)
+    nx = max(0, min(nx, width - w))
+    nx = (nx // _GRID) * _GRID
+    trial = (nx, y, w, h)
+    if not _ratio_ok(trial, lo, hi):
+        return rects
+    # Don't land on top of a third frame.
+    for other, (ox, oy, ow, oh) in enumerate(items):
+        if other in {index, big}:
+            continue
+        ix = min(nx + w, ox + ow) - max(nx, ox)
+        iy = min(y + h, oy + oh) - max(y, oy)
+        if ix > 20 and iy > 20:
+            return rects
+    items[index] = [nx, y, w, h]
+    return tuple(tuple(item) for item in items)
 
 
 def layout_rect(width: int, height: int, code: int) -> tuple[tuple[int, int, int, int], ...]:
     catalog = _catalog(width, height)
     if code < 0 or code >= len(catalog):
         raise IndexError(f"layout code {code} outside {len(catalog)}")
-    return catalog[code]
+    rects = catalog[code]
+    if width > height and code % 5 == 0:
+        rects = _merge_across_gutter(rects, width, height)
+    elif width > height and code % 5 == 1:
+        rects = _stagger_column(rects, width, height, code)
+    elif width > height and code % 5 == 2:
+        rects = _overlap_window(rects, width, height)
+    if width > height:
+        rects = _slide_off_fold(rects, width)
+    return rects
 
 
 def slots_touch(a: tuple[int, int, int, int], b: tuple[int, int, int, int]) -> bool:

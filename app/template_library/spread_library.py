@@ -277,11 +277,14 @@ def build_spread(
         raise ValueError(f"index must be 1..{TEMPLATES_PER_CELL}")
     pack = EVENT_PACKS[event_key]
     width, height = canvas_pixels(sheet_size, orientation)
-    frames = build_frames(event_key, look, orientation, width / height, index)
-    pixels = frames_to_pixels(frames, width, height)
     from app.template_library.cast import assign_cell, kind_for
 
     cast = assign_cell(event_key, look, width, height)[index - 1]
+    if cast and cast[0].get("rect"):
+        pixels = [(*photo["rect"], "open") for photo in cast]
+    else:
+        frames = build_frames(event_key, look, orientation, width / height, index)
+        pixels = frames_to_pixels(frames, width, height)
     slots: list[SpreadSlot] = []
     used_names: set[str] = set()
     for order, ((x, y, w, h, _kind), photo) in enumerate(zip(pixels, cast)):
@@ -299,10 +302,53 @@ def build_spread(
         metadata = _metadata(event_key, slot_name, scene, requirement, shot_type, instruction)
         metadata["category"] = photo["spec"].category
         metadata["preview_photo"] = photo["id"]
+        from app.template_library.stories import chapter_for
+
+        used_chapters = {slot.metadata.get("chapter") for slot in slots}
+        chapter = chapter_for(
+            event_key,
+            index,
+            photo["spec"].category,
+            len(photo["faces"]),
+            {key for key in used_chapters if key},
+        )
+        from app.template_library.stories import content_for
+
+        metadata["chapter"] = chapter.key
+        metadata["chapter_label"] = chapter.label
+        # The photograph decides the content type. A chapter is attached only
+        # when it asks for the same kind of subject.
+        metadata["content_type"] = content_for(photo["spec"].category, len(photo["faces"]))
+        if chapter.content_type != metadata["content_type"]:
+            metadata["chapter_label"] = chapter.label
+        fold = width / 2
+        crosses = x < fold < x + w
+        metadata["crosses_gutter"] = crosses
+        metadata["fold_ratio"] = round((fold - x) / w, 4) if crosses else None
         from app.placement import mask_path
+        from app.template_library.compound import cutouts_for, union_parts
 
         shape = photo.get("shape") or "rect"
-        metadata["mask"] = {"shape": shape, "path": mask_path(shape)}
+        aspect = w / max(1, h)
+        holes = cutouts_for([(px, py, pw, ph) for px, py, pw, ph, _kind in pixels], order)
+        parts = union_parts((x, y, w, h), width)
+        metadata["mask"] = {"shape": shape, "path": mask_path(shape, aspect=aspect)}
+        if parts:
+            metadata["compound"] = {
+                "group_id": f"union-{index}",
+                "op": "union",
+                "photo_mode": "one",
+                "parts": parts,
+                "seam": {"axis": "x", "at": width // 2, "margin": 0.045},
+            }
+        elif holes:
+            metadata["compound"] = {
+                "group_id": f"subtract-{index}-{order}",
+                "op": "subtract",
+                "photo_mode": "one",
+                "cutouts": [[round(v, 4) for v in hole] for hole in holes],
+            }
+            metadata["cutouts"] = metadata["compound"]["cutouts"]
         slots.append(
             SpreadSlot(
                 slot_name=slot_name,
@@ -317,6 +363,17 @@ def build_spread(
                 shot_type=shot_type,
             )
         )
+    capsules = [slot for slot in slots if (slot.metadata.get("mask") or {}).get("shape") == "capsule"]
+    if len(capsules) >= 2:
+        for slot in capsules:
+            if slot.metadata.get("compound", {}).get("op") == "union":
+                continue
+            slot.metadata["compound"] = {
+                "group_id": f"stepped-{index}",
+                "op": "separate",
+                "photo_mode": "per_part",
+                "shape": "capsule",
+            }
     return SpreadTemplate(
         template_id=spread_template_id(event_key, look, orientation, sheet_size, index),
         event_key=event_key,
