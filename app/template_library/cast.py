@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from functools import lru_cache
+import os
 from pathlib import Path
 
 from PIL import Image
@@ -20,9 +21,10 @@ from app.template_library.compound import cutouts_for, fold_ratio_of
 from app.template_library.spread_layouts import _PAGE_SPEC, layout_shapes, slots_touch
 
 ROOT = Path(__file__).resolve().parents[2]
+# Extra sample folders can be added with ATU_SAMPLE_DIRS (os.pathsep separated).
 SAMPLE_DIRS = (
     ROOT / "fixtures" / "spread_library" / "sample_images",
-    Path("/opt/cursor/artifacts/assets"),
+    *(Path(p) for p in os.environ.get("ATU_SAMPLE_DIRS", "").split(os.pathsep) if p),
 )
 
 

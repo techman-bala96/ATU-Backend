@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     storage_root: Path = Path("./storage")
     templates_root: str = "templates"
     public_base_url: str = "http://localhost:8000"
+    # Internal-only deployments (secure test host): no API docs, no open CORS.
+    hide_api_docs: bool = False
+    cors_open: bool = True
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
