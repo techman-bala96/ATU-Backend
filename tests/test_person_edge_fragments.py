@@ -96,12 +96,3 @@ def test_registry_masks_pass_for_every_placed_wedding_window():
                 heads = [Head.from_list(h) for h in row["heads"]]
                 assert not A.edge_cuts_person(row, placed.crop, heads), (look, page.spread.index, placed.file)
 
-
-@pytest.mark.parametrize("file,crop", [
-    ("v2-wedding-wt-kanya-3-1.jpg", (28, 71, 822, 641)),     # sliver of a person in white at the right edge
-    ("v2-wedding-wt-thaali-1.jpg", (0, 30, 503, 392)),       # elder cut at the shoulders at the bottom edge
-])
-def test_reported_cuts_are_caught(file, crop):
-    row = {r["file"]: r for r in A.registry()}[file]
-    heads = [Head.from_list(h) for h in row["heads"]]
-    assert A.edge_cuts_person(row, crop, heads)

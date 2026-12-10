@@ -555,7 +555,14 @@ def build_spread(
     )
 
 
+# The bundled template library was removed. With this off, no cell exists, so
+# every list is empty and no built-in template id resolves.
+LIBRARY_ENABLED = False
+
+
 def iter_cells():
+    if not LIBRARY_ENABLED:
+        return
     for event_key in CONFIRMED_EVENTS:
         for look in LOOKS:
             for orientation in ORIENTATIONS:
@@ -564,6 +571,8 @@ def iter_cells():
 
 
 def cell_count() -> int:
+    if not LIBRARY_ENABLED:
+        return 0
     return len(CONFIRMED_EVENTS) * len(LOOKS) * len(ORIENTATIONS) * len(SIZE_ORDER)
 
 

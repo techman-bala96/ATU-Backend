@@ -3,8 +3,8 @@
   "event_type": "wedding",
   "orientation": "landscape",
   "sheet_size": "15x28",
-  "style_type": "candid-drive-15x28",
-  "style_family": "candid",
+  "style_type": "traditional-candid-drive-15x28",
+  "style_family": "traditional_candid",
   "resolution_dpi": 300,
   "color_mode": "RGB",
   "bit_depth": 16,
@@ -14,26 +14,63 @@
   },
   "slots": [
     {
-      "slot_name": "slot-rectangle-2",
+      "slot_name": "photo-01",
       "bbox": {
-        "x": 4509,
-        "y": 546,
-        "w": 1383,
-        "h": 1788
+        "x": 0,
+        "y": 0,
+        "w": 2524,
+        "h": 1326
       },
       "bbox_norm": {
-        "x": 0.536786,
-        "y": 0.121333,
-        "w": 0.164643,
-        "h": 0.397333
+        "x": 0.0,
+        "y": 0.0,
+        "w": 0.300476,
+        "h": 0.294667
       },
       "instruction_text": null,
       "slot_brief": {
-        "raw_layer_name": "Rectangle 2",
-        "source": "shape_frame",
+        "raw_layer_name": "Layer 1",
+        "source": "pixel_area",
         "needs_briefing": true
       },
-      "mask_type": "vector",
+      "mask_type": "raster",
+      "mask": {
+        "kind": "polygon",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0.9985
+          ],
+          [
+            0.0777,
+            0.9985
+          ],
+          [
+            0.0784,
+            0.902
+          ],
+          [
+            0.7472,
+            0.902
+          ],
+          [
+            0.748,
+            0.9985
+          ],
+          [
+            0.9992,
+            0.9985
+          ],
+          [
+            0.9992,
+            0
+          ]
+        ]
+      },
       "vector_path": null,
       "mask_path": null,
       "transform_matrix": [
@@ -44,23 +81,127 @@
         0,
         0
       ],
-      "z_index": 0,
+      "z_index": 4,
       "blend_mode": "normal",
       "overlaps_with": []
     },
     {
-      "slot_name": "slot-rectangle-1",
+      "slot_name": "photo-02",
       "bbox": {
-        "x": 199,
-        "y": 1200,
-        "w": 1689,
-        "h": 942
+        "x": 1398,
+        "y": 0,
+        "w": 2802,
+        "h": 4500
       },
       "bbox_norm": {
-        "x": 0.02369,
-        "y": 0.266667,
-        "w": 0.201071,
-        "h": 0.209333
+        "x": 0.166429,
+        "y": 0.0,
+        "w": 0.333571,
+        "h": 1.0
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Layer 5",
+        "source": "pixel_area",
+        "needs_briefing": true
+      },
+      "mask_type": "raster",
+      "mask": {
+        "kind": "polygon",
+        "points": [
+          [
+            0.4118,
+            0
+          ],
+          [
+            0.4118,
+            0.3009
+          ],
+          [
+            0.1749,
+            0.3013
+          ],
+          [
+            0.1749,
+            0.4756
+          ],
+          [
+            0,
+            0.476
+          ],
+          [
+            0,
+            0.4804
+          ],
+          [
+            0.1749,
+            0.4809
+          ],
+          [
+            0.1749,
+            0.6902
+          ],
+          [
+            0,
+            0.6907
+          ],
+          [
+            0,
+            0.6978
+          ],
+          [
+            0.1749,
+            0.6982
+          ],
+          [
+            0.1749,
+            0.9076
+          ],
+          [
+            0,
+            0.908
+          ],
+          [
+            0,
+            0.9996
+          ],
+          [
+            0.9993,
+            0.9996
+          ],
+          [
+            0.9993,
+            0
+          ]
+        ]
+      },
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 3,
+      "blend_mode": "normal",
+      "overlaps_with": []
+    },
+    {
+      "slot_name": "photo-03",
+      "bbox": {
+        "x": 198,
+        "y": 1198,
+        "w": 1690,
+        "h": 944
+      },
+      "bbox_norm": {
+        "x": 0.023571,
+        "y": 0.266222,
+        "w": 0.20119,
+        "h": 0.209778
       },
       "instruction_text": null,
       "slot_brief": {
@@ -69,6 +210,211 @@
         "needs_briefing": true
       },
       "mask_type": "vector",
+      "mask": {
+        "kind": "rect",
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 5,
+      "blend_mode": "normal",
+      "overlaps_with": []
+    },
+    {
+      "slot_name": "photo-04",
+      "bbox": {
+        "x": 198,
+        "y": 2164,
+        "w": 1690,
+        "h": 944
+      },
+      "bbox_norm": {
+        "x": 0.023571,
+        "y": 0.480889,
+        "w": 0.20119,
+        "h": 0.209778
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 1 copy",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "mask": {
+        "kind": "rect",
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 6,
+      "blend_mode": "normal",
+      "overlaps_with": []
+    },
+    {
+      "slot_name": "photo-05",
+      "bbox": {
+        "x": 198,
+        "y": 3142,
+        "w": 1690,
+        "h": 944
+      },
+      "bbox_norm": {
+        "x": 0.023571,
+        "y": 0.698222,
+        "w": 0.20119,
+        "h": 0.209778
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 1 copy 2",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "mask": {
+        "kind": "rect",
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 7,
+      "blend_mode": "normal",
+      "overlaps_with": []
+    },
+    {
+      "slot_name": "photo-06",
+      "bbox": {
+        "x": 5184,
+        "y": 0,
+        "w": 3216,
+        "h": 4500
+      },
+      "bbox_norm": {
+        "x": 0.617143,
+        "y": 0.0,
+        "w": 0.382857,
+        "h": 1.0
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Layer 6",
+        "source": "pixel_area",
+        "needs_briefing": true
+      },
+      "mask_type": "raster",
+      "mask": {
+        "kind": "polygon",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0.1209
+          ],
+          [
+            0.2208,
+            0.1213
+          ],
+          [
+            0.2208,
+            0.5187
+          ],
+          [
+            0,
+            0.5191
+          ],
+          [
+            0,
+            0.9996
+          ],
+          [
+            0.9994,
+            0.9996
+          ],
+          [
+            0.9994,
+            0
+          ]
+        ]
+      },
       "vector_path": null,
       "mask_path": null,
       "transform_matrix": [
@@ -84,26 +430,47 @@
       "overlaps_with": []
     },
     {
-      "slot_name": "slot-rectangle-1-copy",
+      "slot_name": "photo-07",
       "bbox": {
-        "x": 199,
-        "y": 2166,
-        "w": 1689,
-        "h": 942
+        "x": 4508,
+        "y": 546,
+        "w": 1386,
+        "h": 1790
       },
       "bbox_norm": {
-        "x": 0.02369,
-        "y": 0.481333,
-        "w": 0.201071,
-        "h": 0.209333
+        "x": 0.536667,
+        "y": 0.121333,
+        "w": 0.165,
+        "h": 0.397778
       },
       "instruction_text": null,
       "slot_brief": {
-        "raw_layer_name": "Rectangle 1 copy",
+        "raw_layer_name": "Rectangle 2",
         "source": "shape_frame",
         "needs_briefing": true
       },
       "mask_type": "vector",
+      "mask": {
+        "kind": "rect",
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
       "vector_path": null,
       "mask_path": null,
       "transform_matrix": [
@@ -117,41 +484,6 @@
       "z_index": 2,
       "blend_mode": "normal",
       "overlaps_with": []
-    },
-    {
-      "slot_name": "slot-rectangle-1-copy-2",
-      "bbox": {
-        "x": 199,
-        "y": 3144,
-        "w": 1689,
-        "h": 942
-      },
-      "bbox_norm": {
-        "x": 0.02369,
-        "y": 0.698667,
-        "w": 0.201071,
-        "h": 0.209333
-      },
-      "instruction_text": null,
-      "slot_brief": {
-        "raw_layer_name": "Rectangle 1 copy 2",
-        "source": "shape_frame",
-        "needs_briefing": true
-      },
-      "mask_type": "vector",
-      "vector_path": null,
-      "mask_path": null,
-      "transform_matrix": [
-        1,
-        0,
-        0,
-        1,
-        0,
-        0
-      ],
-      "z_index": 3,
-      "blend_mode": "normal",
-      "overlaps_with": []
     }
   ],
   "sheets": [],
@@ -160,5 +492,6 @@
   "sheet_count": 1,
   "source_psd": "1 (5).psd",
   "pack": "drive-15X28",
-  "notes": "Geometry from Drive 15X28 Rectangle shape frames; briefs intentionally empty (needs_briefing)."
+  "notes": "Every visible photo area of the PSD: shape frames, pixel photo areas and each pill path, with the visible outline as the mask. Hidden groups, text and small decorations are artwork. design.png is the PSD's own full composite (2800 px wide).",
+  "design_image": "design.png"
 }

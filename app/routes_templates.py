@@ -172,6 +172,24 @@ async def album_edit(template_id: str) -> dict:
     }
 
 
+@router.get("/{template_id}/design")
+async def template_design(template_id: str) -> Response:
+    """The PSD's own artwork with empty photo areas, as designed."""
+    from pathlib import Path
+
+    from app.template_library.spread_library import drive_template_ids, load_drive_blueprint
+
+    sample = drive_template_ids().get(template_id)
+    if sample:
+        blueprint = load_drive_blueprint(template_id) or {}
+        name = blueprint.get("design_image")
+        if name:
+            design = Path("fixtures/real_psd_pack") / sample["key"] / name
+            if design.is_file():
+                return Response(content=design.read_bytes(), media_type="image/png")
+    raise HTTPException(status_code=404, detail="Template design not found.")
+
+
 @router.get("/{template_id}/filled-preview")
 async def filled_preview(template_id: str) -> Response:
     """Album-page preview. Print PSDs stay empty; this view uses sample photos."""
@@ -185,7 +203,11 @@ async def filled_preview(template_id: str) -> Response:
     if sample:
         from pathlib import Path
 
-        preview = Path("fixtures/real_psd_pack") / sample["key"] / "preview.png"
+        folder = Path("fixtures/real_psd_pack") / sample["key"]
+        filled = folder / "filled.jpg"  # the PSD filled with real sample photos, face and body safe crops
+        if filled.exists():
+            return Response(content=filled.read_bytes(), media_type="image/jpeg")
+        preview = folder / "preview.png"
         if preview.exists():
             return Response(content=preview.read_bytes(), media_type="image/png")
     raise HTTPException(status_code=404, detail="Template not found.")

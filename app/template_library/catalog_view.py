@@ -199,6 +199,7 @@ def drive_records(**filters) -> list[TemplateOut]:
         records.append(
             TemplateOut(
                 id=sample["id"],
+                title=sample.get("title"),
                 event_type=blueprint.get("event_type") or sample.get("event_type") or "wedding",
                 orientation=blueprint.get("orientation") or "landscape",
                 sheet_size=blueprint.get("sheet_size") or "15x28",
@@ -209,10 +210,12 @@ def drive_records(**filters) -> list[TemplateOut]:
                 bit_depth=blueprint.get("bit_depth") or 16,
                 folder_path=f"fixtures/real_psd_pack/{sample['key']}",
                 preview_url=_api_url(f"/templates/{sample['id']}/filled-preview"),
+                design_url=_api_url(f"/templates/{sample['id']}/design") if blueprint.get("design_image") else None,
                 blueprint_path=_api_url(f"/templates/{sample['id']}"),
                 canvas_width=blueprint["canvas"]["width"],
                 canvas_height=blueprint["canvas"]["height"],
                 created_at=LIBRARY_CREATED_AT,
+                slots=[BlueprintSlot.model_validate(item) for item in blueprint.get("slots") or []],
             )
         )
     return records
@@ -233,7 +236,7 @@ def drive_detail(template_id: str) -> TemplateDetail | None:
     match = next((item for item in base if item.id == template_id), None)
     if match is None:
         return None
-    return TemplateDetail(**match.model_dump(), slots=slots, library_key=f"drive/{sample['key']}")
+    return TemplateDetail(**{**match.model_dump(), "slots": slots}, library_key=f"drive/{sample['key']}")
 
 
 def library_detail(template_id: str) -> TemplateDetail | None:
