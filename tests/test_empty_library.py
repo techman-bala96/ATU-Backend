@@ -97,3 +97,13 @@ def test_cards_carry_a_proper_title_in_sheet_order():
     with TestClient(app) as client:
         body = client.get("/api/v1/templates/", params=CELL).json()
         assert [i["title"] for i in body] == [f"Wedding 15×28 · Sheet {n}" for n in range(1, 6)]
+
+
+def test_filled_preview_is_the_sheet_with_sample_photos():
+    with TestClient(app) as client:
+        body = client.get("/api/v1/templates/", params=CELL).json()
+        for item in body:
+            res = client.get(f"/api/v1/templates/{item['id']}/filled-preview")
+            assert res.status_code == 200
+            assert res.headers["content-type"] == "image/jpeg"
+            assert res.content[:2] == b"\xff\xd8"

@@ -203,7 +203,11 @@ async def filled_preview(template_id: str) -> Response:
     if sample:
         from pathlib import Path
 
-        preview = Path("fixtures/real_psd_pack") / sample["key"] / "preview.png"
+        folder = Path("fixtures/real_psd_pack") / sample["key"]
+        filled = folder / "filled.jpg"  # the PSD filled with real sample photos, face and body safe crops
+        if filled.exists():
+            return Response(content=filled.read_bytes(), media_type="image/jpeg")
+        preview = folder / "preview.png"
         if preview.exists():
             return Response(content=preview.read_bytes(), media_type="image/png")
     raise HTTPException(status_code=404, detail="Template not found.")
