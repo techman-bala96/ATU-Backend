@@ -209,10 +209,12 @@ def drive_records(**filters) -> list[TemplateOut]:
                 bit_depth=blueprint.get("bit_depth") or 16,
                 folder_path=f"fixtures/real_psd_pack/{sample['key']}",
                 preview_url=_api_url(f"/templates/{sample['id']}/filled-preview"),
+                design_url=_api_url(f"/templates/{sample['id']}/design") if blueprint.get("design_image") else None,
                 blueprint_path=_api_url(f"/templates/{sample['id']}"),
                 canvas_width=blueprint["canvas"]["width"],
                 canvas_height=blueprint["canvas"]["height"],
                 created_at=LIBRARY_CREATED_AT,
+                slots=[BlueprintSlot.model_validate(item) for item in blueprint.get("slots") or []],
             )
         )
     return records

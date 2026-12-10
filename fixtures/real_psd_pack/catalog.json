@@ -12,7 +12,7 @@
   "note": "Five real Drive PSD sheets. Category: Wedding, Traditional + Candid, Landscape, 15x28 only.",
   "drive_file_id": "1M4eRodU9O0UmbvwVf6iL-uVmX2ZWOy-i",
   "template_count": 5,
-  "slot_count_total": 33,
+  "slot_count_total": 38,
   "samples": [
     {
       "key": "15x28-1_1",
@@ -23,7 +23,7 @@
       "sheet_size": "15x28",
       "resolution_dpi": 300,
       "bit_depth": 16,
-      "slot_count": 1,
+      "slot_count": 2,
       "source_psd": "1 (1).psd"
     },
     {
@@ -35,7 +35,7 @@
       "sheet_size": "15x28",
       "resolution_dpi": 300,
       "bit_depth": 16,
-      "slot_count": 4,
+      "slot_count": 7,
       "source_psd": "1 (5).psd"
     },
     {
@@ -59,7 +59,7 @@
       "sheet_size": "15x28",
       "resolution_dpi": 300,
       "bit_depth": 16,
-      "slot_count": 14,
+      "slot_count": 15,
       "source_psd": "1 (9).psd"
     },
     {

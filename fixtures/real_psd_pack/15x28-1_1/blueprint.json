@@ -14,18 +14,18 @@
   },
   "slots": [
     {
-      "slot_name": "slot-rectangle-1",
+      "slot_name": "photo-01",
       "bbox": {
-        "x": 197,
+        "x": 196,
         "y": 2530,
-        "w": 3591,
-        "h": 1773
+        "w": 3594,
+        "h": 1774
       },
       "bbox_norm": {
-        "x": 0.023452,
+        "x": 0.023333,
         "y": 0.562222,
-        "w": 0.4275,
-        "h": 0.394
+        "w": 0.427857,
+        "h": 0.394222
       },
       "instruction_text": null,
       "slot_brief": {
@@ -34,6 +34,27 @@
         "needs_briefing": true
       },
       "mask_type": "vector",
+      "mask": {
+        "kind": "rect",
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
       "vector_path": null,
       "mask_path": null,
       "transform_matrix": [
@@ -44,7 +65,79 @@
         0,
         0
       ],
-      "z_index": 0,
+      "z_index": 2,
+      "blend_mode": "normal",
+      "overlaps_with": []
+    },
+    {
+      "slot_name": "photo-02",
+      "bbox": {
+        "x": 1112,
+        "y": 0,
+        "w": 7288,
+        "h": 4500
+      },
+      "bbox_norm": {
+        "x": 0.132381,
+        "y": 0.0,
+        "w": 0.867619,
+        "h": 1.0
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Layer 1",
+        "source": "pixel_area",
+        "needs_briefing": true
+      },
+      "mask_type": "raster",
+      "mask": {
+        "kind": "polygon",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0.5618
+          ],
+          [
+            0.3675,
+            0.5622
+          ],
+          [
+            0.3672,
+            0.9564
+          ],
+          [
+            0,
+            0.9564
+          ],
+          [
+            0,
+            0.9996
+          ],
+          [
+            0.9997,
+            0.9996
+          ],
+          [
+            0.9997,
+            0
+          ]
+        ]
+      },
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 1,
       "blend_mode": "normal",
       "overlaps_with": []
     }
@@ -55,5 +148,6 @@
   "sheet_count": 1,
   "source_psd": "1 (1).psd",
   "pack": "drive-15X28",
-  "notes": "Geometry from Drive 15X28 Rectangle shape frames; briefs intentionally empty (needs_briefing)."
+  "notes": "Every visible photo area of the PSD: shape frames, pixel photo areas and each pill path, with the visible outline as the mask. Hidden groups, text and small decorations are artwork. design.png is the PSD's own full composite (2800 px wide).",
+  "design_image": "design.png"
 }

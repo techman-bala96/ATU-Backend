@@ -55,6 +55,8 @@ class BlueprintSlot(BaseModel):
     instruction_text: str | None = None
     slot_brief: SlotBrief | None = None
     mask_type: str
+    # Visible outline of the photo area, slot-normalised: {"kind": "rect"|"polygon", "points": [[u, v], ...]}.
+    mask: dict[str, Any] | None = None
     vector_path: list[Any] | None = None
     mask_path: str | None = None
     transform_matrix: list[float] | None = None
@@ -126,6 +128,8 @@ class TemplateOut(BaseModel):
     resolution_dpi: int | None = None
     color_mode: str | None = None
     bit_depth: int | None = None
+    # Full artwork of the PSD (background, text, decorations, empty photo areas).
+    design_url: str | None = None
     # Window geometry for a blank layout preview (no sample photographs).
     slots: list[BlueprintSlot] = Field(default_factory=list)
     texts: list[LayoutText] = Field(default_factory=list)
