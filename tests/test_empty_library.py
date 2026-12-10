@@ -91,3 +91,9 @@ def test_every_visible_photo_area_is_a_slot_with_its_mask_and_design():
             seen[sample["source_psd"]] = len(detail["slots"])
         assert seen == expected
         assert client.get("/api/v1/templates/not-a-template/design").status_code == 404
+
+
+def test_cards_carry_a_proper_title_in_sheet_order():
+    with TestClient(app) as client:
+        body = client.get("/api/v1/templates/", params=CELL).json()
+        assert [i["title"] for i in body] == [f"Wedding 15×28 · Sheet {n}" for n in range(1, 6)]

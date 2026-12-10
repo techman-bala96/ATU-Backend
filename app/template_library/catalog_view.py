@@ -199,6 +199,7 @@ def drive_records(**filters) -> list[TemplateOut]:
         records.append(
             TemplateOut(
                 id=sample["id"],
+                title=sample.get("title"),
                 event_type=blueprint.get("event_type") or sample.get("event_type") or "wedding",
                 orientation=blueprint.get("orientation") or "landscape",
                 sheet_size=blueprint.get("sheet_size") or "15x28",

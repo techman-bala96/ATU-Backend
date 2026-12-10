@@ -128,6 +128,8 @@ class TemplateOut(BaseModel):
     resolution_dpi: int | None = None
     color_mode: str | None = None
     bit_depth: int | None = None
+    # Display name, e.g. "Wedding 15×28 · Sheet 1".
+    title: str | None = None
     # Full artwork of the PSD (background, text, decorations, empty photo areas).
     design_url: str | None = None
     # Window geometry for a blank layout preview (no sample photographs).
