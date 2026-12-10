@@ -1,5 +1,0 @@
-# Real Drive PSD shape frames (photo candidates, min side >= 200)
-Rectangle 2
-Rectangle 1
-Rectangle 1 copy
-Rectangle 1 copy 2

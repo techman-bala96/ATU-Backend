@@ -1,6 +1,0 @@
-{
-  "storage_root": "storage",
-  "prefix": "templates/spreads/",
-  "files": 15600,
-  "note": "PSD binaries live in object storage. They are not committed to git."
-}

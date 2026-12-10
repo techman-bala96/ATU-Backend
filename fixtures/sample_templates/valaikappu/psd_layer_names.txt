@@ -1,4 +1,0 @@
-slot-valaikappu-bangle-ritual__scene=bangle__roles=expectant_mother+bangle_ritual_lead__faces=2-4__pose=half_body__objects=bangles__exclude=photographer
-slot-valaikappu-with-mil__scene=blessing__roles=expectant_mother+mother_in_law__faces=2__pose=half_body__exclude=photographer
-slot-valaikappu-women-group__scene=family_group__roles=expectant_mother+grandmother+aunt+mother_of_expectant__faces=4-8__pose=full_body__exclude=photographer
-slot-valaikappu-partner-join__scene=couple__roles=expectant_mother+partner__faces=2__pose=full_body__exclude=photographer

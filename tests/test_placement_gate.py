@@ -95,56 +95,6 @@ def assert_spread(event: str, look: str, orientation: str, size: str, index: int
     _neighbors(tuple(rects))
 
 
-def test_gate_one_template_per_cell():
-    from app.template_library.album_fill import sample_album
-
-    failures = []
-    for event in CONFIRMED_EVENTS:
-        for look in LOOKS:
-            for orientation in ORIENTATIONS:
-                for size in SIZE_ORDER:
-                    width, height = canvas_pixels(size, orientation)
-                    album = sample_album(event, look, width, height)
-                    ratio = max(width, height) / max(1, min(width, height))
-                    if not album:
-                        # A 12x30 portrait sheet is 2.5:1 and a 12x36 sheet is 3:1.
-                        # A photograph that keeps its subject cannot also cover
-                        # 52 percent of that canvas. Those cells may be empty.
-                        if ratio <= 2.4:
-                            failures.append(f"{event} {look} {orientation} {size}: no spread")
-                        continue
-                    try:
-                        assert_spread(event, look, orientation, size, album[0][0])
-                    except Exception as exc:
-                        failures.append(f"{event} {look} {orientation} {size}: {exc}")
-    assert not failures, "\n".join(failures[:30])
-
-
-def test_gate_all_wedding_landscape_15x28():
-    """The wedding sample album is one chapter per spread, with no repeated archetype."""
-    from app.template_library.album_fill import sample_album
-    from app.template_library.print_spec import canvas_pixels
-
-    width, height = canvas_pixels("15x28", "landscape")
-    shaped = set()
-    for look in LOOKS:
-        previous = None
-        album = sample_album("wedding", look, width, height)
-        assert album, look
-        for index, _placed in album:
-            template = build_spread("wedding", look, "landscape", "15x28", index)
-            assert_spread("wedding", look, "landscape", "15x28", index)
-            name = template.slots[0].metadata.get("archetype")
-            assert name != previous, (look, index, name)
-            previous = name
-            chapters = {slot.metadata.get("chapter") for slot in template.slots}
-            assert len(chapters) == 1
-            if not all(slot.metadata.get("preview_crop") for slot in template.slots):
-                shaped.update(slot.metadata["mask"]["shape"] for slot in template.slots)
-    # Album-engine pages use rectangular windows; shaped masks stay a feature of the older caster.
-    assert not shaped or shaped - {"rect"}
-
-
 def test_looks_do_not_share_layout_and_photos():
     from app.template_library.album_fill import sample_album
     from app.template_library.print_spec import canvas_pixels

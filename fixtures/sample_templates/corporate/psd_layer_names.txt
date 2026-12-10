@@ -1,4 +1,0 @@
-slot-corporate-keynote__scene=stage__roles=keynote_speaker+ceo__faces=1-2__pose=full_body__objects=stage+podium__exclude=photographer
-slot-corporate-award__scene=award__roles=award_recipient+award_presenter__faces=2__pose=half_body__objects=trophy__exclude=photographer
-slot-corporate-leadership__scene=group__roles=ceo+cxo+board_member__faces=3-6__pose=full_body__exclude=photographer
-slot-corporate-team__scene=group__roles=department_head+team_lead+employee__faces=4-12__pose=full_body__exclude=photographer

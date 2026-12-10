@@ -1,4 +1,0 @@
-slot-birthday-stage-hero__scene=stage__roles=birthday_person+mother+father__faces=1-3__pose=full_body__objects=stage__exclude=photographer
-slot-birthday-cake-cut__scene=cake__roles=birthday_person+cake_helper__faces=2-4__pose=half_body__objects=cake__exclude=photographer
-slot-birthday-family-group__scene=family_group__roles=birthday_person+mother+father+sibling+grandmother__faces=4-8__pose=full_body__exclude=photographer
-slot-birthday-friends__scene=group__roles=birthday_person+best_friend+classmate_lead__faces=3-10__pose=full_body__exclude=photographer

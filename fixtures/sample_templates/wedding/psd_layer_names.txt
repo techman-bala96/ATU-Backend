@@ -1,3 +1,0 @@
-slot-muhurtham-couple-portrait__scene=couple__roles=groom+bride__faces=2__pose=full_body__exclude=photographer
-slot-muhurtham-thaali | scene:thaali | roles:groom,bride | faces:2 | Close-up of thaali tying with couple
-slot-muhurtham-family-group__scene=family_group__roles=groom+bride+bride_father+bride_mother+groom_father+groom_mother__faces=6-10__pose=full_body__exclude=photographer
