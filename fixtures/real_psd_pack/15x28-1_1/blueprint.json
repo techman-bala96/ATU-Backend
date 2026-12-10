@@ -1,0 +1,59 @@
+{
+  "template_id": "fc733983-4377-5b89-b369-c525220ae709",
+  "event_type": "wedding",
+  "orientation": "landscape",
+  "sheet_size": "15x28",
+  "style_type": "traditional-candid-drive-15x28",
+  "style_family": "traditional_candid",
+  "resolution_dpi": 300,
+  "color_mode": "RGB",
+  "bit_depth": 16,
+  "canvas": {
+    "width": 8400,
+    "height": 4500
+  },
+  "slots": [
+    {
+      "slot_name": "slot-rectangle-1",
+      "bbox": {
+        "x": 197,
+        "y": 2530,
+        "w": 3591,
+        "h": 1773
+      },
+      "bbox_norm": {
+        "x": 0.023452,
+        "y": 0.562222,
+        "w": 0.4275,
+        "h": 0.394
+      },
+      "instruction_text": null,
+      "slot_brief": {
+        "raw_layer_name": "Rectangle 1",
+        "source": "shape_frame",
+        "needs_briefing": true
+      },
+      "mask_type": "vector",
+      "vector_path": null,
+      "mask_path": null,
+      "transform_matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "z_index": 0,
+      "blend_mode": "normal",
+      "overlaps_with": []
+    }
+  ],
+  "sheets": [],
+  "instruction_convention_version": "atu-slot-brief-v1",
+  "library_key": "real-psd-candid-15x28/15x28-1_1",
+  "sheet_count": 1,
+  "source_psd": "1 (1).psd",
+  "pack": "drive-15X28",
+  "notes": "Geometry from Drive 15X28 Rectangle shape frames; briefs intentionally empty (needs_briefing)."
+}

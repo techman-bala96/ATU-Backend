@@ -233,7 +233,7 @@ def drive_detail(template_id: str) -> TemplateDetail | None:
     match = next((item for item in base if item.id == template_id), None)
     if match is None:
         return None
-    return TemplateDetail(**match.model_dump(), slots=slots, library_key=f"drive/{sample['key']}")
+    return TemplateDetail(**{**match.model_dump(), "slots": slots}, library_key=f"drive/{sample['key']}")
 
 
 def library_detail(template_id: str) -> TemplateDetail | None:

@@ -1,4 +1,7 @@
-"""The bundled template library is removed: every template list is empty."""
+"""Generated templates are removed. Only the five real Drive sheets remain.
+
+They belong to one category: Wedding, Traditional + Candid, Landscape, 15x28.
+"""
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -12,35 +15,55 @@ from app.template_library.spread_library import (
     spread_template_id,
 )
 
+CELL = {
+    "event_type": "Wedding",
+    "style_family": "traditional_candid",
+    "orientation": "Landscape",
+    "sheet_size": "15x28",
+}
 
-def test_library_has_no_cells_or_templates():
+
+def test_generated_library_is_empty_and_five_drive_sheets_remain():
     assert cell_count() == 0
     assert library_total() == 0
     assert query_spreads(event_type="wedding") == []
-    assert drive_template_ids() == {}
     assert get_spread(spread_template_id("wedding", "traditional", "landscape", "15x28", 1)) is None
+    assert len(drive_template_ids()) == 5
 
 
-def test_catalog_summary_is_empty():
+def test_catalog_summary_counts():
     summary = catalog_summary()
     assert summary["library_templates"] == 0
-    assert summary["drive_templates"] == 0
+    assert summary["drive_templates"] == 5
     assert summary["matrix"] == {}
-    assert summary["drive"] == []
 
 
-def test_api_lists_zero_templates():
+def test_five_templates_in_the_wedding_cell_and_none_elsewhere():
     with TestClient(app) as client:
-        catalog = client.get("/api/v1/templates/catalog")
-        assert catalog.status_code == 200
-        assert catalog.json()["library_templates"] == 0
-        for params in (
-            {"event_type": "wedding"},
-            {"event_type": "wedding", "orientation": "Landscape", "sheet_size": "15x28", "style_family": "traditional_candid"},
-            {},
-        ):
-            listed = client.get("/api/v1/templates/", params=params)
-            assert listed.status_code == 200
-            assert listed.json() == []
+        listed = client.get("/api/v1/templates/", params=CELL)
+        assert listed.status_code == 200
+        body = listed.json()
+        assert len(body) == 5
+        assert {i["event_type"] for i in body} == {"wedding"}
+        assert {i["style_family"] for i in body} == {"traditional_candid"}
+        assert {i["orientation"] for i in body} == {"landscape"}
+        assert {i["sheet_size"] for i in body} == {"15x28"}
+        assert {i["resolution_dpi"] for i in body} == {300}
+        assert {i["bit_depth"] for i in body} == {16}
+        detail = client.get(f"/api/v1/templates/{body[0]['id']}")
+        assert detail.status_code == 200 and detail.json()["slots"]
+
+        others = [
+            {**CELL, "event_type": "Birthday"},
+            {**CELL, "event_type": "Reception"},
+            {**CELL, "style_family": "traditional"},
+            {**CELL, "style_family": "candid"},
+            {**CELL, "orientation": "Portrait"},
+            {**CELL, "sheet_size": "12x36"},
+            {**CELL, "sheet_size": "12x30"},
+            {**CELL, "sheet_size": "12x24"},
+        ]
+        for params in others:
+            assert client.get("/api/v1/templates/", params=params).json() == [], params
         missing = spread_template_id("wedding", "traditional", "landscape", "15x28", 1)
         assert client.get(f"/api/v1/templates/{missing}").status_code == 404
