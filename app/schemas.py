@@ -61,6 +61,8 @@ class BlueprintSlot(BaseModel):
     z_index: int = 0
     blend_mode: str | None = None
     overlaps_with: list[str] = Field(default_factory=list)
+    # Parsed "placing | rule | edit" info from the slot layer name (None when the name has none).
+    layer_info: dict[str, Any] | None = None
 
 
 class BlueprintCanvas(BaseModel):

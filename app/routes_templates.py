@@ -10,6 +10,12 @@ from app.services.template_service import TemplateService
 router = APIRouter(prefix="/templates", tags=["templates"])
 
 
+class SlotLayerInfoUpdate(BaseModel):
+    placing: str | None = None
+    rule: str | None = None
+    edit: str | None = None
+
+
 class SlotInstructionUpdate(BaseModel):
     instruction_text: str
     slot_brief: SlotBrief | None = None
@@ -226,6 +232,28 @@ async def update_slot_instruction(
         payload.instruction_text,
         slot_brief=payload.slot_brief,
     )
+    if not updated:
+        raise HTTPException(status_code=404, detail="Template slot not found.")
+    return updated
+
+
+@router.patch("/{template_id}/slots/{slot_name}/layer-info", response_model=BlueprintSlot)
+async def update_slot_layer_info(
+    template_id: str,
+    slot_name: str,
+    payload: SlotLayerInfoUpdate,
+    svc: TemplateService = Depends(get_template_service),
+) -> BlueprintSlot:
+    """Change a slot's placing / rule / edit without re-uploading the PSD."""
+    updated, invalid = await svc.update_slot_layer_info(
+        template_id,
+        slot_name,
+        placing=payload.placing,
+        rule=payload.rule,
+        edit=payload.edit,
+    )
+    if invalid is not None:
+        raise HTTPException(status_code=422, detail={"errors": invalid["errors"]})
     if not updated:
         raise HTTPException(status_code=404, detail="Template slot not found.")
     return updated

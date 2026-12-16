@@ -44,6 +44,7 @@ def _slot_row_to_blueprint(s: TemplateSlot) -> BlueprintSlot:
         z_index=s.z_index,
         blend_mode=s.blend_mode,
         overlaps_with=vd.get("overlaps_with", []),
+        layer_info=vd.get("layer_info"),
     )
 
 
@@ -145,6 +146,7 @@ class TemplateService:
                         "slot_brief": slot.slot_brief.model_dump(exclude_none=True)
                         if slot.slot_brief
                         else None,
+                        "layer_info": slot.layer_info,
                     },
                     transform_matrix=slot.transform_matrix,
                     z_index=slot.z_index,
@@ -155,9 +157,14 @@ class TemplateService:
 
         await self._session.commit()
         await self._session.refresh(template)
+        # Read only the column values: TemplateOut.slots would otherwise lazy-load
+        # ORM rows, which fails under asyncio and are not BlueprintSlot shapes.
+        from sqlalchemy import inspect as sa_inspect
+
+        columns = {attr.key: getattr(template, attr.key) for attr in sa_inspect(template).mapper.column_attrs}
 
         return TemplateDetail(
-            **TemplateOut.model_validate(template).model_dump(),
+            **TemplateOut.model_validate(columns).model_dump(exclude={"slots"}),
             slots=slot_items,
         )
 
@@ -314,6 +321,62 @@ class TemplateService:
         await self._session.commit()
         await self._session.refresh(slot)
         return _slot_row_to_blueprint(slot)
+
+    async def update_slot_layer_info(
+        self,
+        template_id: str,
+        slot_name: str,
+        *,
+        placing: str | None,
+        rule: str | None,
+        edit: str | None,
+    ) -> tuple[BlueprintSlot | None, dict | None]:
+        """Replace a slot's placing / rule / edit without re-uploading the PSD.
+
+        Returns (slot, None) on success, (None, info) when validation fails,
+        and (None, None) when the slot does not exist.
+        """
+        from app.slot_layer_info import build_info
+
+        slot = await self._templates.get_slot(template_id, slot_name)
+        if not slot:
+            return None, None
+        template = await self._templates.get_by_id(template_id)
+        event = getattr(template, "event_type", None) if template else None
+        vector_data = dict(slot.vector_data or {})
+        current = vector_data.get("layer_info") or {}
+        base_name = current.get("base_name") or ""
+        info = build_info({"placing": placing, "rule": rule, "edit": edit}, base_name=base_name, event=event)
+        if not info["valid"]:
+            return None, info
+        info["source"] = "edited"
+        vector_data["layer_info"] = info
+        slot.vector_data = vector_data
+        if template:
+            self._sync_blueprint_slot_field(template, slot_name=slot_name, key="layer_info", value=info)
+        await self._session.commit()
+        await self._session.refresh(slot)
+        return _slot_row_to_blueprint(slot), None
+
+    def _sync_blueprint_slot_field(self, template: Template, *, slot_name: str, key: str, value) -> None:
+        import json
+
+        blueprint_url = template.blueprint_path or ""
+        rel = blueprint_url.split("/storage/", 1)[-1] if "/storage/" in blueprint_url else None
+        if not rel:
+            return
+        blueprint_file = Path("storage") / rel
+        if not blueprint_file.exists():
+            return
+        try:
+            data = json.loads(blueprint_file.read_text(encoding="utf-8"))
+        except Exception:
+            return
+        for item in data.get("slots") or []:
+            if item.get("slot_name") == slot_name:
+                item[key] = value
+                blueprint_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
+                return
 
     def _sync_blueprint_slot_instruction(
         self,
