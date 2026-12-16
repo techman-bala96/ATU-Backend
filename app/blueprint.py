@@ -25,6 +25,7 @@ from app.slot_instruction_parser import (
     parse_shape_frame_slot,
     parse_slot_layer_name,
 )
+from app.slot_layer_info import parse_layer_info
 from app.template_library.print_spec import normalize_look
 
 try:
@@ -51,6 +52,7 @@ class ExtractedSlot:
     instruction_text: str | None = None
     slot_brief: dict[str, Any] | None = None
     raw_layer_name: str | None = None
+    layer_info: dict[str, Any] | None = None
 
 
 def _safe_bbox(layer: Any) -> tuple[int, int, int, int] | None:
@@ -177,6 +179,18 @@ def _clamp_bbox_to_canvas(
     return nx1, ny1, nx2 - nx1, ny2 - ny1
 
 
+def _is_info_photo_candidate(layer: Any, *, min_side_px: int = DEFAULT_SHAPE_FRAME_MIN_SIDE_PX) -> bool:
+    """A layer whose name carries slot info is a photo slot when it is a frame-sized, non-text layer."""
+    bbox = _safe_bbox(layer)
+    if not bbox:
+        return False
+    if min(bbox[2], bbox[3]) < min_side_px:
+        return False
+    if str(getattr(layer, "kind", "") or "").lower() == "type":
+        return False
+    return not getattr(layer, "is_group", lambda: False)()
+
+
 def _is_shape_frame_photo_candidate(
     layer: Any,
     name: str,
@@ -217,6 +231,7 @@ def _walk_slot_groups(
     *,
     canvas_size: tuple[int, int],
     min_shape_side_px: int = DEFAULT_SHAPE_FRAME_MIN_SIDE_PX,
+    event_type: str | None = None,
 ) -> list[ExtractedSlot]:
     slots: list[ExtractedSlot] = []
     z_counter = 0
@@ -224,7 +239,11 @@ def _walk_slot_groups(
 
     def walk(layer: Any) -> None:
         nonlocal z_counter
-        name = str(getattr(layer, "name", "")).strip()
+        full_name = str(getattr(layer, "name", "")).strip()
+        # Slot info typed after "||" (placing / rule / edit) is split off first,
+        # so the original name still drives slot detection.
+        info = parse_layer_info(full_name, event=event_type)
+        name = info["base_name"] if info["has_info"] else full_name
         bbox = None
         instruction_text: str | None = None
         brief_dict: dict[str, Any] | None = None
@@ -252,6 +271,16 @@ def _walk_slot_groups(
             if bbox:
                 slot_name, instruction_text, brief = parse_shape_frame_slot(name)
                 brief_dict = brief.to_dict()
+        elif info["has_info"] and _is_info_photo_candidate(layer, min_side_px=min_shape_side_px):
+            bbox = _safe_bbox(layer)
+            if bbox:
+                if name:
+                    slot_name, instruction_text, brief = parse_shape_frame_slot(name)
+                else:
+                    slot_name, instruction_text, brief = parse_shape_frame_slot(f"slot-{len(slots) + 1:02d}")
+                brief.needs_briefing = None
+                brief.source = "layer_info"
+                brief_dict = brief.to_dict()
 
         if bbox and slot_name:
             x, y, w, h = bbox
@@ -274,7 +303,8 @@ def _walk_slot_groups(
                         blend_mode=str(getattr(layer, "blend_mode", "normal")),
                         instruction_text=instruction_text,
                         slot_brief=brief_dict,
-                        raw_layer_name=name,
+                        raw_layer_name=full_name,
+                        layer_info=info if info["has_info"] else None,
                     )
                 )
                 z_counter += 1
@@ -360,6 +390,7 @@ def _save_slot_masks(slots: list[ExtractedSlot], masks_dir: Path, canvas_size: t
                 instruction_text=slot.instruction_text,
                 slot_brief=slot.slot_brief,
                 raw_layer_name=slot.raw_layer_name,
+                layer_info=slot.layer_info,
             )
         )
     return out
@@ -447,6 +478,7 @@ def extract_psd_blueprint(
         psd,
         canvas_size=(canvas_width, canvas_height),
         min_shape_side_px=min_shape_side_px,
+        event_type=event_type,
     )
     large_canvas = canvas_width * canvas_height > 8_000_000
     if not large_canvas:
@@ -504,6 +536,7 @@ def extract_psd_blueprint(
                 z_index=s.z_index,
                 blend_mode=s.blend_mode,
                 overlaps_with=overlap_map.get(s.slot_name, []),
+                layer_info=s.layer_info,
             )
             for s in sorted_slots
         ],
